@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/p/ajolote-caja-800.webp" imagesrcset="assets/p/ajolote-caja-800.webp 800w, assets/p/ajolote-caja-1600.webp 1362w" imagesizes="(max-width: 960px) 92vw, 42vw" />
-  <link rel="stylesheet" href="assets/site.css?v=4" />
+  <link rel="stylesheet" href="assets/site.css?v=5" />
 </head>
 <body data-title="doc.title.home">
   <a class="skip" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
@@ -162,7 +162,7 @@
           </div>
           <div class="pcb-pair">
             <figure><img loading="lazy" src="assets/p/pcb-revb-iso.webp" width="900" height="790" alt="Render 3D de la placa Ajolote Rev B con bornera, conector USB-C y zócalos." data-i18n-alt="hw.altPcb1" /><figcaption><span class="st sim" data-i18n="tag.render">Render de diseño</span> <span data-i18n="hw.capPcb1">Placa Rev B en KiCad, todavía no fabricada.</span></figcaption></figure>
-            <figure><img loading="lazy" src="assets/p/pcb-revb-inf.webp" width="700" height="905" alt="Cara inferior de la placa Rev B con serigrafía AJOLOTE REV B 2026-11 y pines RXD, RS232 y GND." data-i18n-alt="hw.altPcb2" /><figcaption data-i18n="hw.capPcb2">Cara inferior, Rev B, noviembre de 2026</figcaption></figure>
+            <figure><img loading="lazy" src="assets/p/pcb-revb-inf.webp" width="700" height="905" alt="Cara inferior de la placa Rev B con serigrafía AJOLOTE REV B 2026-11 y pines RXD, RS232 y GND." data-i18n-alt="hw.altPcb2" /><figcaption><span class="st sim" data-i18n="tag.render">Render de diseño</span> <span data-i18n="hw.capPcb2">Cara inferior de la Rev B (KiCad, sin fabricar)</span></figcaption></figure>
           </div>
         </div>
       </div>
@@ -173,7 +173,6 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <p class="kicker" data-i18n="pr.kicker">Problemas resueltos</p>
             <h2 class="h2" id="h-pr" data-i18n="pr.h2">Lo que falla cuando un sistema se usa de verdad.</h2>
           </div>
           <p class="lead" data-i18n="pr.lead">Tres problemas reales de Ajolote, contados como los trabajé. Las cifras vienen de informes con fecha y entorno; no son una certificación.</p>
@@ -216,7 +215,6 @@
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <p class="kicker" data-i18n="pj.kicker">Otros proyectos</p>
             <h2 class="h2" id="h-pj" data-i18n="pj.h2">Otras operaciones, el mismo método.</h2>
           </div>
           <p class="lead" data-i18n="pj.lead">Proyectos para clientes y productos propios. Cada uno indica en qué estado está.</p>
@@ -227,7 +225,7 @@
             <div class="tx"><span class="st dev" data-i18n="st.dev">En desarrollo</span><h3>MetalSimple</h3><p data-i18n="pj.metal">Para un cliente del rubro metales: compras con pesaje, merma, ticket, caja y stock, y un panel web para que otro punto de acopio registre ventas.</p></div>
           </a>
           <a class="tile mid" href="proyectos.html#wazai">
-            <div class="ph" style="background:#fff;display:grid;place-items:center"><img loading="lazy" src="assets/p/wazai-horizontal.webp" width="480" height="142" alt="Wazai" style="width:62%;height:auto;object-fit:contain" /></div>
+            <div class="ph wz-tile"><img class="logo" loading="lazy" src="assets/p/wazai-horizontal.webp" width="480" height="142" alt="Wazai" /><div class="icons" aria-hidden="true"><img src="assets/p/wazai-ic-interprete.webp" width="44" height="44" alt="" loading="lazy" /><img src="assets/p/wazai-ic-conversacion.webp" width="44" height="44" alt="" loading="lazy" /><img src="assets/p/wazai-ic-mi-voz.webp" width="44" height="44" alt="" loading="lazy" /><img src="assets/p/wazai-ic-copiloto.webp" width="44" height="44" alt="" loading="lazy" /></div></div>
             <div class="tx"><span class="st dev" data-i18n="st.dev">En desarrollo</span><h3>Wazai</h3><p data-i18n="pj.wazai">Intérprete de conversaciones para Windows, adaptado de Cicada, un proyecto de código abierto. Trabajé la continuidad del texto, los motores por dirección y la latencia.</p></div>
           </a>
           <a class="tile sm" href="proyectos.html#temperatura">
@@ -238,10 +236,11 @@
             <div class="ph"><img loading="lazy" src="assets/p/expl-hora-inquieta-800.webp" width="399" height="874" alt="Portada del sitio La Hora Inquieta." data-i18n-alt="pj.altHora" /></div>
             <div class="tx"><span class="st plan" data-i18n="st.webdev">Desarrollo web</span><h3>La Hora Inquieta</h3><p data-i18n="pj.hora">Sitio de cuentos oscuros ilustrados, con biblioteca, lectura por libro y diseño narrativo.</p></div>
           </a>
-          <a class="tile sm" href="proyectos.html">
-            <div class="ph"><img loading="lazy" src="assets/p/metal-visor-800.webp" width="800" height="600" alt="Visor de una balanza industrial fotografiado en un relevamiento." data-i18n-alt="pj.altRel" /></div>
-            <div class="tx"><span class="st plan" data-i18n="st.field">Relevamiento</span><h3 data-i18n="pj.allT">Todos los proyectos</h3><p data-i18n="pj.all">Detalle, capturas y estado de cada uno.</p></div>
+          <a class="tile sm" href="proyectos.html#metalsimple">
+            <div class="ph"><img loading="lazy" src="assets/p/metal-visor-800.webp" width="800" height="600" alt="Visor de una balanza industrial fotografiado en el relevamiento de MetalSimple." data-i18n-alt="pj.altRel" /></div>
+            <div class="tx"><span class="st dev" data-i18n="st.dev">En desarrollo</span><h3 data-i18n="pj.relT">MetalSimple: relevamiento</h3><p data-i18n="pj.rel">Las balanzas del cliente definieron el alcance: primero un puesto con salida documentada.</p></div>
           </a>
+          <a class="btn btn-out all-link" href="proyectos.html" data-i18n="pj.allT">Ver todos los proyectos</a>
         </div>
       </div>
     </section>
@@ -343,7 +342,7 @@
   </footer>
 
   <script src="jm-config.js"></script>
-  <script src="assets/i18n-en.js?v=4" defer></script>
-  <script src="assets/site.js?v=4" defer></script>
+  <script src="assets/i18n-en.js?v=5" defer></script>
+  <script src="assets/site.js?v=5" defer></script>
 </body>
 </html>

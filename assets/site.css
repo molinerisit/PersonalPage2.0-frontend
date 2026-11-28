@@ -39,7 +39,7 @@ ul, ol { margin: 0; padding: 0; }
 h1, h2, h3, h4 { font-family: var(--f-title); margin: 0; line-height: 1.04; letter-spacing: -.02em; font-weight: 700; }
 button { font: inherit; color: inherit; }
 code { font-family: var(--f-mono); font-size: .9em; }
-:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--copper-ink); outline-offset: 3px; border-radius: 4px; }
 .dark :focus-visible { outline-color: var(--lcd); }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
@@ -114,7 +114,7 @@ code { font-family: var(--f-mono); font-size: .9em; }
 .hero .lead { font-size: clamp(17px, 1.4vw, 19.5px); color: #D3E2D9; max-width: 44ch; margin-bottom: 28px; }
 .proof { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--mask-line); display: grid; gap: 10px; font-size: 15px; color: #D3E2D9; max-width: 48ch; }
 .proof b { color: var(--silk); font-weight: 600; }
-@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; grid-template-areas: "a" "chain" "b"; row-gap: 28px; } .hero h1 { margin-bottom: 0; } }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; grid-template-areas: "a" "b" "chain"; row-gap: 22px; } .hero h1 { margin-bottom: 0; } .hero .lead { margin-bottom: 20px; } .proof { margin-top: 20px; padding-top: 16px; } }
 
 /* Cadena POS ↔ módulo ↔ balanza */
 .chain { position: relative; aspect-ratio: 7 / 5.4; }
@@ -263,7 +263,8 @@ a.tile:hover { border-color: var(--ink-2); transform: translateY(-2px); }
 
 .foot { background: var(--mask); color: var(--silk-dim); border-top: 1px solid var(--mask-line); font-size: 14px; padding: 26px 0 34px; }
 .foot .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-.foot a { color: var(--silk); }
+.foot a { color: var(--silk); display: inline-block; padding: 6px 2px; }
+.crumbs a { display: inline-block; padding: 6px 2px; }
 
 /* ---------- Páginas de caso ---------- */
 .page-hero { padding: clamp(40px, 6vw, 80px) 0 clamp(40px, 5vw, 64px); }
@@ -338,7 +339,7 @@ a.tile:hover { border-color: var(--ink-2); transform: translateY(-2px); }
 .term h4 { font-size: 15px; display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .net { font: 600 12px var(--f-body); padding: 3px 8px; border-radius: 4px; background: #E2F0E8; color: var(--ok); }
 .net.off { background: #F8E9DA; color: #7A430C; }
-.op { margin-top: 8px; padding: 8px 10px; border-radius: 6px; border: 1px dashed var(--line); font: 500 13px var(--f-mono); opacity: .45; transition: opacity .25s, border-color .25s, background .25s; }
+.op { margin-top: 8px; padding: 8px 10px; border-radius: 6px; border: 1px dashed var(--line); font: 500 13px var(--f-mono); opacity: .72; transition: opacity .25s, border-color .25s, background .25s; }
 .op.on { opacity: 1; border-color: var(--copper); background: #FBF1E6; }
 .op.sent { opacity: .75; border-style: solid; }
 .server { background: var(--mask); color: var(--silk); border-color: var(--mask); }
@@ -368,7 +369,7 @@ a.tile:hover { border-color: var(--ink-2); transform: translateY(-2px); }
 .wz-who .s { font-weight: 700; color: #5F6F63; }
 .wz-src { font-size: 13.5px; color: #4E5F53; }
 .wz-tr { font-size: 17px; font-weight: 700; line-height: 1.35; }
-.wz-tr .partial { color: #7D8C80; font-style: italic; font-weight: 600; }
+.wz-tr .partial { color: #5F6E63; font-style: italic; font-weight: 600; }
 .wz-late { font-size: 12px; font-weight: 700; color: #7A5000; margin-top: 6px; }
 .wz-note { display: inline-block; font-size: 12.5px; font-weight: 700; border: 1px dashed #976300; color: #6B4600; padding: 4px 10px; border-radius: 999px; background: #fff; }
 .wz-btn { min-height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 700; cursor: pointer; border: 1px solid #DFE8DB; background: #fff; font-family: "Nunito", var(--f-body); }
@@ -384,3 +385,21 @@ a.tile:hover { border-color: var(--ink-2); transform: translateY(-2px); }
   .head-tools { gap: 6px; }
   .btn-cv { padding: 0 11px; }
 }
+
+/* T7: correcciones de QA */
+@media (max-width: 600px) {
+  .flow-stage .fs-s { display: none; }
+  .flow-stage .fs-t { font-size: 18px; }
+  .flow-stage .fs-lcd { font-size: 28px; }
+}
+@media (max-width: 640px) {
+  .status-table thead { display: none; }
+  .status-table tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .status-table td { padding: 0; border: 0; width: auto !important; }
+  .status-table td:last-child { grid-column: 1 / -1; color: var(--ink-2); }
+}
+.all-link { grid-column: span 12; justify-self: start; }
+.wz-tile { background: #F5F8F3 !important; display: grid; place-items: center; gap: 14px; padding: 18px; }
+.wz-tile img.logo { width: 58%; height: auto; }
+.wz-tile .icons { display: flex; gap: 10px; }
+.wz-tile .icons img { width: 44px; height: 44px; }

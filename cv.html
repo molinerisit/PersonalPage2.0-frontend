@@ -6,68 +6,69 @@
 <title>CV – Julian Molineris | Full Stack Developer</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script>
-  // Respeta el idioma elegido en el sitio: si está en inglés, mostramos la versión EN.
-  if ((localStorage.lang || 'es') === 'en') location.replace('cv-en.html');
-</script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: #e9edf3; color: #1a1a2e; font-size: 13px; line-height: 1.5; }
+body { font-family: 'IBM Plex Sans', sans-serif; background: #ECEFEA; color: #16201C; font-size: 13px; line-height: 1.5; }
 
 /* Toolbar (no imprime) */
-.toolbar { position: sticky; top: 0; z-index: 10; display: flex; gap: 10px; justify-content: center; align-items: center; padding: 12px; background: #0f1b35; flex-wrap: wrap; }
+.toolbar { position: sticky; top: 0; z-index: 10; display: flex; gap: 10px; justify-content: center; align-items: center; padding: 12px; background: #0D2B22; flex-wrap: wrap; }
 .toolbar a, .toolbar button { font-family: inherit; font-size: 13px; font-weight: 600; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; text-decoration: none; }
-.toolbar .btn-primary { background: #4a90d9; color: #fff; }
-.toolbar .btn-ghost { background: transparent; color: #c5d4e8; border: 1px solid #2a4f7a; }
-.toolbar .hint { color: #7a9cc4; font-size: 11px; }
+.toolbar .btn-primary { background: #D08A45; color: #1A120A; }
+.toolbar .btn-ghost { background: transparent; color: #D3E2D9; border: 1px solid #2E5446; }
+.toolbar .hint { color: #B9CBC1; font-size: 11px; }
 
 .page { width: 210mm; min-height: 297mm; margin: 16px auto; background: #fff; display: grid; grid-template-columns: 72mm 1fr; box-shadow: 0 0 30px rgba(0,0,0,0.15); }
 
 /* ── SIDEBAR ── */
-.sidebar { background: #0f1b35; color: #e8edf5; padding: 16px 20px; display: flex; flex-direction: column; gap: 9px; }
+.sidebar { background: #0D2B22; color: #EEF2EC; padding: 16px 20px; display: flex; flex-direction: column; gap: 9px; }
 .photo-wrap { display: flex; justify-content: center; }
-.photo-wrap img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #4a90d9; }
+.photo-wrap img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #D08A45; }
 .sidebar-name { text-align: center; }
-.sidebar-name h1 { font-size: 20px; font-weight: 700; color: #fff; line-height: 1.2; }
-.sidebar-name .role { font-size: 10px; font-weight: 600; color: #4a90d9; margin-top: 6px; letter-spacing: 0.8px; text-transform: uppercase; }
-.sidebar-section h3 { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #4a90d9; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #1e3a5f; }
-.contact-item { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 6px; font-size: 11px; color: #c5d4e8; word-break: break-all; }
-.contact-item a { color: #c5d4e8; text-decoration: none; }
+.sidebar-name h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; color: #fff; line-height: 1.2; }
+.sidebar-name .role { font-size: 10px; font-weight: 600; color: #D08A45; margin-top: 6px; letter-spacing: 0.8px; text-transform: uppercase; }
+.sidebar-section h3 { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #D08A45; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid #123A2E; }
+.contact-item { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 6px; font-size: 11px; color: #D3E2D9; word-break: break-all; }
+.contact-item a { color: #D3E2D9; text-decoration: none; }
 .skills-group { margin-bottom: 7px; }
-.skills-group-title { font-size: 9.5px; font-weight: 600; color: #7a9cc4; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 5px; }
-.skill-tag { display: inline-block; background: #1e3a5f; color: #c5d4e8; font-size: 10px; padding: 2px 8px; border-radius: 20px; margin: 2px 2px 2px 0; border: 1px solid #2a4f7a; }
-.skill-tag.highlight { background: #1a3a6a; border-color: #4a90d9; color: #a8c8f0; }
+.skills-group-title { font-size: 9.5px; font-weight: 600; color: #B9CBC1; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 5px; }
+.skill-tag { display: inline-block; background: #123A2E; color: #D3E2D9; font-size: 10px; padding: 2px 8px; border-radius: 20px; margin: 2px 2px 2px 0; border: 1px solid #2E5446; }
+.skill-tag.highlight { background: #123A2E; border-color: #D08A45; color: #F1C99C; }
 .edu-item { margin-bottom: 6px; }
-.edu-item .edu-title { font-size: 11px; font-weight: 600; color: #e8edf5; line-height: 1.3; }
-.edu-item .edu-sub { font-size: 10px; color: #7a9cc4; margin-top: 1px; }
-.lang-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; color: #c5d4e8; }
+.edu-item .edu-title { font-size: 11px; font-weight: 600; color: #EEF2EC; line-height: 1.3; }
+.edu-item .edu-sub { font-size: 10px; color: #B9CBC1; margin-top: 1px; }
+.lang-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 11px; color: #D3E2D9; }
 .lang-level { display: flex; gap: 3px; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: #1e3a5f; border: 1px solid #4a90d9; }
-.dot.filled { background: #4a90d9; }
-.avail-badge { background: #1e3a5f; border: 1px solid #4a90d9; color: #4a90d9; font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 20px; text-align: center; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #123A2E; border: 1px solid #D08A45; }
+.dot.filled { background: #D08A45; }
+.avail-badge { background: #123A2E; border: 1px solid #D08A45; color: #F1C99C; font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 20px; text-align: center; }
 
 /* ── MAIN ── */
 .main { padding: 18px 24px; display: flex; flex-direction: column; gap: 9px; }
-.section-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #0f1b35; margin-bottom: 7px; padding-bottom: 3px; border-bottom: 2px solid #4a90d9; }
-.profile-text { font-size: 12px; color: #3a4a6b; line-height: 1.5; }
+.section-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #0D2B22; margin-bottom: 7px; padding-bottom: 3px; border-bottom: 2px solid #D08A45; }
+.profile-text { font-size: 12px; color: #2F3B36; line-height: 1.5; }
 .exp-item { margin-bottom: 6px; }
 .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1px; }
-.exp-title { font-size: 12.5px; font-weight: 700; color: #0f1b35; }
-.exp-date { font-size: 10px; color: #7a9cc4; font-weight: 500; white-space: nowrap; margin-left: 8px; margin-top: 2px; }
-.exp-company { font-size: 11px; color: #4a90d9; font-weight: 600; margin-bottom: 3px; }
+.exp-title { font-size: 12.5px; font-weight: 700; color: #0D2B22; }
+.exp-date { font-size: 10px; color: #55625B; font-weight: 500; white-space: nowrap; margin-left: 8px; margin-top: 2px; }
+.exp-company { font-size: 11px; color: #8A5214; font-weight: 600; margin-bottom: 3px; }
 .exp-bullets { list-style: none; padding: 0; }
-.exp-bullets li { font-size: 11.5px; color: #3a4a6b; padding-left: 13px; position: relative; margin-bottom: 2px; line-height: 1.42; }
-.exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: #4a90d9; font-size: 10px; top: 2px; }
-.exp-stack { margin-top: 5px; font-size: 10px; color: #7a9cc4; font-style: italic; }
+.exp-bullets li { font-size: 11.5px; color: #2F3B36; padding-left: 13px; position: relative; margin-bottom: 2px; line-height: 1.42; }
+.exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: #D08A45; font-size: 10px; top: 2px; }
+.exp-stack { margin-top: 5px; font-size: 10px; color: #55625B; font-style: italic; }
 .projects-grid { display: flex; flex-direction: column; gap: 6px; }
-.project-card { background: #f7f9fc; border-left: 3px solid #4a90d9; padding: 6px 13px; border-radius: 0 6px 6px 0; }
-.project-card .p-title { font-size: 12px; font-weight: 700; color: #0f1b35; margin-bottom: 3px; }
-.project-card .p-title a { color: #4a90d9; text-decoration: none; font-weight: 600; font-size: 10px; }
-.project-card .p-desc { font-size: 11px; color: #3a4a6b; line-height: 1.5; }
-.project-card .p-stack { font-size: 9.5px; color: #7a9cc4; margin-top: 3px; font-style: italic; }
-.portfolio-link { font-size: 11px; color: #4a90d9; margin-top: 6px; font-weight: 500; }
+.project-card { background: #F6F7F4; border-left: 3px solid #D08A45; padding: 6px 13px; border-radius: 0 6px 6px 0; }
+.project-card .p-title { font-size: 12px; font-weight: 700; color: #0D2B22; margin-bottom: 3px; }
+.project-card .p-title a { color: #8A5214; text-decoration: none; font-weight: 600; font-size: 10px; }
+.project-card .p-desc { font-size: 11px; color: #2F3B36; line-height: 1.5; }
+.project-card .p-stack { font-size: 9.5px; color: #55625B; margin-top: 3px; font-style: italic; }
+.portfolio-link { font-size: 11px; color: #D08A45; margin-top: 6px; font-weight: 500; }
 
+@media screen and (max-width: 820px) {
+  .page { width: auto; min-height: 0; margin: 0; grid-template-columns: 1fr; }
+  .toolbar .hint { display: none; }
+}
+.contact-item b { color: #B9CBC1; font-weight: 600; min-width: 62px; }
 @media print {
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   body { background: #fff; }
@@ -80,8 +81,8 @@ body { font-family: 'Inter', sans-serif; background: #e9edf3; color: #1a1a2e; fo
 <body>
 
 <div class="toolbar">
-  <button class="btn-primary" onclick="window.print()">⬇ Descargar / Imprimir PDF</button>
-  <a class="btn-ghost" href="cv-en.html" onclick="localStorage.lang='en'">🌐 English</a>
+  <button class="btn-primary" onclick="window.print()">Descargar / Imprimir PDF</button>
+  <a class="btn-ghost" href="cv-en.html" onclick="try{localStorage.setItem('jm-lang','en')}catch(e){}">English</a>
   <a class="btn-ghost" href="index.html">← Volver al sitio</a>
   <span class="hint">Tip: en el diálogo de impresión elegí "Guardar como PDF", tamaño A4, márgenes ninguno.</span>
 </div>
@@ -92,7 +93,7 @@ body { font-family: 'Inter', sans-serif; background: #e9edf3; color: #1a1a2e; fo
   <aside class="sidebar">
 
     <div class="photo-wrap">
-      <img src="assets/profile.jpg" alt="Julian Molineris" onerror="this.style.display='none'">
+      <img src="assets/p/julian.webp" alt="Julian Molineris" onerror="this.style.display='none'">
     </div>
 
     <div class="sidebar-name">
@@ -102,12 +103,12 @@ body { font-family: 'Inter', sans-serif; background: #e9edf3; color: #1a1a2e; fo
 
     <div class="sidebar-section">
       <h3>Contacto</h3>
-      <div class="contact-item">📍 Rosario, Argentina</div>
-      <div class="contact-item">📞 +54 341-2527455</div>
-      <div class="contact-item">✉ <a href="mailto:julianmolinerisit@gmail.com">julianmolinerisit@gmail.com</a></div>
-      <div class="contact-item">🌐 <a href="https://julianmolineris.com">julianmolineris.com</a></div>
-      <div class="contact-item">🐙 <a href="https://github.com/molinerisit">github.com/molinerisit</a></div>
-      <div class="contact-item">💼 <a href="https://linkedin.com/in/julianmolineris">linkedin.com/in/julianmolineris</a></div>
+      <div class="contact-item"><b>Ciudad</b> Rosario, Argentina</div>
+      <div class="contact-item"><b>Tel.</b> +54 341-2527455</div>
+      <div class="contact-item"><b>Email</b> <a href="mailto:julianmolinerisit@gmail.com">julianmolinerisit@gmail.com</a></div>
+      <div class="contact-item"><b>Web</b> <a href="https://julianmolineris.com">julianmolineris.com</a></div>
+      <div class="contact-item"><b>GitHub</b> <a href="https://github.com/molinerisit">github.com/molinerisit</a></div>
+      <div class="contact-item"><b>LinkedIn</b> <a href="https://linkedin.com/in/julianmolineris">linkedin.com/in/julianmolineris</a></div>
     </div>
 
     <div class="sidebar-section">

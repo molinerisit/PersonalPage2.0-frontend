@@ -45,9 +45,8 @@
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { applyLang(b.dataset.lang, true); }); });
   var initial = 'es';
   var q = new URLSearchParams(location.search).get('lang');
-  if (q === 'en' || q === 'es') initial = q;
-  else { try { initial = localStorage.getItem('jm-lang') || 'es'; } catch (e) {} }
-  if (initial === 'en') applyLang('en', false);
+  if (q === 'en' || q === 'es') { initial = q; applyLang(initial, true); }
+  else { try { initial = localStorage.getItem('jm-lang') || 'es'; } catch (e) {} if (initial === 'en') applyLang('en', false); }
 
   /* ---------- Cabecera y menú ---------- */
   var head = $('.head');
@@ -59,7 +58,7 @@
     menuBtn.setAttribute('aria-expanded', String(open));
   }
   if (menuBtn) {
-    menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    menuBtn.addEventListener('click', function () { var open = !nav.classList.contains('open'); setMenu(open); if (open) { var first = nav.querySelector('a'); if (first) first.focus(); } });
     $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   }
@@ -156,7 +155,7 @@
     }
     async function play() {
       if (running) return; running = true; btn.disabled = true;
-      line.setAttribute('opacity', 0); lcd.textContent = '0,000';
+      line.setAttribute('opacity', 0); lcd.textContent = dec(0);
       step(0); await wait(250); lcd.textContent = dec(KG); await wait(700);
       await travel(wa, 900); step(1); await wait(900);
       step(2); await travel(wb, 900); step(3); fill(); await wait(1300);
@@ -178,14 +177,14 @@
     var mode = 'conteo', step = 0, lines = [];
     function msgs() {
       return mode === 'conteo' ? [
-        T('Paso 0 de 3. La caja está sin conexión y guarda su conteo en una cola local.', 'Step 0 of 3. The register is offline and keeps its count in a local queue.'),
+        T('Paso 0 de 3. La caja está sin conexión y guarda su conteo en una cola local.', 'Step 0 of 3. The checkout is offline and keeps its count in a local queue.'),
         T('Paso 1 de 3. La web registra un conteo de 500 sobre la versión v7. El servidor pasa a v8.', 'Step 1 of 3. The web panel records a count of 500 on version v7. The server moves to v8.'),
-        T('Paso 2 de 3. La caja vuelve a tener conexión y envía su cola: un conteo de 200, también sobre v7.', 'Step 2 of 3. The register reconnects and sends its queue: a count of 200, also on v7.'),
+        T('Paso 2 de 3. La caja vuelve a tener conexión y envía su cola: un conteo de 200, también sobre v7.', 'Step 2 of 3. The checkout reconnects and sends its queue: a count of 200, also on v7.'),
         T('Paso 3 de 3. Dos conteos sobre la misma versión no se suman: el servidor pide conciliar. Probá reenviar la operación.', 'Step 3 of 3. Two counts on the same version are not added: the server asks for reconciliation. Try resending the operation.')
       ] : [
-        T('Paso 0 de 3. La caja está sin conexión y guarda una entrada de 200 unidades en su cola.', 'Step 0 of 3. The register is offline and queues a delivery of 200 units.'),
+        T('Paso 0 de 3. La caja está sin conexión y guarda una entrada de 200 unidades en su cola.', 'Step 0 of 3. The checkout is offline and queues a delivery of 200 units.'),
         T('Paso 1 de 3. La web registra un conteo de 500 sobre la versión v7. El servidor pasa a v8.', 'Step 1 of 3. The web panel records a count of 500 on version v7. The server moves to v8.'),
-        T('Paso 2 de 3. La caja vuelve a tener conexión y envía la entrada de +200.', 'Step 2 of 3. The register reconnects and sends the +200 delivery.'),
+        T('Paso 2 de 3. La caja vuelve a tener conexión y envía la entrada de +200.', 'Step 2 of 3. The checkout reconnects and sends the +200 delivery.'),
         T('Paso 3 de 3. Una entrada real sí se suma al conteo: 700. Probá reenviar la operación.', 'Step 3 of 3. A real delivery is added to the count: 700. Try resending the operation.')
       ];
     }
@@ -211,13 +210,13 @@
     next.addEventListener('click', function () {
       if (step >= 3) return; step++;
       if (step === 1) lines.push(['web: conteo 500 (base v7), aplicado, v8', 'web: count 500 (base v7), applied, v8']);
-      if (step === 3) lines.push(mode === 'conteo' ? ['caja: conteo 200 (base v7), conflicto con v8', 'register: count 200 (base v7), conflicts with v8'] : ['caja: entrada +200 (op c1-0412), aplicada, v9', 'register: delivery +200 (op c1-0412), applied, v9']);
+      if (step === 3) lines.push(mode === 'conteo' ? ['caja: conteo 200 (base v7), conflicto con v8', 'checkout: count 200 (base v7), conflicts with v8'] : ['caja: entrada +200 (op c1-0412), aplicada, v9', 'checkout: delivery +200 (op c1-0412), applied, v9']);
       render();
     });
     dup.addEventListener('click', function () {
-      lines.push(['caja: reenvío de la misma operación, ya registrada, sin cambios', 'register: same operation resent, already recorded, no change']);
+      lines.push(['caja: reenvío de la misma operación, ya registrada, sin cambios', 'checkout: same operation resent, already recorded, no change']);
       render();
-      status.textContent = T('El reenvío tiene la misma identidad: el servidor lo reconoce y no vuelve a sumar.', 'The resend has the same identity: the server recognises it and does not add it again.');
+      status.textContent = T('El reenvío tiene la misma identidad: el servidor lo reconoce y no vuelve a sumar.', 'The resend has the same identity: the server recognizes it and does not add it again.');
     });
     reset.addEventListener('click', function () { step = 0; lines = []; render(); });
     modeBtns.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.mode; modeBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); step = 0; lines = []; render(); }); });
@@ -247,7 +246,7 @@
     }
     function set(tr, confirmed, partial) { tr.textContent = ''; if (confirmed) tr.appendChild(document.createTextNode(confirmed)); if (partial) tr.appendChild(el('span', 'partial', partial)); }
     function staticState() {
-      token++; log.innerHTML = '';
+      token++; log.setAttribute('aria-live', 'polite'); log.innerHTML = '';
       script().forEach(function (t, i, all) {
         var n = node(t); n.st.textContent = T('confirmado', 'confirmed');
         set(n.tr, i === 0 ? all[2].late : t.final);
@@ -257,7 +256,7 @@
       play.disabled = false;
     }
     async function run() {
-      var my = ++token; log.innerHTML = ''; play.disabled = true; var nodes = [];
+      var my = ++token; log.innerHTML = ''; play.disabled = true; log.setAttribute('aria-live', 'off'); var nodes = [];
       var s = script();
       for (var i = 0; i < s.length; i++) {
         var t = s[i], n = node(t); nodes.push(n); log.appendChild(n.box);
@@ -272,7 +271,7 @@
         }
         await wait(650); if (my !== token) return;
       }
-      play.disabled = false;
+      log.setAttribute('aria-live', 'polite'); play.disabled = false;
     }
     play.addEventListener('click', function () { if (reduce) staticState(); else run(); });
     reset.addEventListener('click', staticState);
