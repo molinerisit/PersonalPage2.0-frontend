@@ -1,700 +1,633 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="es">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1" name="viewport" />
-  <title>Julian Molineris — AI Engineer &amp; Full Stack Developer (LLM · Node.js · TypeScript · Python)</title>
-  <meta content="AI Engineer y desarrollador Full Stack en Rosario, Argentina. Construyo productos con IA que llegan a producción: agentes conversacionales, RAG, automatización de procesos y SaaS end-to-end. Proyectos en producción con clientes reales." name="description" />
-  <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
-  <meta content="Julian Molineris — AI Engineer &amp; Full Stack Developer" property="og:title" />
-  <meta content="Agentes con IA, RAG y automatización sobre productos que ya están en producción. Portafolio, experiencia y contacto." property="og:description" />
-  <meta content="website" property="og:type" />
-  <meta content="https://julianmolineris.com" property="og:url" />
-  <meta content="https://julianmolineris.com/assets/venta-simple/vs-pos.png" property="og:image" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Julian Molineris — Software para el trabajo real</title>
+  <meta name="description" content="Julian Molineris, desarrollador de producto en Rosario, Argentina. Ajolote (punto de venta y gestión para comercios), un puente para conectar balanzas sin Wi-Fi, MetalSimple y Wazai." />
   <link rel="canonical" href="https://julianmolineris.com/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://julianmolineris.com/" />
+  <meta property="og:title" content="Julian Molineris — Software para el trabajo real" />
+  <meta property="og:description" content="Producto, software e integración de hardware a partir de problemas concretos de comercios." />
+  <meta property="og:image" content="https://julianmolineris.com/assets/p/og-julian.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F2EFEA" />
   <script type="application/ld+json">{
-    "@context":"https://schema.org",
-    "@type":"Person",
-    "name":"Julian Molineris",
-    "jobTitle":"AI Engineer & Full Stack Developer",
-    "url":"https://julianmolineris.com",
-    "knowsAbout":["Inteligencia artificial aplicada","LLM","Agentes conversacionales","RAG","Automatización de procesos","Node.js","TypeScript","Python","React","Next.js","PostgreSQL","IoT","ESP32"],
-    "sameAs":["https://github.com/molinerisit","https://linkedin.com/in/julianmolineris"],
-    "email":"mailto:julianmolinerisit@gmail.com",
-    "telephone":"+54 341-2527455",
-    "address":{"@type":"PostalAddress","addressLocality":"Rosario","addressCountry":"AR"}
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Julian Molineris",
+    "jobTitle": "Desarrollador de software y producto",
+    "url": "https://julianmolineris.com",
+    "image": "https://julianmolineris.com/assets/p/julian.webp",
+    "knowsAbout": ["Desarrollo de producto", "Python", "FastAPI", "PostgreSQL", "Next.js", "Electron", "Flutter", "ESP32", "Integración de hardware"],
+    "sameAs": ["https://github.com/molinerisit", "https://linkedin.com/in/julianmolineris"],
+    "email": "mailto:julianmolinerisit@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Rosario", "addressCountry": "AR" }
   }</script>
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { darkMode: 'class' }</script>
-
-  <!-- Fuentes -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-
-  <!-- Google reCAPTCHA v2 -->
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-
-  <style>
-    body { font-family: 'Inter', sans-serif }
-    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif }
-  </style>
-
-  <script>
-    const setTheme = (t) => {
-      try { localStorage.setItem('theme', t) } catch (e) { };
-      if (t === 'dark') document.documentElement.classList.add('dark');
-      else document.documentElement.classList.remove('dark');
-      document.querySelectorAll('[data-theme-btn]').forEach(b => b.textContent = t === 'dark' ? 'Tema: 🌙' : 'Tema: ☀️')
-    };
-    (() => {
-      const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      if (saved === 'dark') document.documentElement.classList.add('dark')
-    })();
-    const I18N = {
-      es: {
-        nav_ai: 'IA aplicada', nav_projects: 'Proyectos', nav_experience: 'Experiencia', nav_contact: 'Contacto', nav_info: '/info', btn_cv: 'Descargar CV',
-        hero_subtitle: 'AI Engineer &amp; Full Stack Developer · LLM · Node.js · TypeScript · Python',
-        hero_tagline: 'Construyo productos con IA que llegan a producción, no que quedan en demo.<br>Rosario, Argentina · Disponible: Empleo full-time / Remoto (también freelance)',
-        hero_cta_projects: 'Ver proyectos', hero_cta_contact: 'Contactar',
-        section_ai: 'IA aplicada',
-        ai_intro: 'La IA es la mitad de lo que construyo hoy. No como demo ni como experimento: como funcionalidad que atiende clientes, decide riegos y genera contenido todos los días. Esto es lo que sé hacer con ella.',
-        ai1_t: 'Agentes conversacionales en producción',
-        ai1_d: 'Asistentes que venden y responden por web y WhatsApp, conectados al catálogo, los precios y el stock reales del negocio, con derivación a una persona cuando la consulta lo amerita. El que te atiende en esta página es uno de ellos.',
-        ai2_t: 'Pipelines multiagente',
-        ai2_d: 'Cadenas de agentes especializados que investigan, redactan, generan imágenes y publican, orquestados con colas de trabajo, reintentos y estado persistente. No un prompt suelto: un sistema que sobrevive a que falle un paso.',
-        ai3_t: 'RAG y búsqueda semántica',
-        ai3_d: 'Documentación, manuales y procedimientos convertidos en respuestas confiables mediante embeddings y recuperación de contexto, controlando qué fuentes puede citar el modelo y cuáles no.',
-        ai4_t: 'IA embebida en el producto',
-        ai4_d: 'Funcionalidades con IA dentro de un SaaS que ya factura: búsqueda de imágenes de producto, sugerencias sobre datos del comercio y asistencia al usuario sin sacarlo de la aplicación.',
-        ai5_t: 'IA sobre datos de sensores',
-        ai5_d: 'Decisiones de riego, clima e iluminación tomadas a partir del histórico de cada ciclo de cultivo, en lugar de umbrales fijos. IA donde el software toca el mundo físico.',
-        ai6_t: 'La ingeniería alrededor del modelo',
-        ai6_d: 'Lo que decide si un producto con IA aguanta: costo controlado por request, degradación elegante cuando la API del modelo falla, evaluación de las respuestas y límites explícitos de qué no debe contestar el agente.',
-        ai_note: 'Stack: APIs de LLM, embeddings y RAG, function calling, colas de trabajo con reintentos, Node.js/TypeScript y Python.',
-        section_projects: 'Proyectos destacados',
-        vs_badge: 'EN PRODUCCIÓN · CLIENTES REALES',
-        vs_title: 'Venta Simple — SaaS de gestión para comercios',
-        vs_desc: 'Plataforma completa que diseñé y construí end-to-end: POS de escritorio offline-first, panel web en la nube, app móvil y facturación electrónica AFIP/ARCA.',
-        vs_cta_case: 'Ver caso completo', vs_cta_demo: '🌐 Demo en vivo',
-        tag_ai: 'IA', orb_badge: 'EN PRODUCCIÓN · IA',
-        orb_title: 'Axiia / Kairos — Asistentes con IA',
-        orb_desc: 'Axiia es mi SaaS de asistentes con IA; Kairos —el que te atiende en esta web— vende y responde por web y WhatsApp conectado a los datos reales del negocio, y deriva a una persona cuando hace falta.',
-        orb_cta: 'Ver más',
-        agri_badge: 'PILOTO EN CAMPO · IA',
-        agri_title: 'AgriSense — Gestión de cultivo con IA',
-        agri_desc: 'Acompaña el cultivo en invernaderos desde la siembra hasta la cosecha: controla riego, ventilación, iluminación y temperatura con IA que aprende del histórico de cada ciclo, sobre nodos ESP32 propios y app móvil.',
-        agri_cta: 'Ver más',
-        lineup_badge: 'EN PRODUCCIÓN · +1 AÑO',
-        lineup_title: 'LINEup — Trazabilidad de cadena de frío',
-        lineup_desc: 'Monitoreo de temperatura en tiempo real para heladeras y cámaras comerciales con sensores ESP32. Histórico, alertas por WhatsApp, umbrales configurables y control de apertura de puerta por equipo. En uso hace más de 1 año en La Macelleria.',
-        lineup_cta: 'Ver más',
-        section_experience: 'Experiencia profesional',
-        exp_free_title: 'Desarrollador Full Stack — Freelance <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–Actualidad)</span>',
-        exp_free_b1: 'Diseñé y construí <strong>Venta Simple</strong>, un SaaS de gestión para comercios, hoy en producción con clientes reales y facturación electrónica AFIP/ARCA.',
-        exp_free_b2: '<strong>IA aplicada</strong>: agentes conversacionales para web y WhatsApp (Axiia / Kairos), pipelines multiagente para generación de contenido y RAG sobre documentación interna.',
-        exp_free_b3: 'End-to-end: arquitectura, backend/frontend, app móvil, firmware IoT y nube.',
-        exp_qa_title: 'QA Tester — uTest <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–2023)</span>',
-        exp_qa_b1: 'Testing funcional y manual en e-commerce para clientes internacionales.',
-        exp_qa_b2: 'Casos de prueba y reportes de bugs en Jira.',
-        exp_qa_b3: 'Selenium y Postman.',
-        exp_mac_title: 'Operaciones &amp; Tecnología — La Macelleria <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2019–2025)</span>',
-        exp_mac_b1: 'Lideré y capacité un equipo de 5 personas en sistemas digitales.',
-        exp_mac_b2: 'Diseñé e implementé un sistema interno (Node.js/Next.js) para stock, ventas y tickets.',
-        exp_mac_b3: 'Coordiné la apertura de un nuevo local desde la operativa tecnológica.',
-        rm_heading: 'Roadmap personal <span class="text-slate-500 dark:text-slate-400 text-xl ml-2 font-normal">(trayectoria y objetivos)</span>',
-        rm1_t: 'Nacimiento', rm1_d: 'Nací en Rosario, Argentina. Desde chico me atrajo la tecnología y la ciencia.',
-        rm2_t: 'Escuela Secundaria Técnica', rm2_d: 'Finalicé la secundaria en 2018 en Rosario. Participé en cursos de robótica y mis primeras prácticas con hardware y programación.',
-        rm3_t: 'NASA Space Apps Challenge', rm3_d: 'Participé en el hackatón internacional en Rosario. Ganamos la categoría local con un proyecto innovador.',
-        rm4_t: 'Ingreso a Ingeniería en Sistemas (UTN)', rm4_d: 'Aprobé el cursillo de ingreso y comencé la carrera. Tras el primer mes pausé para trabajar y apoyar económicamente en casa.',
-        rm5_t: 'La Macelleria (negocio familiar)', rm5_d: 'Digitalicé procesos y desarrollé soluciones internas de gestión. Aprendí a aplicar tecnología a problemas reales.',
-        rm6_t: 'Certificación Google IT Support & QA', rm6_d: 'Formación internacional orientada a práctica que consolidó testing, troubleshooting y soporte. Inicio en uTest como QA freelance.',
-        rm7_t: 'Primeros proyectos freelance', rm7_d: 'Desarrollo de aplicaciones y sistemas a medida para pequeños comercios, integrando software y automatización.',
-        rm8_t: 'Consolidación freelance', rm8_d: 'Profundicé en backend, frontend y QA en proyectos reales para PYMEs.',
-        rm9_t: 'Proyectos clave en producción', rm9_d: 'Venta Simple (gestión para comercios), Axiia / Kairos (asistentes con IA), AgriSense (IoT para viveros) y lanzamiento de Cibergaucho.',
-        rm10_t: 'Licenciatura en Informática (Universidad Siglo 21)', rm10_d: 'Con estabilidad económica retomé los estudios, ahora en la Licenciatura en Informática de la Universidad Siglo 21, combinando formación con proyectos en producción.',
-        rm11_t: 'Ecosistema de productos con IA en producción', rm11_d: 'Venta Simple con facturación electrónica AFIP/ARCA, agentes con IA (Axiia / Kairos) atendiendo clientes reales y soluciones IoT operando 24/7. Hoy el foco está en llevar IA a producción de verdad: que resuelva trabajo, no que impresione en una demo.',
-        faq: 'Preguntas frecuentes',
-        faq_q1: '¿Estás disponible para nuevas oportunidades?',
-        faq_a1: 'Sí. Busco sumarme a un equipo de desarrollo <strong>full-time (remoto o híbrido)</strong>, preferentemente en roles de <strong>IA aplicada o producto</strong>, y también tomo proyectos freelance. Escribime y coordinamos una call.',
-        faq_q2: '¿Cuál es tu stack principal?',
-        faq_a2: '<strong>IA</strong>: APIs de LLM, RAG con embeddings, function calling, agentes y pipelines multiagente con colas y reintentos. <strong>Backend</strong>: Node.js, TypeScript, Python. <strong>Frontend / mobile</strong>: React, Next.js, apps móviles. <strong>Datos</strong>: PostgreSQL, Supabase. <strong>IoT</strong>: ESP32. <strong>QA</strong>: Selenium, Postman, Jira.',
-        faq_q3: '¿Dónde puedo ver tus proyectos?',
-        faq_a3: 'En el <a class="underline hover:text-indigo-500" href="#proyectos">portafolio</a> y en GitHub: <a class="underline hover:text-indigo-500" href="https://github.com/molinerisit" rel="noopener" target="_blank">molinerisit</a>.',
-        faq_q4: '¿Tomás proyectos de IA para empresas?',
-        faq_a4: 'Sí, a través de <strong>Quebracho</strong>, el estudio de software e IA que fundé: auditorías de preparación para IA, agentes de atención, automatización de procesos y desarrollo a medida. Escribime y lo charlamos.',
-        section_contact: 'Contacto',
-        ct_intro: '¿Hablamos? Escribime y te respondo a la brevedad.<br><span class="text-xs text-slate-500">⏱️ Tiempo de respuesta promedio: <b>~5 horas</b>.</span>',
-        ct_ph_name: 'Tu nombre', ct_ph_email: 'Tu email', ct_ph_msg: 'Tu mensaje', ct_send: 'Enviar',
-        ct_channels: 'Otros canales', ct_availability: '🟢 Abierto a oportunidades y colaboraciones', ct_location: '📍 Rosario, Argentina · Remoto', ct_qr_caption: 'Escaneá para ver mi /info'
-      },
-      en: {
-        nav_ai: 'Applied AI', nav_projects: 'Projects', nav_experience: 'Experience', nav_contact: 'Contact', nav_info: '/info', btn_cv: 'Download CV',
-        hero_subtitle: 'AI Engineer &amp; Full Stack Developer · LLM · Node.js · TypeScript · Python',
-        hero_tagline: 'I build AI products that make it to production, not to a demo folder.<br>Rosario, Argentina · Available: Full-time employment / Remote (freelance too)',
-        hero_cta_projects: 'View projects', hero_cta_contact: 'Get in touch',
-        section_ai: 'Applied AI',
-        ai_intro: 'AI is half of what I build today. Not as a demo or an experiment: as functionality that serves customers, decides irrigation and generates content every single day. Here is what I can do with it.',
-        ai1_t: 'Conversational agents in production',
-        ai1_d: 'Assistants that sell and answer over web and WhatsApp, wired to the business’ real catalog, prices and stock, handing off to a human when the question calls for it. The one chatting with you here is one of them.',
-        ai2_t: 'Multi-agent pipelines',
-        ai2_d: 'Chains of specialized agents that research, write, generate images and publish, orchestrated with job queues, retries and persistent state. Not a loose prompt: a system that survives a failing step.',
-        ai3_t: 'RAG and semantic search',
-        ai3_d: 'Documentation, manuals and procedures turned into reliable answers through embeddings and context retrieval, controlling which sources the model may cite and which it may not.',
-        ai4_t: 'AI embedded in the product',
-        ai4_d: 'AI features inside a SaaS that already bills: product image search, suggestions over the shop’s own data and in-app user assistance without leaving the application.',
-        ai5_t: 'AI on sensor data',
-        ai5_d: 'Irrigation, climate and lighting decisions taken from the history of each growing cycle instead of fixed thresholds. AI where software touches the physical world.',
-        ai6_t: 'The engineering around the model',
-        ai6_d: 'What decides whether an AI product holds up: controlled cost per request, graceful degradation when the model API fails, response evaluation and explicit limits on what the agent must not answer.',
-        ai_note: 'Stack: LLM APIs, embeddings and RAG, function calling, job queues with retries, Node.js/TypeScript and Python.',
-        section_projects: 'Featured projects',
-        vs_badge: 'IN PRODUCTION · REAL CLIENTS',
-        vs_title: 'Venta Simple — Management SaaS for retail',
-        vs_desc: 'A complete platform I designed and built end-to-end: offline-first desktop POS, cloud web dashboard, mobile app and electronic invoicing (AFIP/ARCA).',
-        vs_cta_case: 'View full case', vs_cta_demo: '🌐 Live demo',
-        tag_ai: 'AI', orb_badge: 'IN PRODUCTION · AI',
-        orb_title: 'Axiia / Kairos — AI assistants',
-        orb_desc: 'Axiia is my AI-assistant SaaS; Kairos —the one chatting with you here— sells and replies over web and WhatsApp wired to the business’ real data, handing off to a human when needed.',
-        orb_cta: 'Learn more',
-        agri_badge: 'FIELD PILOT · AI',
-        agri_title: 'AgriSense — AI-driven crop management',
-        agri_desc: 'Follows greenhouse crops from sowing to harvest: controls irrigation, ventilation, lighting and temperature with AI that learns from each cycle’s history, on custom ESP32 nodes and a mobile app.',
-        agri_cta: 'Learn more',
-        lineup_badge: 'IN PRODUCTION · 1+ YEAR',
-        lineup_title: 'LINEup — Cold-chain traceability',
-        lineup_desc: 'Real-time temperature monitoring for commercial fridges and cold rooms with ESP32 sensors. History, WhatsApp alerts, configurable thresholds and per-unit door-open control. In use for over a year at La Macelleria.',
-        lineup_cta: 'Learn more',
-        section_experience: 'Professional experience',
-        exp_free_title: 'Full Stack Developer — Freelance <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–Present)</span>',
-        exp_free_b1: 'Designed and built <strong>Venta Simple</strong>, a management SaaS for retail, now in production with real clients and AFIP/ARCA electronic invoicing.',
-        exp_free_b2: '<strong>Applied AI</strong>: conversational agents for web and WhatsApp (Axiia / Kairos), multi-agent content pipelines and RAG over internal documentation.',
-        exp_free_b3: 'End-to-end: architecture, backend/frontend, mobile app, IoT firmware and cloud.',
-        exp_qa_title: 'QA Tester — uTest <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–2023)</span>',
-        exp_qa_b1: 'Functional and manual testing on e-commerce for international clients.',
-        exp_qa_b2: 'Test cases and bug reports in Jira.',
-        exp_qa_b3: 'Selenium and Postman.',
-        exp_mac_title: 'Operations &amp; Technology — La Macelleria <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2019–2025)</span>',
-        exp_mac_b1: 'Led and trained a team of 5 on digital systems.',
-        exp_mac_b2: 'Designed and implemented an internal system (Node.js/Next.js) for stock, sales and tickets.',
-        exp_mac_b3: 'Coordinated the opening of a new store from the tech operations side.',
-        rm_heading: 'Personal roadmap <span class="text-slate-500 dark:text-slate-400 text-xl ml-2 font-normal">(journey & goals)</span>',
-        rm1_t: 'Born', rm1_d: 'Born in Rosario, Argentina. Drawn to technology and science from an early age.',
-        rm2_t: 'Technical High School', rm2_d: 'Finished high school in 2018 in Rosario. Took robotics courses and my first hands-on work with hardware and programming.',
-        rm3_t: 'NASA Space Apps Challenge', rm3_d: 'Took part in the international hackathon in Rosario. We won the local category with an innovative project.',
-        rm4_t: 'Started Information Systems Engineering (UTN)', rm4_d: 'Passed the entrance course and started the degree. After the first month I paused to work and help support my family.',
-        rm5_t: 'La Macelleria (family business)', rm5_d: 'Digitized processes and built internal management solutions. Learned to apply technology to real problems.',
-        rm6_t: 'Google IT Support & QA Certification', rm6_d: 'Practice-oriented international training that consolidated testing, troubleshooting and support. Started at uTest as a freelance QA.',
-        rm7_t: 'First freelance projects', rm7_d: 'Built custom apps and systems for small businesses, combining software and automation.',
-        rm8_t: 'Freelance consolidation', rm8_d: 'Went deeper into backend, frontend and QA on real projects for SMEs.',
-        rm9_t: 'Key projects in production', rm9_d: 'Venta Simple (retail management), Axiia / Kairos (AI assistants), AgriSense (IoT for nurseries) and the launch of Cibergaucho.',
-        rm10_t: 'Computer Science degree (Universidad Siglo 21)', rm10_d: 'With financial stability I resumed my studies, now in the Computer Science degree at Universidad Siglo 21, combining education with projects in production.',
-        rm11_t: 'An AI product ecosystem in production', rm11_d: 'Venta Simple with AFIP/ARCA electronic invoicing, AI agents (Axiia / Kairos) serving real customers and IoT solutions running 24/7. The focus today is taking AI to real production: solving work, not impressing in a demo.',
-        faq: 'FAQ',
-        faq_q1: 'Are you open to new opportunities?',
-        faq_a1: 'Yes. I’m looking to join a development team <strong>full-time (remote or hybrid)</strong>, preferably in <strong>applied AI or product</strong> roles, and I also take on freelance projects. Drop me a line and let’s set up a call.',
-        faq_q2: 'What is your main stack?',
-        faq_a2: '<strong>AI</strong>: LLM APIs, RAG with embeddings, function calling, agents and multi-agent pipelines with queues and retries. <strong>Backend</strong>: Node.js, TypeScript, Python. <strong>Frontend / mobile</strong>: React, Next.js, mobile apps. <strong>Data</strong>: PostgreSQL, Supabase. <strong>IoT</strong>: ESP32. <strong>QA</strong>: Selenium, Postman, Jira.',
-        faq_q3: 'Where can I see your projects?',
-        faq_a3: 'In the <a class="underline hover:text-indigo-500" href="#proyectos">portfolio</a> and on GitHub: <a class="underline hover:text-indigo-500" href="https://github.com/molinerisit" rel="noopener" target="_blank">molinerisit</a>.',
-        faq_q4: 'Do you take on AI projects for companies?',
-        faq_a4: 'Yes, through <strong>Quebracho</strong>, the software and AI studio I founded: AI readiness audits, customer-facing agents, process automation and custom development. Drop me a line and let’s talk.',
-        section_contact: 'Contact',
-        ct_intro: 'Let’s talk. Drop me a line and I’ll reply shortly.<br><span class="text-xs text-slate-500">⏱️ Average response time: <b>~5 hours</b>.</span>',
-        ct_ph_name: 'Your name', ct_ph_email: 'Your email', ct_ph_msg: 'Your message', ct_send: 'Send',
-        ct_channels: 'Other channels', ct_availability: '🟢 Open to opportunities and collaborations', ct_location: '📍 Rosario, Argentina · Remote', ct_qr_caption: 'Scan to open my /info'
-      }
-    };
-    function setLang(l) {
-      localStorage.lang = l;
-      const dict = I18N[l] || I18N.es;
-      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (dict[k] != null) el.innerHTML = dict[k]; });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (dict[k] != null) el.setAttribute('placeholder', dict[k]); });
-      document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('opacity-60', b.dataset.lang !== l));
-      document.querySelectorAll('a[data-i18n="btn_cv"]').forEach(a => { a.href = (l === 'en') ? 'CV_Julian_Molineris_EN.pdf' : 'CV_Julian_Molineris.pdf'; });
-      document.documentElement.lang = l;
-      window.dispatchEvent(new CustomEvent('jm:lang', { detail: { lang: l } }));
-    }
-    window.addEventListener('DOMContentLoaded', () => setLang(localStorage.lang || 'es'));
-    function toggleMenu(force) {
-      const menu = document.getElementById('mobile-menu');
-      const open = document.getElementById('menu-icon-open');
-      const close = document.getElementById('menu-icon-close');
-      const btn = document.getElementById('menu-btn');
-      if (!menu) return;
-      const show = (typeof force === 'boolean') ? force : menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', !show);
-      if (open) open.classList.toggle('hidden', show);
-      if (close) close.classList.toggle('hidden', !show);
-      if (btn) btn.setAttribute('aria-expanded', String(show));
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/p/ajolote-caja-800.webp" imagesrcset="assets/p/ajolote-caja-800.webp 800w, assets/p/ajolote-caja-1600.webp 1362w" imagesizes="(max-width: 900px) 92vw, 46vw" />
+  <link rel="stylesheet" href="assets/site.css?v=1" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
 
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-200/60 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
-
-  <!-- Header -->
-  <header class="border-b border-slate-200/70 dark:border-slate-700/60 bg-white/70 backdrop-blur-md dark:bg-slate-900/60 sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a class="flex items-center gap-3 group" href="index.html">
-        <img alt="JM" class="w-8 h-8 group-hover:scale-110 transition-transform" src="assets/favicon.svg" />
-        <span class="font-semibold text-lg">Julian Molineris</span>
+  <header class="site-head" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Julian Molineris, inicio">
+        <span class="brand-mark" aria-hidden="true">JM</span>
+        <span>Julian Molineris</span>
       </a>
-      <nav class="hidden sm:flex items-center gap-6 text-sm">
-        <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_ai" href="#ia">IA aplicada</a>
-        <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_projects" href="#proyectos">Proyectos</a>
-        <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_experience" href="#experiencia">Experiencia</a>
-        <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_contact" href="#contacto">Contacto</a>
-        <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_info" href="info.html">/info</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#ajolote">Ajolote</a>
+        <a href="#balanza">Balanza</a>
+        <a href="#ingenieria">Ingeniería</a>
+        <a href="#mas">Más proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a class="nav-cta" href="#contacto">Contacto</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <a class="hidden sm:inline-block px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs hover:bg-indigo-700" data-i18n="btn_cv" download href="CV_Julian_Molineris.pdf">Descargar CV</a>
-        <button class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs hover:bg-slate-100 dark:hover:bg-slate-800" data-theme-btn aria-label="Cambiar tema claro/oscuro" onclick="setTheme(document.documentElement.classList.contains('dark')?'light':'dark')">Tema</button>
-        <div class="hidden sm:flex items-center gap-1 text-xs ml-2">
-          <button class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" data-lang="es" aria-label="Cambiar idioma a español" onclick="setLang('es')">ES</button>
-          <button class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 opacity-60 hover:bg-slate-100 dark:hover:bg-slate-800" data-lang="en" aria-label="Switch language to English" onclick="setLang('en')">EN</button>
-        </div>
-        <!-- Botón menú mobile -->
-        <button id="menu-btn" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu()">
-          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
     </div>
-    <!-- Menú mobile desplegable -->
-    <nav id="mobile-menu" class="sm:hidden hidden border-t border-slate-200/70 dark:border-slate-700/60 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1 text-sm">
-        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_ai" href="#ia" onclick="toggleMenu(false)">IA aplicada</a>
-        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_projects" href="#proyectos" onclick="toggleMenu(false)">Proyectos</a>
-        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_experience" href="#experiencia" onclick="toggleMenu(false)">Experiencia</a>
-        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_contact" href="#contacto" onclick="toggleMenu(false)">Contacto</a>
-        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_info" href="info.html">/info</a>
-        <a class="px-2 py-2 rounded-lg bg-indigo-600 text-white text-center mt-1" data-i18n="btn_cv" download href="CV_Julian_Molineris.pdf">Descargar CV</a>
-        <div class="flex items-center gap-1 text-xs mt-2">
-          <button class="px-3 py-1 rounded border border-slate-300 dark:border-slate-700" data-lang="es" aria-label="Cambiar idioma a español" onclick="setLang('es')">ES</button>
-          <button class="px-3 py-1 rounded border border-slate-300 dark:border-slate-700 opacity-60" data-lang="en" aria-label="Switch language to English" onclick="setLang('en')">EN</button>
-        </div>
-      </div>
-    </nav>
   </header>
 
-  <!-- Hero -->
-  <section class="bg-gradient-to-br from-indigo-700 via-purple-600 to-cyan-500 text-white relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-[1fr,360px] gap-10 items-center relative z-10">
-      <div>
-        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Julian Molineris</h1>
-        <p class="mt-2 text-indigo-100/90 text-xl font-medium" data-i18n="hero_subtitle">Full Stack Developer · React · Next.js · Node.js · TypeScript</p>
-        <p class="mt-3 text-indigo-50 text-base" data-i18n="hero_tagline">Construyo SaaS y soluciones end-to-end para negocios reales.<br>Rosario, Argentina · Disponible: Empleo full-time / Remoto (también freelance)</p>
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a class="px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm transition-all text-lg font-medium" data-i18n="hero_cta_projects" href="#proyectos">Ver proyectos</a>
-          <a class="px-6 py-3 rounded-full bg-cyan-400 hover:bg-cyan-300 text-indigo-900 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-opacity-75 transition-all" data-i18n="hero_cta_contact" href="#contacto">Contactar</a>
-        </div>
-      </div>
-      <div class="justify-self-center md:justify-self-end">
-        <img alt="Foto de perfil de Julian Molineris" class="w-60 h-60 object-cover rounded-full ring-4 ring-white/30 shadow-2xl" src="assets/profile.jpg" />
-      </div>
-    </div>
-  </section>
+  <main id="main">
 
-  <main class="max-w-6xl mx-auto px-4 py-16">
-    <!-- IA aplicada -->
-    <section class="mb-16" id="ia">
-      <div class="flex flex-wrap items-center gap-3 mb-3">
-        <h2 class="text-3xl font-bold" data-i18n="section_ai">IA aplicada</h2>
-        <span class="px-3 py-1 rounded-full bg-violet-600 text-white text-xs font-bold tracking-wide">FOCO ACTUAL</span>
-      </div>
-      <p class="text-slate-600 dark:text-slate-400 max-w-3xl mb-8" data-i18n="ai_intro">La IA es la mitad de lo que construyo hoy. No como demo ni como experimento: como funcionalidad que atiende clientes, decide riegos y genera contenido todos los días. Esto es lo que sé hacer con ella.</p>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12a8 8 0 0 1-8 8H7l-4 3v-5.2A8 8 0 0 1 13 4a8 8 0 0 1 8 8Z"/></svg>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-id">
+            <img src="assets/p/julian.webp" width="64" height="64" alt="Retrato de Julian Molineris" />
+            <div><strong>Julian Molineris</strong><span>Producto · software · hardware — Rosario, Argentina</span></div>
           </div>
-          <h3 class="font-bold text-lg mb-2" data-i18n="ai1_t">Agentes conversacionales en producción</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai1_d">Asistentes que venden y responden por web y WhatsApp, conectados al catálogo, los precios y el stock reales del negocio, con derivación a una persona cuando la consulta lo amerita. El que te atiende en esta página es uno de ellos.</p>
-        </article>
-
-        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path stroke-linecap="round" d="M8.5 6h7M7 8.2 10.8 15.9M17 8.2 13.2 15.9"/></svg>
+          <h1 id="hero-title">Diseño software que entiende el <em>trabajo real</em>.</h1>
+          <p class="lead">Desarrollo productos e integraciones de hardware y software a partir de problemas concretos de comercios: cobrar, pesar, controlar stock y entender los números. Los construyo, los pruebo en operación y los mejoro.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#ajolote">Ver Ajolote</a>
+            <a class="btn btn-ghost" href="#contacto">Escribirme</a>
+            <a class="btn btn-ghost" href="CV_Julian_Molineris.pdf">CV (PDF)</a>
           </div>
-          <h3 class="font-bold text-lg mb-2" data-i18n="ai2_t">Pipelines multiagente</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai2_d">Cadenas de agentes especializados que investigan, redactan, generan imágenes y publican, orquestados con colas de trabajo, reintentos y estado persistente. No un prompt suelto: un sistema que sobrevive a que falle un paso.</p>
-        </article>
-
-        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h8l4 4v14H6z"/><path stroke-linecap="round" d="M9.5 12.5h5M9.5 16h3"/><circle cx="17" cy="17.5" r="3.2"/><path stroke-linecap="round" d="m19.4 19.9 2.1 2.1"/></svg>
-          </div>
-          <h3 class="font-bold text-lg mb-2" data-i18n="ai3_t">RAG y búsqueda semántica</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai3_d">Documentación, manuales y procedimientos convertidos en respuestas confiables mediante embeddings y recuperación de contexto, controlando qué fuentes puede citar el modelo y cuáles no.</p>
-        </article>
-
-        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path stroke-linecap="round" d="M8 21h8M12 18v3M7.5 12.5l2.5 2.5 6-6"/></svg>
-          </div>
-          <h3 class="font-bold text-lg mb-2" data-i18n="ai4_t">IA embebida en el producto</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai4_d">Funcionalidades con IA dentro de un SaaS que ya factura: búsqueda de imágenes de producto, sugerencias sobre datos del comercio y asistencia al usuario sin sacarlo de la aplicación.</p>
-        </article>
-
-        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4-3-6.5-6-6.5-9.5A6.5 6.5 0 0 1 12 5a6.5 6.5 0 0 1 6.5 6.5C18.5 15 16 18 12 21Z"/><path stroke-linecap="round" d="M12 21V9"/><path stroke-linecap="round" d="M12 13.5 9 11M12 16.5l3-2.5"/></svg>
-          </div>
-          <h3 class="font-bold text-lg mb-2" data-i18n="ai5_t">IA sobre datos de sensores</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai5_d">Decisiones de riego, clima e iluminación tomadas a partir del histórico de cada ciclo de cultivo, en lugar de umbrales fijos. IA donde el software toca el mundo físico.</p>
-        </article>
-
-        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6.5v5c0 4.6 3.2 8.5 8 9.5 4.8-1 8-4.9 8-9.5v-5L12 3Z"/><path stroke-linecap="round" d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h3 class="font-bold text-lg mb-2" data-i18n="ai6_t">La ingeniería alrededor del modelo</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai6_d">Lo que decide si un producto con IA aguanta: costo controlado por request, degradación elegante cuando la API del modelo falla, evaluación de las respuestas y límites explícitos de qué no debe contestar el agente.</p>
-        </article>
-      </div>
-
-      <p class="mt-6 text-sm text-slate-500 dark:text-slate-400" data-i18n="ai_note">Stack: APIs de LLM, embeddings y RAG, function calling, colas de trabajo con reintentos, Node.js/TypeScript y Python.</p>
-    </section>
-
-    <!-- Proyectos -->
-    <section class="mb-16" id="proyectos">
-      <h2 class="text-3xl font-bold mb-8 text-center sm:text-left" data-i18n="section_projects">Proyectos destacados</h2>
-
-      <!-- Flagship: Venta Simple -->
-      <article class="rounded-2xl overflow-hidden border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-800 shadow-xl mb-8">
-        <div class="grid md:grid-cols-2 gap-0">
-          <div class="bg-slate-50 dark:bg-slate-900/40 flex items-center justify-center p-6">
-            <img loading="lazy" src="assets/venta-simple/vs-pos.png" alt="Punto de venta de Venta Simple con impresora y lector" class="w-full max-w-sm rounded-lg" />
-          </div>
-          <div class="p-6 md:p-8 flex flex-col justify-center">
-            <span class="self-start px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold tracking-wide" data-i18n="vs_badge">EN PRODUCCIÓN · CLIENTES REALES</span>
-            <h3 class="font-extrabold text-2xl mt-3" data-i18n="vs_title">Venta Simple — SaaS de gestión para comercios</h3>
-            <p class="text-slate-600 dark:text-slate-400 mt-2" data-i18n="vs_desc">Plataforma completa que diseñé y construí end-to-end: POS de escritorio offline-first, panel web en la nube, app móvil y facturación electrónica AFIP/ARCA.</p>
-            <div class="mt-4 flex flex-wrap gap-2 text-xs">
-              <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 font-medium">Next.js</span>
-              <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 font-medium">FastAPI</span>
-              <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 font-medium">Electron</span>
-              <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 font-medium">App móvil</span>
-              <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 font-medium">Supabase</span>
-            </div>
-            <div class="mt-5 flex flex-wrap gap-3">
-              <a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition" href="project-venta-simple.html" data-i18n="vs_cta_case">Ver caso completo</a>
-              <a class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 text-white text-sm font-semibold hover:bg-cyan-400 transition" href="https://ventasimple.cloud" target="_blank" rel="noopener" data-i18n="vs_cta_demo">🌐 Demo en vivo</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <div class="flex h-44 border-b border-slate-200 dark:border-slate-700">
-            <div class="w-1/2 flex items-center justify-center p-5 bg-gradient-to-br from-indigo-50 to-sky-100">
-              <img loading="lazy" src="assets/kairo.png" alt="Logo del asistente de IA Kairos" class="max-h-24 w-auto object-contain drop-shadow-md" />
-            </div>
-            <div class="w-1/2 overflow-hidden bg-slate-100 dark:bg-slate-900">
-              <img loading="lazy" src="assets/axiia/axiia-chat.jpg" alt="Conversación con el asistente de IA Kairos respondiendo por chat" class="w-full h-full object-cover object-top object-left" />
-            </div>
-          </div>
-          <div class="p-6">
-            <span class="inline-block mb-2 px-3 py-1 rounded-full bg-violet-600 text-white text-xs font-bold tracking-wide" data-i18n="orb_badge">EN PRODUCCIÓN · IA</span>
-            <h3 class="font-bold text-xl mb-2" data-i18n="orb_title">Axiia / Kairos — Asistentes con IA</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="orb_desc">Axiia es mi SaaS de asistentes con IA; Kairos —el que te atiende en esta web— vende y responde por web y WhatsApp conectado a los datos reales del negocio, y deriva a una persona cuando hace falta.</p>
-            <div class="mt-4 flex flex-wrap gap-2 text-xs">
-              <span class="px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-900 text-violet-800 dark:text-violet-200 font-medium">LLM</span>
-              <span class="px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-900 text-violet-800 dark:text-violet-200 font-medium">RAG</span>
-              <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 font-medium">Node.js</span>
-              <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 font-medium">WhatsApp</span>
-            </div>
-            <a class="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition" href="project-kairos-ia.html" data-i18n="orb_cta">Ver más</a>
-          </div>
-        </article>
-        <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <div class="flex h-44 border-b border-slate-200 dark:border-slate-700">
-            <div class="w-1/2 flex items-center justify-center p-4 bg-gradient-to-br from-sky-50 to-cyan-100">
-              <img loading="lazy" src="assets/iot/lineup-wordmark.png" alt="Logo de LINEup" class="max-h-16 max-w-[88%] w-auto object-contain" />
-            </div>
-            <div class="w-1/2 overflow-hidden bg-slate-100 dark:bg-slate-900">
-              <img loading="lazy" src="assets/iot/lineup-mockup.jpg" alt="App LINEup mostrando monitoreo de cámaras frigoríficas en tiempo real" class="w-full h-full object-cover object-center" />
-            </div>
-          </div>
-          <div class="p-6">
-            <span class="inline-block mb-2 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold tracking-wide" data-i18n="lineup_badge">EN PRODUCCIÓN · +1 AÑO</span>
-            <h3 class="font-bold text-xl mb-2" data-i18n="lineup_title">LINEup — Trazabilidad de cadena de frío</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="lineup_desc">Monitoreo de temperatura en tiempo real para heladeras y cámaras comerciales con sensores ESP32. Histórico, alertas por WhatsApp, umbrales configurables y control de apertura de puerta por equipo. En uso hace más de 1 año en La Macelleria.</p>
-            <div class="mt-4 flex flex-wrap gap-2 text-xs">
-              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">ESP32</span>
-              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">App móvil</span>
-              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">Node.js</span>
-              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">WhatsApp</span>
-            </div>
-            <a class="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition" href="project-lineup.html" data-i18n="lineup_cta">Ver más</a>
-          </div>
-        </article>
-        <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <div class="flex h-44 border-b border-slate-200 dark:border-slate-700">
-            <div class="w-1/2 flex items-center justify-center p-4 bg-gradient-to-br from-emerald-50 to-green-100">
-              <img loading="lazy" src="assets/iot/agrisense-wordmark.png" alt="Logo de AgriSense" class="max-h-16 max-w-[88%] w-auto object-contain" />
-            </div>
-            <div class="w-1/2 overflow-hidden bg-slate-100 dark:bg-slate-900">
-              <img loading="lazy" src="assets/iot/agri-home.png" alt="App AgriSense con módulos de humedad, nivel de tanque y riego" class="w-full h-full object-cover object-top" />
-            </div>
-          </div>
-          <div class="p-6">
-            <span class="inline-block mb-2 px-3 py-1 rounded-full bg-violet-600 text-white text-xs font-bold tracking-wide" data-i18n="agri_badge">PILOTO EN CAMPO · IA</span>
-            <h3 class="font-bold text-xl mb-2" data-i18n="agri_title">AgriSense — Gestión de cultivo con IA</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="agri_desc">Acompaña el cultivo en invernaderos desde la siembra hasta la cosecha: controla riego, ventilación, iluminación y temperatura con IA que aprende del histórico de cada ciclo, sobre nodos ESP32 propios y app móvil.</p>
-            <div class="mt-4 flex flex-wrap gap-2 text-xs">
-              <span class="px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-900 text-violet-800 dark:text-violet-200 font-medium" data-i18n="tag_ai">IA</span>
-              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">ESP32</span>
-              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">App móvil</span>
-              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">IoT</span>
-            </div>
-            <a class="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 transition" href="project-agrisense.html" data-i18n="agri_cta">Ver más</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Experiencia -->
-    <section class="mb-16" id="experiencia">
-      <h2 class="text-3xl font-bold mb-8 text-center sm:text-left" data-i18n="section_experience">Experiencia profesional</h2>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg">
-          <h3 class="font-bold text-xl mb-2" data-i18n="exp_free_title">Desarrollador Full Stack — Freelance <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–Actualidad)</span></h3>
-          <ul class="list-disc ml-5 mt-4 space-y-2 text-slate-700 dark:text-slate-300 text-base">
-            <li data-i18n="exp_free_b1">Diseñé y construí <strong>Venta Simple</strong>, un SaaS de gestión para comercios, hoy en producción con clientes reales.</li>
-            <li data-i18n="exp_free_b2">Axiia: plataforma SaaS de asistentes con IA (agente Kairos) para atención al cliente por web y WhatsApp.</li>
-            <li data-i18n="exp_free_b3">End-to-end: arquitectura, backend/frontend, app móvil y nube.</li>
+          <ul class="hero-proof">
+            <li>Ajolote en uso en el comercio familiar desde marzo de 2025</li>
+            <li>Puente propio para balanzas con salida serie</li>
+            <li>Remoto o contractor</li>
           </ul>
         </div>
-        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg">
-          <h3 class="font-bold text-xl mb-2" data-i18n="exp_qa_title">QA Tester — uTest <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–2023)</span></h3>
-          <ul class="list-disc ml-5 mt-4 space-y-2 text-slate-700 dark:text-slate-300 text-base">
-            <li data-i18n="exp_qa_b1">Testing funcional y manual en e-commerce para clientes internacionales.</li>
-            <li data-i18n="exp_qa_b2">Casos de prueba y reportes de bugs en Jira.</li>
-            <li data-i18n="exp_qa_b3">Selenium y Postman.</li>
-          </ul>
+
+        <div class="hero-visual">
+          <figure class="shot shot-main">
+            <img src="assets/p/ajolote-caja-800.webp"
+                 srcset="assets/p/ajolote-caja-800.webp 800w, assets/p/ajolote-caja-1600.webp 1362w"
+                 sizes="(max-width: 900px) 92vw, 46vw" width="1362" height="723"
+                 alt="Pantalla de caja de Ajolote POS: una venta de prueba de aceite por 3.600 pesos, métodos de pago y cálculo de vuelto." fetchpriority="high" />
+          </figure>
+          <img class="shot-photo" src="assets/p/balanza-modulo-800.webp" width="800" height="1067" loading="lazy"
+               alt="Foto del módulo físico Ajolote POS sobre el banco de trabajo, con cable serie y carcasas impresas detrás." />
+          <span class="tag cap-a">Captura real (datos de prueba) · foto del prototipo</span>
         </div>
-        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg md:col-span-2">
-          <h3 class="font-bold text-xl mb-2" data-i18n="exp_mac_title">Operaciones &amp; Tecnología — La Macelleria <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2019–2025)</span></h3>
-          <ul class="list-disc ml-5 mt-4 space-y-2 text-slate-700 dark:text-slate-300 text-base">
-            <li data-i18n="exp_mac_b1">Lideré y capacité un equipo de 5 personas en sistemas digitales.</li>
-            <li data-i18n="exp_mac_b2">Diseñé e implementé un sistema interno (Node.js/Next.js) para stock, ventas y tickets.</li>
-            <li data-i18n="exp_mac_b3">Coordiné la apertura de un nuevo local desde la operativa tecnológica.</li>
+      </div>
+    </section>
+
+    <!-- ============ ÍNDICE DE TRABAJO ============ -->
+    <section class="wrap" id="trabajo" aria-labelledby="trabajo-title">
+      <h2 class="sr-only" id="trabajo-title">Trabajo</h2>
+      <nav class="work-index" aria-label="Proyectos">
+        <ol>
+          <li><a href="#ajolote"><span class="num">01</span><span class="name">Ajolote</span><span class="what">Punto de venta, panel web y app para comercios. Nació en el negocio familiar.</span><span class="tag live">En uso desde 03/2025</span></a></li>
+          <li><a href="#balanza"><span class="num">02</span><span class="name">Módulo de balanza</span><span class="what">Conectar balanzas que pesan bien pero no tienen Wi-Fi.</span><span class="tag proto">Prototipo con pruebas</span></a></li>
+          <li><a href="#ingenieria"><span class="num">03</span><span class="name">Casos de ingeniería</span><span class="what">Stock entre cajas, facturación con fallas, rentabilidad.</span><span class="tag">Problema → prueba</span></a></li>
+          <li><a href="#metalsimple"><span class="num">04</span><span class="name">MetalSimple</span><span class="what">Compra de metales: pesada, merma, ticket, caja y stock.</span><span class="tag dev">En desarrollo</span></a></li>
+          <li><a href="#wazai"><span class="num">05</span><span class="name">Wazai</span><span class="what">Traductor conversacional: latencia y continuidad del texto.</span><span class="tag dev">En desarrollo</span></a></li>
+          <li><a href="#temperatura"><span class="num">06</span><span class="name">Temperatura y frío</span><span class="what">Sensores, registro y consulta para cámaras y heladeras.</span><span class="tag">Antecedente</span></a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- ============ AJOLOTE ============ -->
+    <section class="sec" id="ajolote" aria-labelledby="ajolote-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="ajo-brand"><img src="assets/p/ajolote-mascota-800.webp" width="280" height="197" alt="" /><span>Ajolote</span></div>
+            <p class="eyebrow">Caso principal · desde 2024</p>
+            <h2 class="h-section" id="ajolote-title">Un sistema que nació detrás del mostrador.</h2>
+          </div>
+          <p class="lead">Ajolote nació de necesidades del comercio familiar. El trabajo cotidiano en caja me permitió detectar problemas, probar cambios y acompañar su uso real. Hoy evoluciona para que el comerciante no solo registre operaciones: también entienda sus números.</p>
+        </div>
+
+        <div class="story reveal">
+          <div>
+            <h3>El problema</h3>
+            <p>Cobrar rápido con o sin internet, saber qué hay en stock, facturar y cerrar la caja sin planillas paralelas. Y después, entender si el día dejó ganancia o solo movimiento de dinero.</p>
+          </div>
+          <div>
+            <h3>Lo que construí</h3>
+            <p>Un punto de venta de escritorio que sigue vendiendo sin conexión, un panel web, una app móvil y facturación electrónica con ARCA. Producto, desarrollo y pruebas a mi cargo, como desarrollador independiente.</p>
+          </div>
+          <div>
+            <h3>Cómo lo valido</h3>
+            <p>En el comercio familiar desde marzo de 2025, con pruebas automáticas, un laboratorio con varias cajas y aceptación manual en equipo real. Una suite que pasa no reemplaza instalar, imprimir y cobrar.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Pantallas de Ajolote">
+          <button role="tab" id="t-caja" aria-controls="p-caja" aria-selected="true">Caja</button>
+          <button role="tab" id="t-con" aria-controls="p-con" aria-selected="false" tabindex="-1">Estado de conexión</button>
+          <button role="tab" id="t-prod" aria-controls="p-prod" aria-selected="false" tabindex="-1">Productos</button>
+          <button role="tab" id="t-vis" aria-controls="p-vis" aria-selected="false" tabindex="-1">Modo visual</button>
+          <button role="tab" id="t-imp" aria-controls="p-imp" aria-selected="false" tabindex="-1">Importar catálogo</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="p-caja" aria-labelledby="t-caja">
+          <figure class="shot"><img loading="lazy" src="assets/p/ajolote-movimiento-800.webp" srcset="assets/p/ajolote-movimiento-800.webp 800w, assets/p/ajolote-movimiento-1600.webp 1271w" sizes="(max-width: 860px) 92vw, 58vw" width="1271" height="746" alt="Ajolote POS: ventana de movimiento de caja para registrar un ingreso o egreso con monto, concepto y número de comprobante." /></figure>
+          <div>
+            <h3>Caja que se puede explicar</h3>
+            <p>Cada ingreso o egreso que no es una venta queda registrado con concepto y comprobante. Así el cierre cuadra contra algo y no contra la memoria.</p>
+            <p class="small muted">Captura del entorno de pruebas, con datos ficticios.</p>
+          </div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="p-con" aria-labelledby="t-con" hidden>
+          <figure class="shot"><img loading="lazy" src="assets/p/ajolote-conexion-800.webp" srcset="assets/p/ajolote-conexion-800.webp 800w, assets/p/ajolote-conexion-1600.webp 1366w" sizes="(max-width: 860px) 92vw, 58vw" width="1366" height="761" alt="Ajolote POS: panel de estado de la conexión que separa internet, servidor de Ajolote, sincronización, facturación ARCA y Mercado Pago, cada uno con su diagnóstico." /></figure>
+          <div>
+            <h3>Decir qué falla, no solo que algo falla</h3>
+            <p>Internet, servidor, sincronización, ARCA y Mercado Pago se diagnostican por separado. La caja informa qué sigue funcionando (“podés seguir vendiendo”) y qué queda pendiente.</p>
+            <p class="small muted">Captura de una prueba con servicios desconectados a propósito.</p>
+          </div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="p-prod" aria-labelledby="t-prod" hidden>
+          <figure class="shot"><img loading="lazy" src="assets/p/ajolote-productos-800.webp" srcset="assets/p/ajolote-productos-800.webp 800w, assets/p/ajolote-productos-1600.webp 1366w" sizes="(max-width: 860px) 92vw, 58vw" width="1366" height="718" alt="Ajolote POS: listado de productos de prueba con stock, precio, margen y alertas de productos sin costo cargado." /></figure>
+          <div>
+            <h3>Margen visible desde el catálogo</h3>
+            <p>El listado marca productos sin costo cargado y margen bajo. Sin costo, la ganancia no se puede calcular: el sistema lo dice en lugar de mostrar un número inventado.</p>
+            <p class="small muted">Datos de prueba.</p>
+          </div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="p-vis" aria-labelledby="t-vis" hidden>
+          <figure class="shot"><img loading="lazy" src="assets/p/ajolote-modo-visual-800.webp" srcset="assets/p/ajolote-modo-visual-800.webp 800w, assets/p/ajolote-modo-visual-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 58vw" width="1600" height="896" alt="Ajolote POS en modo visual: grilla de productos con abreviaturas de colores para tocar en pantalla y carrito a la derecha." /></figure>
+          <div>
+            <h3>Para el que vende con el dedo</h3>
+            <p>Un modo de grilla táctil para mostradores donde no se escanea: verdulería, fiambres, productos sueltos.</p>
+            <p class="small muted">Captura durante el desarrollo.</p>
+          </div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="p-imp" aria-labelledby="t-imp" hidden>
+          <figure class="shot"><img loading="lazy" src="assets/p/ajolote-importar-800.webp" width="800" height="517" alt="Panel web de Ajolote: asistente de importación de catálogo en cinco pasos, desde archivo Excel, CSV o JSON hasta el resultado." /></figure>
+          <div>
+            <h3>Empezar sin cargar todo a mano</h3>
+            <p>Importación de catálogo desde Excel, CSV o JSON con mapeo de columnas y vista previa antes de confirmar.</p>
+            <p class="small muted">Panel web, captura de la incorporación.</p>
+          </div>
+        </div>
+
+        <div class="stack reveal" aria-label="Stack de Ajolote">
+          <div><b>Backend</b><span>Python · FastAPI · SQLAlchemy · PostgreSQL</span></div>
+          <div><b>Panel web</b><span>Next.js</span></div>
+          <div><b>Punto de venta</b><span>Electron · SQLite local, funciona sin conexión</span></div>
+          <div><b>App y hardware</b><span>Flutter · ESP32-C3 para la balanza</span></div>
+        </div>
+        <p class="small muted" style="margin-top:10px">Stack verificado en los repositorios el 27/11/2026.</p>
+
+        <div class="next-step reveal">
+          <span class="tag dev">En desarrollo</span>
+          <div>
+            <blockquote>“Nadie te enseñó a manejar un comercio. Para eso está Ajolote.”</blockquote>
+            <p>Lo que sigue: explicaciones dentro de las pantallas y lecciones para entender costos, distinguir dinero en caja de ganancia y mejorar la calidad de los datos. Es trabajo en curso, no una plataforma educativa ya publicada.</p>
+          </div>
+        </div>
+        <p style="margin-top:20px"><a class="btn btn-ghost" href="https://ajoloteapp.com" rel="noopener" target="_blank">Visitar ajoloteapp.com</a></p>
+      </div>
+    </section>
+
+    <!-- ============ BALANZA ============ -->
+    <section class="sec dark" id="balanza" aria-labelledby="balanza-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">Ajolote · hardware</p>
+            <h2 class="h-section" id="balanza-title">Modernizar el puesto sin tirar la balanza.</h2>
+          </div>
+          <p class="lead">Una balanza que todavía pesa bien puede quedar aislada porque no tiene Wi-Fi ni una interfaz moderna. Diseñé un puente para conectar balanzas compatibles con salida serie al sistema, y sumar una tablet o una computadora como interfaz: recibir el peso, operar con el catálogo y vincular la pesada con la venta.</p>
+        </div>
+
+        <div class="build reveal">
+          <figure>
+            <div class="ph"><img loading="lazy" src="assets/p/balanza-conectores-800.webp" width="800" height="1067" alt="Mano sosteniendo dos conectores serie DB9 durante el armado del cable." /></div>
+            <figcaption>Conectores serie y cableado</figcaption>
+          </figure>
+          <figure>
+            <div class="ph"><img loading="lazy" src="assets/p/balanza-carcasa-800.webp" width="800" height="600" alt="Carcasa blanca abierta con un adaptador de niveles serie y una placa ESP32 cableados adentro." /></div>
+            <figcaption>Electrónica dentro de la carcasa</figcaption>
+          </figure>
+          <figure>
+            <div class="ph"><img loading="lazy" src="assets/p/balanza-armado-800.webp" width="800" height="600" alt="Banco de trabajo con la carcasa abierta y una versión anterior del circuito armada sobre una placa azul." /></div>
+            <figcaption>Iteración: versión anterior al lado</figcaption>
+          </figure>
+          <figure>
+            <div class="ph"><img loading="lazy" src="assets/p/balanza-modulo-800.webp" width="800" height="1067" alt="Módulo Ajolote POS terminado, cerrado, con su cable, y más carcasas impresas detrás." /></div>
+            <figcaption>Módulo físico cerrado</figcaption>
+          </figure>
+        </div>
+        <p class="small muted" style="margin-top:12px">Fotos reales del banco de trabajo, de distintas iteraciones del prototipo.</p>
+
+        <div class="flow" id="flow">
+          <div class="flow-stage">
+            <svg viewBox="0 0 720 300" role="img" aria-labelledby="flow-svg-t flow-svg-d">
+              <title id="flow-svg-t">Recorrido de una lectura de peso</title>
+              <desc id="flow-svg-d">La balanza envía el peso por cable serie al módulo puente. El módulo lo envía por Wi-Fi a la pantalla de Ajolote, que lo agrega a la venta. Valores de ejemplo.</desc>
+              <path id="wire-a" class="svg-wire" d="M210 190 C 240 190, 250 150, 285 150" />
+              <path id="wire-b" class="svg-wire wifi" d="M445 150 C 480 150, 490 120, 520 120" />
+              <!-- balanza -->
+              <g class="svg-node" id="n-scale">
+                <rect class="box" x="20" y="100" width="190" height="150" rx="14" />
+                <rect x="40" y="118" width="150" height="46" rx="6" fill="#0d140d" stroke="#2b3b2b" />
+                <text id="fw-scale" class="svg-mono" x="115" y="150" text-anchor="middle">0,000</text>
+                <text class="svg-small" x="180" y="158" text-anchor="end">kg</text>
+                <rect x="40" y="188" width="150" height="10" rx="5" fill="#3a3a3a" />
+                <text class="svg-label" x="115" y="230" text-anchor="middle">Balanza existente</text>
+              </g>
+              <text class="svg-small" x="245" y="208" text-anchor="middle">cable serie</text>
+              <!-- módulo -->
+              <g class="svg-node" id="n-mod">
+                <rect class="box" x="285" y="100" width="160" height="100" rx="14" />
+                <text class="svg-label" x="365" y="130" text-anchor="middle">Módulo puente</text>
+                <text class="svg-small" x="365" y="154" text-anchor="middle">RS-232 → TTL</text>
+                <text class="svg-small" x="365" y="172" text-anchor="middle">ESP32-C3 · Wi-Fi</text>
+                <circle id="fw-led" cx="430" cy="114" r="4" fill="#444" />
+              </g>
+              <text class="svg-small" x="482" y="104" text-anchor="middle">Wi-Fi local</text>
+              <!-- pantalla -->
+              <g class="svg-node" id="n-pos">
+                <rect class="box" x="520" y="40" width="180" height="210" rx="14" />
+                <text class="svg-label" x="540" y="68">Ajolote · venta</text>
+                <rect x="536" y="82" width="148" height="1" fill="#3a3a3a" />
+                <g id="fw-line" opacity="0">
+                  <text class="svg-label" x="540" y="108">Producto por peso</text>
+                  <text id="fw-line-kg" class="svg-small" x="540" y="126">— kg × $ —</text>
+                  <text class="svg-small" x="540" y="156">Total</text>
+                  <text id="fw-line-total" class="svg-mono" style="font-size:18px;fill:#F2EFEA" x="684" y="158" text-anchor="end">$ —</text>
+                </g>
+                <rect x="536" y="200" width="148" height="34" rx="8" fill="#F26A00" opacity=".9" />
+                <text x="610" y="222" text-anchor="middle" font-weight="700" font-size="13" fill="#111">Registrar venta</text>
+              </g>
+              <circle id="packet" class="svg-packet" r="7" cx="210" cy="190" />
+              <text class="svg-small" x="20" y="285">Demostración · valores de ejemplo, no una medición</text>
+            </svg>
+          </div>
+          <div>
+            <h3 class="h-sub">Cómo viaja una lectura</h3>
+            <ol class="flow-steps" id="flow-steps">
+              <li>La balanza pesa y emite la lectura por su salida serie, si el modelo la tiene.</li>
+              <li>El módulo adapta los niveles eléctricos y el microcontrolador interpreta la trama de esa balanza.</li>
+              <li>El peso viaja por Wi-Fi dentro de la red del comercio.</li>
+              <li>Ajolote recibe el peso y lo vincula con el producto en la venta.</li>
+            </ol>
+            <div class="btn-row">
+              <button class="btn btn-accent" type="button" id="flow-play">Reproducir recorrido</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene reveal">
+          <figure class="shot">
+            <img loading="lazy" src="assets/p/balanza-sim-mostrador-800.webp" srcset="assets/p/balanza-sim-mostrador-800.webp 800w, assets/p/balanza-sim-mostrador-1600.webp 1448w" sizes="(max-width: 860px) 92vw, 52vw" width="1448" height="1086" alt="Imagen generada de un mostrador de carnicería con una balanza, el módulo Ajolote POS conectado y una tablet con la venta." />
+            <figcaption><span class="tag sim">Simulación</span> Escenario de uso ilustrado. No es la foto de una instalación.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img loading="lazy" src="assets/p/balanza-kretz-800.webp" width="800" height="1067" alt="Visor de una balanza Kretz del comercio mostrando la configuración de velocidad del puerto serie." style="max-height:440px;width:100%;object-fit:cover;object-position:50% 85%" /></div>
+            <figcaption>Balanza real del comercio, mostrando su configuración serie. Cada modelo se revisa antes de conectarlo.</figcaption>
+          </figure>
+        </div>
+
+        <div class="limits reveal">
+          <div>
+            <h3>Lo que está probado</h3>
+            <ul>
+              <li>Hardware real con telemetría del dispositivo (informe del 18/11/2026): suspensión, corte del sensor y una prueba continua de dos horas.</li>
+              <li>Una venta por peso completa en el punto de venta del entorno de pruebas.</li>
+              <li>Pruebas específicas del puente, de vuelta a cero y de la caja con balanza. No todas estaban integradas a CI en esa revisión.</li>
+            </ul>
+          </div>
+          <div class="no">
+            <h3>Lo que no afirmo</h3>
+            <ul>
+              <li>Compatibilidad con cualquier balanza: hay que comprobar salida, niveles eléctricos, protocolo y cableado.</li>
+              <li>Homologación metrológica ni equivalencia con equipos de grandes cadenas.</li>
+              <li>Una cifra de ahorro: el objetivo es bajar la inversión para modernizar, sin una comparación medida todavía.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INGENIERÍA ============ -->
+    <section class="sec paper-2" id="ingenieria" aria-labelledby="ing-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">Ingeniería en Ajolote</p>
+            <h2 class="h-section" id="ing-title">Las fallas que no aparecen en la demo.</h2>
+          </div>
+          <p class="lead">Cuatro problemas concretos, con la decisión que tomé y cómo la probé. Las cifras son de informes de trabajo con fecha y entorno: no son una certificación ni una reejecución de hoy.</p>
+        </div>
+
+        <div class="cases">
+          <!-- Inventario -->
+          <article class="case reveal" id="caso-inventario" aria-labelledby="c1">
+            <div class="case-top">
+              <h3 id="c1">Stock entre web y cajas: un conteo no es una entrada de mercadería</h3>
+              <span class="tag">Informes 13/11 y 18/11/2026</span>
+            </div>
+            <dl class="pdpr">
+              <div><dt>Problema</dt><dd>Un conteo de 500 en la web y otro de 200 en la caja podían terminar en 700: la sincronización trataba un conteo absoluto como un incremento.</dd></div>
+              <div><dt>Decisión</dt><dd>Cada cambio es una operación con identidad, tipo, origen y versión base. Se aplica una sola vez; si dos conteos chocan, se pide conciliar.</dd></div>
+              <div><dt>Prueba</dt><dd>24/24 casos de caja contra backend, 20/20 de contrato de inventario en PostgreSQL y 22/22 de inventario local.</dd></div>
+              <div><dt>Resultado</dt><dd>El conflicto se muestra como “Stock en revisión” y los reenvíos no vuelven a sumar.</dd></div>
+            </dl>
+
+            <div class="sync" id="sync" aria-labelledby="sync-title">
+              <div class="sync-bar">
+                <strong id="sync-title">Probalo: qué hace el servidor</strong>
+                <div class="seg" role="group" aria-label="Tipo de operación en la caja">
+                  <button type="button" data-mode="conteo" aria-pressed="true">Conteo físico</button>
+                  <button type="button" data-mode="entrada" aria-pressed="false">Entrada de mercadería</button>
+                </div>
+              </div>
+              <div class="sync-grid">
+                <div class="term">
+                  <h4>Panel web <span class="net">en línea</span></h4>
+                  <div class="small muted">Parte de la versión v7 · stock 300</div>
+                  <div class="op" id="op-web">conteo = 500 · base v7</div>
+                </div>
+                <div class="term server" aria-live="polite">
+                  <h4>Servidor</h4>
+                  <div class="stock" id="srv-stock">300</div>
+                  <div class="ver" id="srv-ver">versión v7</div>
+                  <ul class="log" id="srv-log"></ul>
+                </div>
+                <div class="term">
+                  <h4>Caja 1 <span class="net off" id="pos-net">sin conexión</span></h4>
+                  <div class="small muted">Parte de la versión v7 · stock 300</div>
+                  <div class="op" id="op-pos">conteo = 200 · base v7</div>
+                </div>
+              </div>
+              <div class="sync-out">
+                <div class="bad"><span>Si se suman como incrementos</span><b id="out-naive">700</b></div>
+                <div class="good"><span>Con operaciones y versión base</span><b id="out-good">Stock en revisión: 500 o 200</b></div>
+              </div>
+              <div class="sync-ctrl">
+                <button class="btn btn-primary" type="button" id="sync-next">Siguiente paso</button>
+                <button class="btn btn-ghost" type="button" id="sync-dup" disabled>Reenviar la misma operación</button>
+                <button class="btn btn-ghost" type="button" id="sync-reset">Reiniciar</button>
+                <p class="sync-status" id="sync-status" aria-live="polite">Paso 0 de 3 · La caja está sin conexión y registra su operación en una cola local.</p>
+              </div>
+              <p class="small muted" style="margin:10px 0 0">Simulación explicativa del caso. Los números son de ejemplo.</p>
+            </div>
+
+            <details class="more">
+              <summary>Qué cubrían las pruebas y qué quedó pendiente</summary>
+              <div class="body">
+                <ul>
+                  <li>Ventas sin conexión con cantidades decimales, dos cajas, reenvíos duplicados, ajuste web con ventas pendientes y operaciones anteriores a un conteo físico.</li>
+                  <li>El informe del 13/11 lo describe sin publicar. Una revisión del 18/11 indica que ya estaba en producción y que faltaba la verificación manual.</li>
+                </ul>
+                <p class="src">Fuente: informes de trabajo E01 y E03 (13/11 y 18/11/2026).</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Facturación -->
+          <article class="case reveal" aria-labelledby="c2">
+            <div class="case-top">
+              <h3 id="c2">Facturación: qué pasa cuando la respuesta no llega</h3>
+              <span class="tag proto">Ramas sin publicar · 18/11/2026</span>
+            </div>
+            <dl class="pdpr">
+              <div><dt>Problema</dt><dd>La conexión puede cortarse después de que ARCA autoriza un comprobante. Reemitir sin consultar el estado puede duplicarlo. Además, una cola ocupada agregaba esperas de hasta 20 segundos.</dd></div>
+              <div><dt>Decisión</dt><dd>Recuperar el estado antes de repetir. Reutilizar conexiones, coordinar emisiones entre cajas, quitar una espera de la cola y corregir dos fallas de recuperación del driver.</dd></div>
+              <div><dt>Prueba</dt><dd>81/81 pruebas con PostgreSQL y ambos drivers. Caída del servidor, pedidos duplicados y timeout después del CAE, repetidos cinco veces. Seis cortes de conexión contra un servidor real.</dd></div>
+              <div><dt>Resultado</dt><dd>En un banco con tres cajas y ARCA simulado se mantuvo la correlatividad y un CAE por pedido.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Límites de esta prueba</summary>
+              <div class="body">
+                <p>Los tiempos del banco usan ARCA simulado: no son tiempos reales de facturación en producción. Quedaban pendientes la homologación real, la impresión física y la medición de tiempos reales en el servidor de producción.</p>
+                <p class="src">Fuente: informe E02 (18/11/2026).</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Rentabilidad -->
+          <article class="case reveal" aria-labelledby="c3">
+            <div class="case-top">
+              <h3 id="c3">Rentabilidad: facturar, cobrar y ganar no son lo mismo</h3>
+              <span class="tag proto">Cambios locales · 25/11/2026</span>
+            </div>
+            <dl class="pdpr">
+              <div><dt>Problema</dt><dd>Usar el costo de hoy para una venta pasada cambia el margen histórico. Había dobles conteos y se mezclaban compras de mercadería, gastos, inversiones y retiros.</dd></div>
+              <div><dt>Decisión</dt><dd>Guardar el costo en cada venta y distinguir costo registrado, reconstruido, estimado o desconocido. Si falta información, la ganancia se marca como provisoria.</dd></div>
+              <div><dt>Prueba</dt><dd>Recorrido completo en un comercio ficticio de QA: rentabilidad, gastos, caja, insumos, compra mixta y una importación fiscal anonimizada.</dd></div>
+              <div><dt>Resultado</dt><dd>El asistente de WhatsApp sumaba el total de una venta una vez por cada línea y usaba el costo del día. Ahora usa las definiciones centrales de métricas.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Estado y riesgos abiertos</summary>
+              <div class="body">
+                <p>Commits locales, sin desplegar. La suite completa se ejecutó en un punto del trabajo; después del último cambio solo se corrió una parte (gestión y aislamiento entre comercios). El ancho móvil no quedó verificado. Siguen abiertos: compras mixtas desde el punto de venta, IVA para responsable inscripto y fechas de pago a proveedores.</p>
+                <p class="src">Fuente: informe E04 (25/11/2026).</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Confiabilidad -->
+          <article class="case reveal" aria-labelledby="c4">
+            <div class="case-top">
+              <h3 id="c4">Confiabilidad: probar una versión concreta</h3>
+              <span class="tag">Revisión 18/11/2026</span>
+            </div>
+            <dl class="pdpr">
+              <div><dt>Problema</dt><dd>“Los tests pasan” no dice qué versión del backend y qué versión de la caja se probaron juntas.</dd></div>
+              <div><dt>Decisión</dt><dd>Separar pruebas automáticas, banco de pruebas y aceptación manual, y probar siempre una pareja de versiones identificada.</dd></div>
+              <div><dt>Prueba</dt><dd>149/149 pasos locales para el backend <code>e42afdf</code> con el punto de venta candidato 1.6.18: backend sobre PostgreSQL, frontend, caja y sincronización de punta a punta.</dd></div>
+              <div><dt>Resultado</dt><dd>La misma revisión detectó que el laboratorio anterior se había desactualizado. La aceptación manual seguía pendiente.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Por qué no muestro un “1.000+ tests”</summary>
+              <div class="body">
+                <p>Archivos de tests, pasos y casos son unidades distintas: sumarlos no dice nada. Prefiero decir qué protege cada grupo, en qué fecha y en qué entorno.</p>
+                <p class="src">Fuente: informe E03 (18/11/2026).</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ METALSIMPLE ============ -->
+    <section class="sec" id="metalsimple" aria-labelledby="metal-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">Otra industria · en desarrollo</p>
+            <h2 class="h-section" id="metal-title">MetalSimple: pesa, registra y deja trazabilidad.</h2>
+          </div>
+          <p class="lead">Un sistema para la compra de metales, pensado desde la operación del depósito: pesada, material, tara y merma, precio, ticket, caja y stock. El relevamiento me llevó a revisar el alcance: empezar por un puesto y una balanza con salida documentada antes de sumar equipos.</p>
+        </div>
+        <div class="metal-grid reveal">
+          <figure>
+            <div class="shot"><img loading="lazy" src="assets/p/metal-cotizador-800.webp" srcset="assets/p/metal-cotizador-800.webp 800w, assets/p/metal-cotizador-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 58vw" width="1600" height="794" alt="MetalSimple: cotizador rápido de balanza con líneas de material, kilos, merma y subtotal." /></div>
+            <figcaption><span class="tag dev">En desarrollo</span> Interfaz funcional del cotizador, agosto de 2026.</figcaption>
+          </figure>
+          <div class="metal-side">
+            <figure><div class="ph"><img loading="lazy" src="assets/p/metal-visor-800.webp" width="800" height="600" alt="Visor de una balanza industrial existente con teclado de precios, fotografiado en el relevamiento." /></div><figcaption>Balanza existente</figcaption></figure>
+            <figure><div class="ph"><img loading="lazy" src="assets/p/metal-gancho-800.webp" width="800" height="1067" alt="Báscula colgante de gancho con visor digital, fotografiada en el relevamiento." /></div><figcaption>Báscula de gancho</figcaption></figure>
+          </div>
+        </div>
+        <ul class="facts reveal">
+          <li><b>Estado</b><span>En desarrollo. Todavía no está en producción ni instalado en un cliente.</span></li>
+          <li><b>Decisión de alcance</b><span>Un puesto y una conexión compatible primero; la lectura por cámara de otro visor se evalúa aparte, con un criterio de al menos 50 lecturas de validación (propuesto, no ejecutado).</span></li>
+          <li><b>Conexión</b><span>La propuesta contempla conexión serie local además de Wi-Fi. No hay un módulo Wi-Fi instalado en MetalSimple.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ WAZAI ============ -->
+    <section class="sec wazai" id="wazai" aria-labelledby="wazai-title">
+      <div class="wrap wz-grid">
+        <div class="reveal">
+          <img class="wz-logo" src="assets/p/wazai-horizontal.webp" width="480" height="142" alt="Wazai" />
+          <p class="eyebrow">Traductor conversacional · en desarrollo</p>
+          <h2 class="h-section" id="wazai-title">Que la traducción no te saque de la conversación.</h2>
+          <p class="lead">Wazai traduce una conversación en las dos direcciones. El trabajo de ingeniería estuvo en la continuidad: que el texto no salte, que lo dicho no se pierda y que una respuesta que llega tarde caiga en su lugar.</p>
+          <ul class="wz-decisions">
+            <li><img src="assets/p/wazai-ic-interprete.webp" width="44" height="44" alt="" /><span><b>Un motor por dirección</b>Antes, un mismo ajuste controlaba recepción y emisión; cambiar el proveedor de mi voz alteraba la traducción del otro.</span></li>
+            <li><img src="assets/p/wazai-ic-conversacion.webp" width="44" height="44" alt="" /><span><b>Provisional y confirmado</b>El texto parcial se distingue del confirmado y el contenedor crece sin mover lo que estás leyendo.</span></li>
+            <li><img src="assets/p/wazai-ic-mi-voz.webp" width="44" height="44" alt="" /><span><b>Sin canales de más</b>No abrir un canal de voz innecesario en recepción y corregir la carga del modelo local de hablantes en Windows 10.</span></li>
+          </ul>
+          <p class="wz-metric">En el mismo audio de prueba, la demora atribuible al refresco de texto de la app bajó de 0,15 s a 0,04 s de mediana (p90: de 0,25 s a 0,06 s), conservando 1.223/1.223 unidades de texto. <strong>Es el refresco local, no la latencia total de traducción.</strong> 284/284 tests, informe del 27/11/2026.</p>
+          <div class="wz-proto">
+            <img loading="lazy" src="assets/p/wazai-prototipo-800.webp" width="474" height="300" alt="Captura de un prototipo anterior: subtítulo con el texto original en inglés y la traducción al español debajo." />
+            <p class="small" style="margin:0">Prototipo anterior al cambio de marca: subtítulo con original y traducción. Pendiente verificar con proveedores reales la latencia del modo híbrido y una reunión con varias personas.</p>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="wz-demo" id="wz">
+            <div class="wz-head">
+              <strong><img src="assets/p/wazai-symbol.webp" width="28" height="28" alt="" /> Conversación</strong>
+              <span class="wz-note">Demo ilustrativa · texto guionado, no es una traducción en vivo</span>
+            </div>
+            <div class="wz-log" id="wz-log" aria-live="polite"></div>
+            <div class="wz-legend"><span><i>gris en cursiva</i> = provisional</span><span><b>negro</b> = confirmado</span></div>
+            <div class="wz-ctrl">
+              <button class="wz-btn primary" type="button" id="wz-play">Reproducir demo</button>
+              <button class="wz-btn" type="button" id="wz-reset">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEMPERATURA + EXPLORACIONES ============ -->
+    <section class="sec paper-2" id="mas" aria-labelledby="mas-title">
+      <div class="wrap">
+        <div class="sec-head reveal" id="temperatura">
+          <div>
+            <p class="eyebrow">IoT · antecedente</p>
+            <h2 class="h-section" id="mas-title">Temperatura: saber qué pasó con el frío.</h2>
+          </div>
+          <p class="lead">Sensores, registro y consulta para cámaras, freezers y exhibidores. Muestro lo que construí; el alcance desplegado hoy está pendiente de verificar, así que no hablo de instalaciones activas ni de certificaciones.</p>
+        </div>
+        <div class="duo reveal">
+          <figure>
+            <div class="shot"><img loading="lazy" src="assets/p/temp-lineup-800.webp" srcset="assets/p/temp-lineup-800.webp 800w, assets/p/temp-lineup-1600.webp 1200w" sizes="(max-width: 860px) 92vw, 46vw" width="1200" height="800" alt="LINEup: monitoreo en tiempo real de cuatro equipos de frío con temperatura actual, rango esperado y estado de alerta." /></div>
+            <figcaption><b>LINEup</b> — panel de monitoreo, captura del portfolio anterior.</figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img loading="lazy" src="assets/p/temp-enfrio-800.webp" srcset="assets/p/temp-enfrio-800.webp 800w, assets/p/temp-enfrio-1600.webp 1448w" sizes="(max-width: 860px) 92vw, 46vw" width="1448" height="1086" alt="Collage generado del diseño de carcasa del dispositivo Enfrío, con conectores RJ45, bornes y USB-C." /></div>
+            <figcaption><span class="tag sim">Concepto</span> <b>Enfrío</b> — diseño de carcasa generado como referencia, no un producto fabricado.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="h-sub reveal" style="margin:clamp(56px,8vw,96px) 0 20px">Exploraciones</h3>
+        <div class="expl reveal">
+          <article>
+            <div class="ph"><img loading="lazy" src="assets/p/expl-hora-inquieta-800.webp" width="399" height="874" alt="Portada del sitio La Hora Inquieta, con libros ilustrados de cuentos oscuros." /></div>
+            <div class="tx"><h3>La Hora Inquieta</h3><p>Sitio narrativo de cuentos ilustrados: navegación tipo biblioteca y lectura por libro.</p></div>
+          </article>
+          <article>
+            <div class="ph"><img loading="lazy" src="assets/p/expl-plantitas-800.webp" width="600" height="900" alt="Lámina de marca de Plantitas y PlantiTag con logo, pantallas y etiqueta para macetas." /></div>
+            <div class="tx"><h3>Plantitas</h3><p>Concepto de marca e interfaz para cuidado de plantas con etiquetas. <span class="tag sim">Concepto</span></p></div>
+          </article>
+          <article>
+            <div class="ph"><img loading="lazy" src="assets/iot/agri-home.png" alt="Pantalla de inicio de la app AgriSense." /></div>
+            <div class="tx"><h3>AgriSense</h3><p>Otro uso de sensores: riego y clima en invernaderos. Proyecto separado del monitoreo de frío.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section class="sec dark" id="sobre-mi" aria-labelledby="about-title">
+      <div class="wrap about">
+        <div class="about-photo reveal"><img loading="lazy" src="assets/p/julian.webp" width="400" height="400" alt="Retrato de Julian Molineris" /></div>
+        <div class="reveal">
+          <p class="eyebrow">Sobre mí</p>
+          <h2 class="h-section" id="about-title">Del mostrador al código, y de vuelta.</h2>
+          <p class="lead">Soy de Rosario, Argentina. Trabajar en el comercio familiar me dio contacto directo con clientes, caja, precios, proveedores y equipo. Ese día a día es mi criterio de producto: veo el problema cuando pasa, pruebo una solución y la ajusto con quien la usa.</p>
+          <p class="muted">Trabajo como desarrollador independiente bajo Quebracho Software: producto, backend, frontend, app móvil, firmware y pruebas. Me sirve tanto un rol en un equipo como un proyecto contractor donde haya que entender una operación antes de escribir código.</p>
+          <ul class="timeline">
+            <li><b>2018</b><span>Secundaria técnica en Rosario; primeros cursos de robótica.</span></li>
+            <li><b>2019–2025</b><span>Operaciones y tecnología en La Macelleria, el comercio familiar.</span></li>
+            <li><b>2022–2023</b><span>QA tester en uTest: pruebas funcionales y reportes de bugs.</span></li>
+            <li><b>2024</b><span>Empiezo Ajolote.</span></li>
+            <li><b>Mar 2025</b><span>Ajolote en uso en el comercio familiar.</span></li>
+            <li><b>En curso</b><span>Licenciatura en Informática, Universidad Siglo 21.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Roadmap -->
-    <section class="mb-16" id="roadmap">
-      <h2 class="text-3xl font-bold mb-8 text-center sm:text-left" data-i18n="rm_heading">Roadmap personal <span class="text-slate-500 dark:text-slate-400 text-xl ml-2 font-normal">(trayectoria y objetivos)</span></h2>
-      <ol class="relative border-s-2 border-indigo-300 dark:border-indigo-600 ml-3 space-y-10 pl-6">
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🎂</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2000</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm1_t">Nacimiento</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm1_d">Nací en Rosario, Argentina. Desde chico me atrajo la tecnología y la ciencia.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🎓</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2015–2018</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm2_t">Escuela Secundaria Técnica</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm2_d">Finalicé la secundaria en 2018 en Rosario. Participé en cursos de robótica y mis primeras prácticas con hardware y programación.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🚀</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2017</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm3_t">NASA Space Apps Challenge</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm3_d">Participé en el hackatón internacional en Rosario. Ganamos la categoría local con un proyecto innovador.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🏫</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2019</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm4_t">Ingreso a Ingeniería en Sistemas (UTN)</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm4_d">Aprobé el cursillo de ingreso y comencé la carrera. Tras el primer mes pausé para trabajar y apoyar económicamente en casa.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🏢</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2019–2021</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm5_t">La Macelleria (negocio familiar)</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm5_d">Digitalicé procesos y desarrollé soluciones internas de gestión. Aprendí a aplicar tecnología a problemas reales.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🌟</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2021</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm6_t">Certificación Google IT Support &amp; QA</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm6_d">Formación internacional orientada a práctica que consolidó testing, troubleshooting y soporte. Inicio en uTest como QA freelance.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">💻</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2022</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm7_t">Primeros proyectos freelance</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm7_d">Desarrollo de aplicaciones y sistemas a medida para pequeños comercios, integrando software y automatización.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🛠</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2023</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm8_t">Consolidación freelance</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm8_d">Profundicé en backend, frontend y QA en proyectos reales para PYMEs.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">📈</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2024</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm9_t">Proyectos clave en producción</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm9_d">Venta Simple (gestión para comercios), Axiia / Kairos (asistentes con IA), AgriSense (IoT para viveros) y lanzamiento de Cibergaucho.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🎯</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2025</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm10_t">Licenciatura en Informática (Universidad Siglo 21)</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm10_d">Con estabilidad económica retomé los estudios, ahora en la Licenciatura en Informática de la Universidad Siglo 21, combinando formación con proyectos en producción.</p>
-        </li>
-        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🚀</div>
-          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2026</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm11_t">Ecosistema de productos en producción</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm11_d">Venta Simple con facturación electrónica AFIP/ARCA, asistentes con IA (Axiia / Kairos) y soluciones IoT operando con clientes reales. Busco aportar esta experiencia en un equipo de desarrollo y seguir creciendo profesionalmente.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- FAQ -->
-    <section class="mb-12" id="faq">
-      <h2 class="text-3xl font-bold mb-6" data-i18n="faq">Preguntas frecuentes</h2>
-      <div class="space-y-3">
-        <details class="group border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white dark:bg-slate-800">
-          <summary class="flex cursor-pointer items-center justify-between font-medium">
-            <span data-i18n="faq_q1">¿Estás disponible para nuevas oportunidades?</span><span class="transition-transform group-open:rotate-45 text-xl leading-none">+</span>
-          </summary>
-          <p class="mt-3 text-slate-700 dark:text-slate-300" data-i18n="faq_a1">Sí. Busco sumarme a un equipo de desarrollo <strong>full-time (remoto o híbrido)</strong>, y también tomo proyectos freelance. Escribime y coordinamos una call.</p>
-        </details>
-        <details class="group border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white dark:bg-slate-800">
-          <summary class="flex cursor-pointer items-center justify-between font-medium">
-            <span data-i18n="faq_q2">¿Cuál es tu stack principal?</span><span class="transition-transform group-open:rotate-45 text-xl leading-none">+</span>
-          </summary>
-          <p class="mt-3 text-slate-700 dark:text-slate-300" data-i18n="faq_a2">Node.js, TypeScript, React/Next.js, apps móviles, Python, SQL. IA aplicada a procesos de negocio: análisis de datos y toma de decisiones. QA: Selenium, Postman, Jira.</p>
-        </details>
-        <details class="group border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white dark:bg-slate-800">
-          <summary class="flex cursor-pointer items-center justify-between font-medium">
-            <span data-i18n="faq_q3">¿Dónde puedo ver tus proyectos?</span><span class="transition-transform group-open:rotate-45 text-xl leading-none">+</span>
-          </summary>
-          <p class="mt-3 text-slate-700 dark:text-slate-300" data-i18n="faq_a3">
-            En el <a class="underline hover:text-indigo-500" href="#proyectos">portafolio</a> y en GitHub:
-            <a class="underline hover:text-indigo-500" href="https://github.com/molinerisit" rel="noopener" target="_blank">molinerisit</a>.
-          </p>
-        </details>
-        <details class="group border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white dark:bg-slate-800">
-          <summary class="flex cursor-pointer items-center justify-between font-medium">
-            <span data-i18n="faq_q4">¿Tomás proyectos de IA para empresas?</span><span class="transition-transform group-open:rotate-45 text-xl leading-none">+</span>
-          </summary>
-          <p class="mt-3 text-slate-700 dark:text-slate-300" data-i18n="faq_a4">Sí, a través de <strong>Quebracho</strong>, el estudio de software e IA que fundé: auditorías de preparación para IA, agentes de atención, automatización de procesos y desarrollo a medida. Escribime y lo charlamos.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- Contacto -->
-    <section class="mb-4" id="contacto">
-      <h2 class="text-3xl font-bold mb-8 text-center sm:text-left" data-i18n="section_contact">Contacto</h2>
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
-          <p class="mb-3" data-i18n="ct_intro">
-            ¿Hablamos? Escribime y te respondo a la brevedad.<br />
-            <span class="text-xs text-slate-500">⏱️ Tiempo de respuesta promedio: <b>~5 horas</b>.</span>
-          </p>
-
-          <!-- FORM: ahora sin action; usa fetch a tu backend + reCAPTCHA -->
-          <form id="contacto-form" class="grid gap-3">
-            <input class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"
-              name="name" placeholder="Tu nombre" data-i18n-ph="ct_ph_name" required />
-            <input class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"
-              name="email" placeholder="Tu email" data-i18n-ph="ct_ph_email" required type="email" />
-            <textarea
-              class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900"
-              name="message" placeholder="Tu mensaje" data-i18n-ph="ct_ph_msg" required rows="4"></textarea>
-
-            <!-- Google reCAPTCHA -->
-            <div class="g-recaptcha" data-sitekey="6Ldbp8krAAAAAHrETHu5cOQlO1IFFdCWON1N8sZg"></div>
-
-            <button class="px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500" type="submit" data-i18n="ct_send">Enviar</button>
-            <p id="contacto-status" class="text-sm text-slate-600 dark:text-slate-300"></p>
-          </form>
+    <!-- ============ CONTACTO ============ -->
+    <section class="sec" id="contacto" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div class="reveal">
+          <p class="eyebrow">Contacto</p>
+          <h2 class="h-section" id="contact-title">¿Tenés un problema que pasa en el mundo real?</h2>
+          <p class="lead">Contame qué pasa en la operación y qué intentaron. Respondo por mail o WhatsApp.</p>
+          <ul class="channels">
+            <li><a href="mailto:julianmolinerisit@gmail.com"><span>Email</span><span>julianmolinerisit@gmail.com</span></a></li>
+            <li><a href="https://wa.me/543412527455" rel="noopener" target="_blank"><span>WhatsApp</span><span>+54 341 252-7455</span></a></li>
+            <li><a href="https://linkedin.com/in/julianmolineris" rel="noopener" target="_blank"><span>LinkedIn</span><span>in/julianmolineris</span></a></li>
+            <li><a href="https://github.com/molinerisit" rel="noopener" target="_blank"><span>GitHub</span><span>molinerisit</span></a></li>
+            <li><a href="CV_Julian_Molineris.pdf"><span>CV en español</span><span>PDF</span></a></li>
+            <li><a href="CV_Julian_Molineris_EN.pdf"><span>CV in English</span><span>PDF</span></a></li>
+          </ul>
         </div>
-
-        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm flex flex-col">
-          <span class="self-start px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-xs font-semibold" data-i18n="ct_availability">🟢 Abierto a oportunidades y colaboraciones</span>
-          <h3 class="font-semibold mt-5 mb-2 text-sm uppercase tracking-wide text-slate-500 dark:text-slate-400" data-i18n="ct_channels">Otros canales</h3>
-          <div class="grid gap-2 text-sm">
-            <a class="hover:underline" href="mailto:julianmolinerisit@gmail.com">✉ julianmolinerisit@gmail.com</a>
-            <a class="hover:underline" href="https://wa.me/543412527455" rel="noopener" target="_blank">💬 WhatsApp · +54 341-2527455</a>
-            <a class="hover:underline" href="https://github.com/molinerisit" rel="noopener" target="_blank">💻 github.com/molinerisit</a>
-            <a class="hover:underline" href="https://linkedin.com/in/julianmolineris" rel="noopener" target="_blank">🔗 linkedin.com/in/julianmolineris</a>
-          </div>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-4" data-i18n="ct_location">📍 Rosario, Argentina · Remoto</p>
-          <div class="mt-auto pt-6 flex items-center gap-4">
-            <img alt="Código QR a la landing /info de Julian Molineris" class="w-24 h-24 rounded-md shadow bg-white p-1" src="assets/qr_info.png" />
-            <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="ct_qr_caption">Escaneá para ver mi /info</span>
-          </div>
-        </div>
+        <form class="form reveal" id="contacto-form" novalidate>
+          <label>Nombre<input name="name" autocomplete="name" required /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Mensaje<textarea name="message" rows="5" required></textarea></label>
+          <div class="g-recaptcha" data-sitekey="6Ldbp8krAAAAAHrETHu5cOQlO1IFFdCWON1N8sZg"></div>
+          <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+          <p class="form-status" id="contacto-status" role="status"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="mt-16 border-t border-slate-200 dark:border-slate-700">
-    <div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-[1fr,auto] gap-6 items-center">
-      <div class="text-sm text-slate-600 dark:text-slate-400">© <span id="yr"></span> Julian Molineris.</div>
-      <div class="justify-self-center sm:justify-self-end text-center">
-        <img alt="QR /info" class="w-24 h-24 mx-auto rounded-md shadow" src="assets/qr_info.png" />
-      </div>
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>© <span id="yr">2026</span> Julian Molineris · Rosario, Argentina</span>
+      <span><a href="info.html">/info</a> · <a href="#top">Volver arriba</a></span>
     </div>
   </footer>
 
-  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-
-  <!-- Config base del backend para chat y formularios (fuente única: jm-config.js) -->
   <script src="jm-config.js"></script>
-
-  <!-- Script envío del formulario al backend -->
-  <script>
-    (function () {
-      const API = window.JM_API_BASE;
-      const form = document.getElementById('contacto-form');
-      const statusEl = document.getElementById('contacto-status');
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        statusEl.textContent = 'Enviando...';
-
-        const fd = new FormData(form);
-        const payload = Object.fromEntries(fd.entries());
-        // token de Google reCAPTCHA (v2) viene como 'g-recaptcha-response'
-        payload.captchaToken = fd.get('g-recaptcha-response');
-
-        try {
-          const res = await fetch(`${API}/api/contact`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (data.ok) {
-            statusEl.textContent = 'Mensaje enviado ✅';
-            form.reset();
-            if (window.grecaptcha) grecaptcha.reset();
-          } else {
-            statusEl.textContent = 'Error: ' + (data.error || 'No se pudo enviar');
-          }
-        } catch (err) {
-          statusEl.textContent = 'Error de red. ¿Backend levantado y CORS permitido?';
-        }
-      });
-    })();
-  </script>
-
-  <!-- Chat widget (usa JM_API_BASE) -->
-  <script src="jm-chat.js?v=4"></script>
+  <script src="assets/site.js?v=1" defer></script>
 </body>
 </html>
