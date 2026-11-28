@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ajolote: caso de estudio | Julian Molineris</title>
+  <meta name="description" content="Caso de estudio de Ajolote: sistema de caja y gestión en uso diario desde marzo de 2025, módulo para balanzas y problemas reales resueltos con pruebas." data-i18n-content="meta.ajo" />
+  <link rel="canonical" href="https://julianmolineris.com/ajolote.html" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Ajolote: caso de estudio | Julian Molineris" />
+  <meta property="og:image" content="https://julianmolineris.com/assets/p/og-julian.jpg" />
+  <meta name="theme-color" content="#0D2B22" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=4" />
+</head>
+<body data-title="doc.title.ajo">
+  <a class="skip" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+  <header class="head">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Julian Molineris, inicio" data-i18n-aria-label="ui.home">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#123A2E" stroke="#2E5446"/><path d="M9 8v10a4 4 0 0 1-4 4M15 22V8l4 7 4-7v14" fill="none" stroke="#D08A45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="8" r="1.8" fill="#D08A45"/></svg>
+        <span><span class="full">Julian </span>Molineris</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Principal" data-i18n-aria-label="ui.navMain">
+        <a href="ajolote.html" aria-current="page" data-i18n="nav.ajolote">Ajolote</a>
+        <a href="index.html#pruebas" data-i18n="nav.proofs">Pruebas</a>
+        <a href="proyectos.html" data-i18n="nav.projects">Proyectos</a>
+        <a href="index.html#experiencia" data-i18n="nav.xp">Experiencia</a>
+        <a href="index.html#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <div class="head-tools">
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-aria-label="ui.lang"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn-cv" href="CV_Julian_Molineris.pdf" data-href-en="CV_Julian_Molineris_EN.pdf" download><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>CV</span> <span class="lbl-long" data-i18n="ui.pdf">en PDF</span></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú" data-i18n-aria-label="ui.menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero dark" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html" data-i18n="ui.homeShort">Inicio</a> / <span data-i18n="ac.crumb">Caso de estudio</span></p>
+        <div class="two" style="align-items:end">
+          <div>
+            <div class="ajo-brand" style="margin-bottom:14px"><img src="assets/p/ajolote-mascota-800.webp" width="280" height="197" alt="" /><b style="color:#9FB4FF">Ajolote</b></div>
+            <h1 id="h1" data-i18n="ac.h1">Un sistema de caja que nació en la caja.</h1>
+          </div>
+          <div>
+            <p class="lead" data-i18n="ac.lead">Ajolote, antes Venta Simple, es el sistema de caja y gestión que desarrollo desde principios de 2024. Se usa todos los días en La Macelleria desde marzo de 2025. Esta página cuenta qué resuelve, cómo está hecho, qué está disponible y qué sigue en desarrollo.</p>
+            <p><span class="st ok" data-i18n="ac.st">En uso diario desde 03/2025</span></p>
+          </div>
+        </div>
+        <nav class="toc" aria-label="En esta página" data-i18n-aria-label="ui.toc">
+          <a href="#historia" data-i18n="ac.t1">Historia</a>
+          <a href="#producto" data-i18n="ac.t2">Producto y estado</a>
+          <a href="#balanza" data-i18n="ac.t3">Módulo de balanza</a>
+          <a href="#pruebas" data-i18n="ac.t4">Problemas resueltos</a>
+          <a href="#numeros" data-i18n="ac.t5">Entender los números</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="sec" id="historia" aria-labelledby="h-hist">
+      <div class="wrap two">
+        <div class="prose">
+          <h2 class="h2" id="h-hist" data-i18n="ac.histH">De la caja al producto</h2>
+          <p style="margin-top:20px" data-i18n="ac.hist1">Desde 2018 trabajo en La Macelleria, el negocio familiar. Ahí veía todos los días los mismos problemas: precios desactualizados, stock que no cerraba, cobros lentos y balanzas que no hablaban con nada.</p>
+          <p data-i18n="ac.hist2">A principios de 2024 empecé una solución propia. La primera versión fue de escritorio, en Java y MySQL. Con el uso real creció hasta formar un ecosistema: una caja de escritorio que funciona sin internet, un panel web y una app Android, conectados al mismo servidor.</p>
+          <p data-i18n="ac.hist3">Mi parte cubre todo el recorrido: detectar la necesidad en el mostrador, decidir qué construir, desarrollar, probar, instalar el sistema y los periféricos, capacitar al personal y resolver lo que aparece en la operación diaria.</p>
+        </div>
+        <figure class="fig">
+          <div style="border-radius:10px;overflow:hidden;border:1px solid var(--line)"><img loading="lazy" src="assets/p/ajolote-conexion-800.webp" srcset="assets/p/ajolote-conexion-800.webp 800w, assets/p/ajolote-conexion-1600.webp 1366w" sizes="(max-width: 860px) 92vw, 46vw" width="1366" height="761" alt="Panel de estado de la conexión de la caja: internet, servidor, sincronización, ARCA y Mercado Pago diagnosticados por separado." data-i18n-alt="ac.altCon" /></div>
+          <figcaption data-i18n="ac.capCon">La caja diagnostica por separado internet, servidor, sincronización, ARCA y Mercado Pago, y avisa que se puede seguir vendiendo. Prueba con servicios desconectados a propósito.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec alt" id="producto" aria-labelledby="h-prod">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2" id="h-prod" data-i18n="ac.prodH">Qué hay hoy y en qué estado</h2>
+          <p class="lead" data-i18n="ac.prodLead">Backend en Python y FastAPI con PostgreSQL, panel en Next.js, caja en Electron con SQLite local y app en Flutter. Estado verificado al 28 de noviembre de 2026.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Pantallas de Ajolote" data-i18n-aria-label="ac.tabs">
+          <button role="tab" id="t1" aria-controls="p1" aria-selected="true" data-i18n="ac.tab1">Caja</button>
+          <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" data-i18n="ac.tab2">Productos</button>
+          <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" data-i18n="ac.tab3">Movimientos de caja</button>
+          <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1" data-i18n="ac.tab4">Importar catálogo</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <div class="shot"><img loading="lazy" src="assets/p/ajolote-modo-visual-800.webp" srcset="assets/p/ajolote-modo-visual-800.webp 800w, assets/p/ajolote-modo-visual-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 62vw" width="1600" height="896" alt="Caja de Ajolote en modo visual con grilla táctil de productos." data-i18n-alt="ac.alt1" /></div>
+          <div><h3 data-i18n="ac.tab1">Caja</h3><p data-i18n="ac.p1">Modo visual para vender tocando la pantalla, y modo clásico con lector de códigos. Sigue vendiendo sin internet y sube las ventas cuando vuelve la conexión.</p><p class="small muted" data-i18n="ac.capDev">Captura de desarrollo, datos de prueba.</p></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <div class="shot"><img loading="lazy" src="assets/p/ajolote-productos-800.webp" srcset="assets/p/ajolote-productos-800.webp 800w, assets/p/ajolote-productos-1600.webp 1366w" sizes="(max-width: 860px) 92vw, 62vw" width="1366" height="718" alt="Listado de productos con stock, precio, margen y alertas de productos sin costo." data-i18n-alt="ac.alt2" /></div>
+          <div><h3 data-i18n="ac.tab2">Productos</h3><p data-i18n="ac.p2">El listado marca productos sin costo cargado y con margen bajo. Sin costo no hay ganancia confiable, y el sistema lo dice.</p><p class="small muted" data-i18n="ac.capTest">Datos de prueba.</p></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <div class="shot"><img loading="lazy" src="assets/p/ajolote-movimiento-800.webp" srcset="assets/p/ajolote-movimiento-800.webp 800w, assets/p/ajolote-movimiento-1600.webp 1271w" sizes="(max-width: 860px) 92vw, 62vw" width="1271" height="746" alt="Ventana para registrar un ingreso o egreso de caja con monto, concepto y comprobante." data-i18n-alt="ac.alt3" /></div>
+          <div><h3 data-i18n="ac.tab3">Movimientos de caja</h3><p data-i18n="ac.p3">Cada ingreso o egreso que no es venta queda con concepto y comprobante, para que el cierre cuadre contra algo.</p><p class="small muted" data-i18n="ac.capTest">Datos de prueba.</p></div>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <div class="shot"><img loading="lazy" src="assets/p/ajolote-importar-800.webp" width="800" height="517" alt="Asistente de importación de catálogo en cinco pasos desde Excel, CSV o JSON." data-i18n-alt="ac.alt4" /></div>
+          <div><h3 data-i18n="ac.tab4">Importar catálogo</h3><p data-i18n="ac.p4">Importación desde Excel, CSV o JSON con mapeo de columnas y vista previa, para no cargar todo a mano.</p><p class="small muted" data-i18n="ac.capWeb">Panel web.</p></div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:48px">
+          <table class="status-table">
+            <caption class="sr-only" data-i18n="ac.tblCap">Funciones de Ajolote y su estado</caption>
+            <thead><tr><th scope="col" data-i18n="ac.th1">Función</th><th scope="col" data-i18n="ac.th2">Estado</th><th scope="col" data-i18n="ac.th3">Detalle</th></tr></thead>
+            <tbody>
+              <tr><td data-i18n="ac.r1">Venta, caja, stock, productos y precios</td><td><span class="st ok" data-i18n="st.ok">Disponible</span></td><td data-i18n="ac.r1d">Caja de escritorio y panel web.</td></tr>
+              <tr><td data-i18n="ac.r2">Venta sin internet y sincronización</td><td><span class="st ok" data-i18n="st.ok">Disponible</span></td><td data-i18n="ac.r2d">Cada cambio de stock se aplica una sola vez, aunque se reenvíe. En producción desde el 13/11/2026.</td></tr>
+              <tr><td data-i18n="ac.r3">Balanza Kretz por cable serie</td><td><span class="st ok" data-i18n="st.ok">Disponible</span></td><td data-i18n="ac.r3d">Productos por peso en la caja.</td></tr>
+              <tr><td data-i18n="ac.r4">Ticketera térmica y lector de códigos</td><td><span class="st ok" data-i18n="st.ok">Disponible</span></td><td data-i18n="ac.r4d">Ticket de venta. La impresión fiscal no está certificada.</td></tr>
+              <tr><td data-i18n="ac.r5">Factura electrónica ARCA</td><td><span class="st ok" data-i18n="st.ok">Disponible</span></td><td data-i18n="ac.r5d">Las mejoras de rendimiento están publicadas pero apagadas hasta homologar.</td></tr>
+              <tr><td data-i18n="ac.r6">Mercado Pago QR y Point</td><td><span class="st ok" data-i18n="st.ok">Disponible</span></td><td data-i18n="ac.r6d">Publicado el 11/11/2026.</td></tr>
+              <tr><td data-i18n="ac.r7">App Android 1.3.4</td><td><span class="st ok" data-i18n="st.ok">Disponible</span></td><td data-i18n="ac.r7d">Stock y cobros. La 1.3.5 (clientes, control de precios) está en desarrollo.</td></tr>
+              <tr><td data-i18n="ac.r8">Escuela con lecciones</td><td><span class="st ok" data-i18n="st.ok">Disponible</span></td><td data-i18n="ac.r8d">35 lecciones dentro del panel.</td></tr>
+              <tr><td data-i18n="ac.r9">Soporte por WhatsApp</td><td><span class="st ok" data-i18n="st.ok">Disponible</span></td><td data-i18n="ac.r9d">Canal de atención desde el 18/11/2026.</td></tr>
+              <tr><td data-i18n="ac.r10">Módulo Wi-Fi para balanzas</td><td><span class="st dev" data-i18n="st.pilot">En desarrollo, piloto</span></td><td data-i18n="ac.r10d">Probado en banco y en la caja de pruebas.</td></tr>
+              <tr><td data-i18n="ac.r11">Rentabilidad con costo histórico, calidad de datos, insumos</td><td><span class="st dev" data-i18n="st.dev">En desarrollo</span></td><td data-i18n="ac.r11d">Cambios locales, sin publicar.</td></tr>
+              <tr><td data-i18n="ac.r12">Pago con dos medios, cierre programado, arqueo por billetes</td><td><span class="st dev" data-i18n="st.dev">En desarrollo</span></td><td data-i18n="ac.r12d">Versión 1.6.18 en certificación.</td></tr>
+              <tr><td data-i18n="ac.r13">Avisos de temperatura del módulo</td><td><span class="st dev" data-i18n="st.dev">En desarrollo</span></td><td data-i18n="ac.r13d">Servidor publicado; avisos todavía apagados.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec dark" id="balanza" aria-labelledby="h-bal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="kicker"><span data-i18n="hw.kicker">Hardware de Ajolote</span> &nbsp;<span class="st dev" data-i18n="st.pilot">En desarrollo, piloto</span></p>
+            <h2 class="h2" id="h-bal" data-i18n="ac.balH">Cómo viaja una pesada hasta la caja</h2>
+          </div>
+          <p class="lead" data-i18n="ac.balLead">El módulo lee la salida serie de una balanza compatible y envía el peso por Wi-Fi. Así una balanza sin conexión puede trabajar con Ajolote en una computadora o, en el futuro, en una tablet.</p>
+        </div>
+
+        <div class="flow" id="flow">
+          <div class="flow-stage">
+            <svg viewBox="0 0 720 300" role="img" aria-labelledby="fs-t fs-d">
+              <title id="fs-t">Recorrido de una lectura de peso</title>
+              <desc id="fs-d">La balanza envía el peso por cable serie al módulo. El módulo lo envía por Wi-Fi a la caja de Ajolote, que lo agrega a la venta. Valores de ejemplo.</desc>
+              <path id="fs-wa" class="fs-wire" d="M210 190 C 240 190, 250 150, 285 150" />
+              <path id="fs-wb" class="fs-wire wifi" d="M445 150 C 480 150, 490 120, 520 120" />
+              <g id="fs-scale"><rect class="fs-box" x="20" y="100" width="190" height="150" rx="12" /><rect x="40" y="118" width="150" height="46" rx="6" fill="#06110C" stroke="#2E5446" /><text id="fs-lcd" class="fs-lcd" x="115" y="150" text-anchor="middle">1,254</text><text class="fs-s" x="182" y="158" text-anchor="end">kg</text><text class="fs-t" x="115" y="228" text-anchor="middle">Balanza</text></g>
+              <text class="fs-s" x="245" y="210" text-anchor="middle">RS-232</text>
+              <g id="fs-mod"><rect class="fs-box" x="285" y="100" width="160" height="100" rx="12" /><text class="fs-t" x="365" y="130" text-anchor="middle">Módulo</text><text class="fs-s" x="365" y="154" text-anchor="middle">MAX3232</text><text class="fs-s" x="365" y="172" text-anchor="middle">ESP32-C3</text></g>
+              <text class="fs-s" x="482" y="104" text-anchor="middle">Wi-Fi</text>
+              <g id="fs-pos"><rect class="fs-box" x="520" y="40" width="180" height="210" rx="12" /><text class="fs-t" x="540" y="68">Ajolote</text><rect x="536" y="82" width="148" height="1" fill="#2E5446" />
+                <g id="fs-line"><text class="fs-t" x="540" y="108">Bife</text><text id="fs-kg" class="fs-s" x="540" y="128">1,254 kg × $ 9.800/kg</text><text id="fs-total" class="fs-lcd" style="font-size:18px" x="684" y="160" text-anchor="end">$ 12.289</text></g>
+                <rect x="536" y="200" width="148" height="34" rx="6" fill="#D08A45" /><text x="610" y="222" text-anchor="middle" font-weight="600" font-size="13" fill="#1A120A">Cobrar</text></g>
+              <circle id="fs-packet" r="7" cx="210" cy="190" fill="#A6E36B" opacity="0" />
+              <text class="fs-s" x="20" y="285">Demostración con valores de ejemplo</text>
+            </svg>
+          </div>
+          <div>
+            <ol class="flow-steps" id="flow-steps">
+              <li data-i18n="ac.f1">La balanza pesa y emite la lectura por su salida serie.</li>
+              <li data-i18n="ac.f2">El MAX3232 adapta los niveles y el ESP32-C3 interpreta la trama de esa balanza.</li>
+              <li data-i18n="ac.f3">El peso viaja por Wi-Fi dentro de la red del comercio.</li>
+              <li data-i18n="ac.f4">Ajolote recibe el peso y lo suma a la venta.</li>
+            </ol>
+            <button class="btn btn-copper" type="button" id="flow-play" data-i18n="ac.play">Reproducir recorrido</button>
+          </div>
+        </div>
+
+        <h3 class="h3" style="margin:clamp(48px,6vw,80px) 0 20px" data-i18n="ac.verH">Versiones del módulo</h3>
+        <div class="strip">
+          <figure><div class="ph"><img loading="lazy" src="assets/p/balanza-armado-800.webp" width="800" height="600" alt="Prototipo de banco con placa RS232 TO TTL y la carcasa de la versión A." data-i18n-alt="hw.alt1" /></div><figcaption data-i18n="ac.v1">Prototipo de banco: placa comercial RS232 TO TTL y ESP32-C3 sujetos con cinta.</figcaption></figure>
+          <figure><div class="ph"><img loading="lazy" src="assets/p/balanza-carcasa-800.webp" width="800" height="600" alt="Versión A con MAX3232 y ESP32-C3 SuperMini en la carcasa." data-i18n-alt="hw.alt3" /></div><figcaption data-i18n="ac.v2">Versión A: MAX3232 y ESP32-C3 cableados a mano en carcasa impresa.</figcaption></figure>
+          <figure><div class="ph"><img loading="lazy" src="assets/p/balanza-modulo-800.webp" width="800" height="1067" alt="Módulo versión A1 cerrado con cable serie." data-i18n-alt="hw.alt4" /></div><figcaption data-i18n="ac.v3">A1 cerrada (11/11/2026): dos horas de prueba continua y venta por peso. La A2 tiene una falla de hardware abierta.</figcaption></figure>
+          <figure><div class="ph" style="background:#0A1F18"><img loading="lazy" src="assets/p/pcb-revb-sup.webp" width="700" height="905" alt="Render de la cara superior de la placa Rev B con el MAX3232 y los zócalos para el ESP32-C3." data-i18n-alt="ac.altRevB" style="object-fit:contain" /></div><figcaption><span class="st sim" data-i18n="tag.render">Render de diseño</span> <span data-i18n="ac.v4">Rev B: placa de 22,6 × 37,5 mm en KiCad, sin fabricar.</span></figcaption></figure>
+        </div>
+
+        <div class="two" style="margin-top:clamp(48px,6vw,80px)">
+          <figure class="fig sim"><img loading="lazy" src="assets/p/balanza-sim-mostrador-800.webp" srcset="assets/p/balanza-sim-mostrador-800.webp 800w, assets/p/balanza-sim-mostrador-1600.webp 1448w" sizes="(max-width: 860px) 92vw, 46vw" width="1448" height="1086" alt="Imagen generada de un mostrador con balanza, módulo y tablet." data-i18n-alt="ac.altSim" /><figcaption><span class="st sim" data-i18n="tag.sim">Simulación</span> <span data-i18n="ac.capSim">Escenario ilustrado para explicar el uso. No es una instalación real.</span></figcaption></figure>
+          <div class="limits">
+            <h3 data-i18n="ac.limH">Lo que no afirmo</h3>
+            <ul>
+              <li data-i18n="ac.lim1">Compatibilidad universal: cada balanza se revisa por salida, niveles, protocolo y cableado.</li>
+              <li data-i18n="ac.lim2">Una pesada real desde el módulo a una tablet: todavía no está registrada.</li>
+              <li data-i18n="ac.lim3">Homologación metrológica o una cifra de ahorro medida.</li>
+              <li data-i18n="ac.lim4">Que todas las unidades funcionen: la A2 sigue en diagnóstico.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="pruebas" aria-labelledby="h-pr2">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2" id="h-pr2" data-i18n="pr.h2">Lo que falla cuando un sistema se usa de verdad.</h2>
+          <p class="lead" data-i18n="ac.prLead">Cada caso sigue el mismo orden: problema, investigación, solución y validación. Las cifras indican fecha y entorno.</p>
+        </div>
+        <div class="proofs">
+          <article class="proof-case">
+            <div><h3 data-i18n="pr.c1t">Dos conteos que se sumaban como si fueran mercadería</h3><p class="meta" data-i18n="pr.c1m">Sincronización de stock entre web y cajas. Informes del 13 y 18 de noviembre de 2026.</p></div>
+            <dl class="steps">
+              <div><dt data-i18n="pr.p">Problema</dt><dd data-i18n="pr.c1a">Un conteo de 500 en la web y otro de 200 en la caja podían terminar en 700.</dd></div>
+              <div><dt data-i18n="pr.i">Investigación</dt><dd data-i18n="pr.c1b">Revisé todos los caminos que escriben stock. La sincronización tomaba un conteo absoluto como un incremento, y la venta web ni siquiera avisaba a las cajas.</dd></div>
+              <div><dt data-i18n="pr.s">Solución</dt><dd data-i18n="pr.c1c">Cada cambio es una operación con identidad, tipo y versión base. Se aplica una sola vez; si dos conteos chocan, se concilia.</dd></div>
+              <div><dt data-i18n="pr.v">Validación</dt><dd data-i18n="ac.c1d">24 de 24 escenarios de caja contra el servidor, 20 de 20 de contrato de inventario en PostgreSQL y 22 de 22 de inventario local. En producción desde el 13/11; la verificación manual seguía pendiente el 18/11.</dd></div>
+            </dl>
+            <div class="sync" id="sync">
+              <div class="sync-bar">
+                <strong data-i18n="ac.syncH">Probalo: qué hace el servidor</strong>
+                <div class="seg" role="group" aria-label="Tipo de operación en la caja" data-i18n-aria-label="ac.syncSeg">
+                  <button type="button" data-mode="conteo" aria-pressed="true" data-i18n="ac.mCount">Conteo físico</button>
+                  <button type="button" data-mode="entrada" aria-pressed="false" data-i18n="ac.mIn">Entrada de mercadería</button>
+                </div>
+              </div>
+              <div class="sync-grid">
+                <div class="term"><h4><span data-i18n="ac.web">Panel web</span> <span class="net" data-i18n="ac.online">en línea</span></h4><div class="small muted" data-i18n="ac.base">Parte de la versión v7, stock 300</div><div class="op" id="op-web"></div></div>
+                <div class="term server" aria-live="polite"><h4 data-i18n="ac.srv">Servidor</h4><div class="stock" id="srv-stock">300</div><div class="ver" id="srv-ver"></div><ul class="log" id="srv-log"></ul></div>
+                <div class="term"><h4><span data-i18n="ac.pos">Caja 1</span> <span class="net off" id="pos-net"></span></h4><div class="small muted" data-i18n="ac.base">Parte de la versión v7, stock 300</div><div class="op" id="op-pos"></div></div>
+              </div>
+              <div class="sync-out">
+                <div class="bad"><span data-i18n="ac.naive">Si se suman como incrementos</span><b id="out-naive">…</b></div>
+                <div class="good"><span data-i18n="ac.good">Con operaciones y versión base</span><b id="out-good">…</b></div>
+              </div>
+              <div class="sync-ctrl">
+                <button class="btn btn-ink" type="button" id="sync-next" data-i18n="ac.next">Siguiente paso</button>
+                <button class="btn btn-out" type="button" id="sync-dup" disabled data-i18n="ac.dup">Reenviar la misma operación</button>
+                <button class="btn btn-out" type="button" id="sync-reset" data-i18n="ac.reset">Reiniciar</button>
+                <p class="sync-status" id="sync-status" aria-live="polite"></p>
+              </div>
+              <p class="small muted" style="margin:10px 0 0" data-i18n="ac.syncNote">Simulación explicativa con números de ejemplo.</p>
+            </div>
+          </article>
+
+          <article class="proof-case">
+            <div><h3 data-i18n="pr.c3t">Una factura cuya respuesta nunca llegó</h3><p class="meta" data-i18n="pr.c3m">Facturación electrónica. Informe del 18 de noviembre de 2026; las mejoras están publicadas pero apagadas hasta homologar.</p></div>
+            <dl class="steps">
+              <div><dt data-i18n="pr.p">Problema</dt><dd data-i18n="pr.c3a">Si la conexión se corta después de que ARCA autoriza, reintentar puede duplicar el comprobante.</dd></div>
+              <div><dt data-i18n="pr.i">Investigación</dt><dd data-i18n="ac.c3b">Medí en producción 117,5 ms por consulta (servidor y base en regiones distintas), 27 consultas por factura, tres conexiones nuevas a ARCA y un bloqueo que obligaba a las cajas a facturar de a una.</dd></div>
+              <div><dt data-i18n="pr.s">Solución</dt><dd data-i18n="ac.c3c">Consultar el estado antes de repetir, reutilizar conexiones, compartir el bloqueo, quitar una espera de hasta 20 segundos y corregir dos fallas de recuperación del driver. Reducir consultas quedó como propuesta.</dd></div>
+              <div><dt data-i18n="pr.v">Validación</dt><dd data-i18n="ac.c3d">81 de 81 pruebas con dos drivers; caídas del servidor, pedidos duplicados y cortes después del CAE repetidos cinco veces. Con tres cajas y ARCA simulado, numeración correlativa y un CAE por pedido. Falta homologación real e impresión física.</dd></div>
+            </dl>
+          </article>
+
+          <article class="proof-case">
+            <div><h3 data-i18n="pr.c2t">Ganancias calculadas con el costo de hoy</h3><p class="meta" data-i18n="pr.c2m">Rentabilidad. Informe del 25 de noviembre de 2026, cambios todavía locales.</p></div>
+            <dl class="steps">
+              <div><dt data-i18n="pr.p">Problema</dt><dd data-i18n="ac.c2a">Usar el costo de hoy para ventas pasadas deforma el margen. Compras, gastos, inversiones y retiros estaban mezclados.</dd></div>
+              <div><dt data-i18n="pr.i">Investigación</dt><dd data-i18n="pr.c2b">El asistente sumaba el total de una venta una vez por cada línea y usaba el costo del día.</dd></div>
+              <div><dt data-i18n="pr.s">Solución</dt><dd data-i18n="ac.c2c">Cada venta guarda su costo como registrado, reconstruido, estimado o desconocido. Si falta, la ganancia figura como provisoria con un enlace para completarla. Las métricas tienen una definición central.</dd></div>
+              <div><dt data-i18n="pr.v">Validación</dt><dd data-i18n="ac.c2d">Recorrido completo en un comercio ficticio de pruebas. La suite completa pasó en un punto del trabajo; después del último cambio solo se repitieron gestión y aislamiento. El ancho móvil no está verificado.</dd></div>
+            </dl>
+          </article>
+
+          <article class="proof-case">
+            <div><h3 data-i18n="ac.c4t">Un error que solo apareció en una caja real</h3><p class="meta" data-i18n="ac.c4m">Laboratorio de certificación de la versión 1.6.18, del 20 al 26 de noviembre de 2026.</p></div>
+            <dl class="steps">
+              <div><dt data-i18n="pr.p">Problema</dt><dd data-i18n="ac.c4a">Pasar las pruebas automáticas no garantiza que instalar, cobrar y cerrar caja funcione en un equipo real.</dd></div>
+              <div><dt data-i18n="pr.i">Investigación</dt><dd data-i18n="ac.c4b">Armé un laboratorio con una PC de pruebas independiente y pasos manuales con evidencia: venta, egreso, corte de red y reintento después de un timeout.</dd></div>
+              <div><dt data-i18n="pr.s">Solución</dt><dd data-i18n="ac.c4c">Una venta de sucursal dejaba el stock en −2 en la nube. Audité producción en solo lectura (ningún producto afectado) y lo corregí en una rama.</dd></div>
+              <div><dt data-i18n="pr.v">Validación</dt><dd data-i18n="ac.c4d">Pruebas sin conexión aprobadas el 24 y el 26 de noviembre. La aceptación completa de la versión sigue en curso.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="numeros" aria-labelledby="h-num">
+      <div class="wrap two">
+        <div class="prose">
+          <span class="st dev" data-i18n="st.dev">En desarrollo</span>
+          <h2 class="h2" id="h-num" style="margin-top:14px" data-i18n="ac.numH">Nadie te enseñó a manejar un comercio. Para eso está Ajolote.</h2>
+          <p style="margin-top:20px" data-i18n="ac.num1">Vender y cobrar es la mitad. La otra mitad es entender si el día dejó ganancia o solo movimiento de dinero. Por eso Ajolote ya tiene una Escuela con 35 lecciones dentro del panel.</p>
+          <p data-i18n="ac.num2">Lo que estoy construyendo ahora: costo histórico por venta, ganancia provisoria cuando faltan datos, compras clasificadas y pantallas que explican por qué conviene cargar cada dato. Son cambios locales que todavía no publiqué.</p>
+        </div>
+        <figure class="fig"><div style="border-radius:10px;overflow:hidden;border:1px solid var(--line)"><img loading="lazy" src="assets/p/ajolote-productos-800.webp" width="800" height="420" alt="Listado de productos con márgenes y alertas de productos sin costo." data-i18n-alt="ac.alt2" /></div><figcaption data-i18n="ac.capNum">Las alertas de productos sin costo son el primer paso: sin costo, no hay ganancia confiable.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec-tight dark">
+      <div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
+        <p class="h3" style="margin:0" data-i18n="ac.end">¿Querés ver Ajolote funcionando?</p>
+        <div class="btns"><a class="btn btn-copper" href="https://ajoloteapp.com" rel="noopener" target="_blank" data-i18n="ac.site">Visitar ajoloteapp.com</a><a class="btn btn-line" href="index.html#contacto" data-i18n="hero.cta2">Escribirme</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© <span id="yr">2026</span> Julian Matías Molineris, Rosario</span>
+      <span data-i18n="ui.footNote">Las imágenes rotuladas «Simulación» o «Render» no son fotos de instalaciones.</span>
+    </div>
+  </footer>
+  <script src="assets/i18n-en.js?v=4" defer></script>
+  <script src="assets/site.js?v=4" defer></script>
+</body>
+</html>
