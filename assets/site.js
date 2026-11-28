@@ -284,6 +284,22 @@
   (function contact() {
     var form = $('#contacto-form'); if (!form) return;
     var st = $('#contacto-status'), loaded = false;
+    /* Sin backend configurado: el formulario arma el correo y lo abre en la app del visitante. */
+    if (!window.JM_API_BASE) {
+      var note = $('#contacto-note'); if (note) note.hidden = false;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) { st.textContent = T('Completá nombre, un email válido y el mensaje.', 'Fill in your name, a valid email and the message.'); form.reportValidity(); return; }
+        var fd = new FormData(form);
+        var subject = T('Contacto desde el portfolio: ', 'Portfolio contact: ') + fd.get('name');
+        var body = fd.get('message') + '\n\n' + fd.get('name') + ' <' + fd.get('email') + '>';
+        st.textContent = T('Abrimos tu app de correo con el mensaje listo. Si no se abre, escribime a julianmolinerisit@gmail.com.', 'Your email app is opening with the message ready. If it does not open, email me at julianmolinerisit@gmail.com.');
+        window.location.href = 'mailto:julianmolinerisit@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      });
+      return;
+    }
+    var cap = $('.g-recaptcha', form); if (cap) cap.hidden = false;
+    var sb = $('button[type=submit]', form); sb.setAttribute('data-i18n', 'ct.send'); sb.__es = 'Enviar mensaje'; sb.innerHTML = T('Enviar mensaje', 'Send message');
     function load() { if (loaded) return; loaded = true; var s = document.createElement('script'); s.src = 'https://www.google.com/recaptcha/api.js?hl=' + lang; s.async = true; s.defer = true; document.head.appendChild(s); }
     if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '600px' }); o.observe(form); } else load();
     form.addEventListener('focusin', load);

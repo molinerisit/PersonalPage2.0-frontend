@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ajolote: caso de estudio | Julian Molineris</title>
   <meta name="description" content="Caso de estudio de Ajolote: sistema de caja y gestión en uso diario desde marzo de 2025, módulo para balanzas y problemas reales resueltos con pruebas." data-i18n-content="meta.ajo" />
-  <link rel="canonical" href="https://julianmolineris.com/ajolote.html" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <meta property="og:title" content="Ajolote: caso de estudio | Julian Molineris" />
-  <meta property="og:image" content="https://julianmolineris.com/assets/p/og-julian.jpg" />
   <meta name="theme-color" content="#0D2B22" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=5" />
+  <link rel="stylesheet" href="assets/site.css?v=6" />
 </head>
 <body data-title="doc.title.ajo">
   <a class="skip" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
@@ -204,9 +202,9 @@
             <div><h3 data-i18n="pr.c1t">Dos conteos que se sumaban como si fueran mercadería</h3><p class="meta" data-i18n="pr.c1m">Sincronización de stock entre web y cajas. Informes del 13 y 18 de noviembre de 2026.</p></div>
             <dl class="steps">
               <div><dt data-i18n="pr.p">Problema</dt><dd data-i18n="pr.c1a">Un conteo de 500 en la web y otro de 200 en la caja podían terminar en 700.</dd></div>
-              <div><dt data-i18n="pr.i">Investigación</dt><dd data-i18n="pr.c1b">Revisé todos los caminos que escriben stock. La sincronización tomaba un conteo absoluto como un incremento, y la venta web ni siquiera avisaba a las cajas.</dd></div>
+              <div><dt data-i18n="pr.i">Mi aporte</dt><dd data-i18n="pr.c1b">Revisé todos los caminos que escriben stock. La sincronización tomaba un conteo absoluto como un incremento, y la venta web ni siquiera avisaba a las cajas.</dd></div>
               <div><dt data-i18n="pr.s">Solución</dt><dd data-i18n="pr.c1c">Cada cambio es una operación con identidad, tipo y versión base. Se aplica una sola vez; si dos conteos chocan, se concilia.</dd></div>
-              <div><dt data-i18n="pr.v">Validación</dt><dd data-i18n="ac.c1d">24 de 24 escenarios de caja contra el servidor, 20 de 20 de contrato de inventario en PostgreSQL y 22 de 22 de inventario local. En producción desde el 13/11; la verificación manual seguía pendiente el 18/11.</dd></div>
+              <div><dt data-i18n="pr.v">Evidencia</dt><dd data-i18n="ac.c1d">24 de 24 escenarios de caja contra el servidor, 20 de 20 de contrato de inventario en PostgreSQL y 22 de 22 de inventario local. En producción desde el 13/11; la verificación manual seguía pendiente el 18/11.</dd></div>
             </dl>
             <div class="sync" id="sync">
               <div class="sync-bar">
@@ -239,9 +237,9 @@
             <div><h3 data-i18n="pr.c3t">Una factura cuya respuesta nunca llegó</h3><p class="meta" data-i18n="pr.c3m">Facturación electrónica. Informe del 18 de noviembre de 2026; las mejoras están publicadas pero apagadas hasta homologar.</p></div>
             <dl class="steps">
               <div><dt data-i18n="pr.p">Problema</dt><dd data-i18n="pr.c3a">Si la conexión se corta después de que ARCA autoriza, reintentar puede duplicar el comprobante.</dd></div>
-              <div><dt data-i18n="pr.i">Investigación</dt><dd data-i18n="ac.c3b">Medí en producción 117,5 ms por consulta (servidor y base en regiones distintas), 27 consultas por factura, tres conexiones nuevas a ARCA y un bloqueo que obligaba a las cajas a facturar de a una.</dd></div>
+              <div><dt data-i18n="pr.i">Mi aporte</dt><dd data-i18n="ac.c3b">Medí en producción 117,5 ms por consulta (servidor y base en regiones distintas), 27 consultas por factura, tres conexiones nuevas a ARCA y un bloqueo que obligaba a las cajas a facturar de a una.</dd></div>
               <div><dt data-i18n="pr.s">Solución</dt><dd data-i18n="ac.c3c">Consultar el estado antes de repetir, reutilizar conexiones, compartir el bloqueo, quitar una espera de hasta 20 segundos y corregir dos fallas de recuperación del driver. Reducir consultas quedó como propuesta.</dd></div>
-              <div><dt data-i18n="pr.v">Validación</dt><dd data-i18n="ac.c3d">81 de 81 pruebas con dos drivers; caídas del servidor, pedidos duplicados y cortes después del CAE repetidos cinco veces. Con tres cajas y ARCA simulado, numeración correlativa y un CAE por pedido. Falta homologación real e impresión física.</dd></div>
+              <div><dt data-i18n="pr.v">Evidencia</dt><dd data-i18n="ac.c3d">81 de 81 pruebas con dos drivers; caídas del servidor, pedidos duplicados y cortes después del CAE repetidos cinco veces. Con tres cajas y ARCA simulado, numeración correlativa y un CAE por pedido. Falta homologación real e impresión física.</dd></div>
             </dl>
           </article>
 
@@ -249,9 +247,9 @@
             <div><h3 data-i18n="pr.c2t">Ganancias calculadas con el costo de hoy</h3><p class="meta" data-i18n="pr.c2m">Rentabilidad. Informe del 25 de noviembre de 2026, cambios todavía locales.</p></div>
             <dl class="steps">
               <div><dt data-i18n="pr.p">Problema</dt><dd data-i18n="ac.c2a">Usar el costo de hoy para ventas pasadas deforma el margen. Compras, gastos, inversiones y retiros estaban mezclados.</dd></div>
-              <div><dt data-i18n="pr.i">Investigación</dt><dd data-i18n="pr.c2b">El asistente sumaba el total de una venta una vez por cada línea y usaba el costo del día.</dd></div>
+              <div><dt data-i18n="pr.i">Mi aporte</dt><dd data-i18n="pr.c2b">El asistente sumaba el total de una venta una vez por cada línea y usaba el costo del día.</dd></div>
               <div><dt data-i18n="pr.s">Solución</dt><dd data-i18n="ac.c2c">Cada venta guarda su costo como registrado, reconstruido, estimado o desconocido. Si falta, la ganancia figura como provisoria con un enlace para completarla. Las métricas tienen una definición central.</dd></div>
-              <div><dt data-i18n="pr.v">Validación</dt><dd data-i18n="ac.c2d">Recorrido completo en un comercio ficticio de pruebas. La suite completa pasó en un punto del trabajo; después del último cambio solo se repitieron gestión y aislamiento. El ancho móvil no está verificado.</dd></div>
+              <div><dt data-i18n="pr.v">Evidencia</dt><dd data-i18n="ac.c2d">Recorrido completo en un comercio ficticio de pruebas. La suite completa pasó en un punto del trabajo; después del último cambio solo se repitieron gestión y aislamiento. El ancho móvil no está verificado.</dd></div>
             </dl>
           </article>
 
@@ -259,9 +257,9 @@
             <div><h3 data-i18n="ac.c4t">Un error que solo apareció en una caja real</h3><p class="meta" data-i18n="ac.c4m">Laboratorio de certificación de la versión 1.6.18, del 20 al 26 de noviembre de 2026.</p></div>
             <dl class="steps">
               <div><dt data-i18n="pr.p">Problema</dt><dd data-i18n="ac.c4a">Pasar las pruebas automáticas no garantiza que instalar, cobrar y cerrar caja funcione en un equipo real.</dd></div>
-              <div><dt data-i18n="pr.i">Investigación</dt><dd data-i18n="ac.c4b">Armé un laboratorio con una PC de pruebas independiente y pasos manuales con evidencia: venta, egreso, corte de red y reintento después de un timeout.</dd></div>
+              <div><dt data-i18n="pr.i">Mi aporte</dt><dd data-i18n="ac.c4b">Armé un laboratorio con una PC de pruebas independiente y pasos manuales con evidencia: venta, egreso, corte de red y reintento después de un timeout.</dd></div>
               <div><dt data-i18n="pr.s">Solución</dt><dd data-i18n="ac.c4c">Una venta de sucursal dejaba el stock en −2 en la nube. Audité producción en solo lectura (ningún producto afectado) y lo corregí en una rama.</dd></div>
-              <div><dt data-i18n="pr.v">Validación</dt><dd data-i18n="ac.c4d">Pruebas sin conexión aprobadas el 24 y el 26 de noviembre. La aceptación completa de la versión sigue en curso.</dd></div>
+              <div><dt data-i18n="pr.v">Evidencia</dt><dd data-i18n="ac.c4d">Pruebas sin conexión aprobadas el 24 y el 26 de noviembre. La aceptación completa de la versión sigue en curso.</dd></div>
             </dl>
           </article>
         </div>
@@ -294,7 +292,7 @@
       <span data-i18n="ui.footNote">Las imágenes rotuladas «Simulación» o «Render» no son fotos de instalaciones.</span>
     </div>
   </footer>
-  <script src="assets/i18n-en.js?v=5" defer></script>
-  <script src="assets/site.js?v=5" defer></script>
+  <script src="assets/i18n-en.js?v=6" defer></script>
+  <script src="assets/site.js?v=6" defer></script>
 </body>
 </html>

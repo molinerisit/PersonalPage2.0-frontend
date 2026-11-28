@@ -403,3 +403,20 @@ a.tile:hover { border-color: var(--ink-2); transform: translateY(-2px); }
 .wz-tile img.logo { width: 58%; height: auto; }
 .wz-tile .icons { display: flex; gap: 10px; }
 .wz-tile .icons img { width: 44px; height: 44px; }
+
+/* Qué aporto: lista numerada con trazo de cobre, distinta de las tarjetas */
+.caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: cap; }
+.caps li { counter-increment: cap; border-top: 2px solid var(--ink); padding-top: 16px; display: grid; gap: 10px; align-content: start; }
+.caps li::before { content: "0" counter(cap); font: 500 13px var(--f-mono); color: var(--copper-ink); }
+.caps h3 { font-size: 20px; margin: 0; }
+.caps p { margin: 0; font-size: 15.5px; color: var(--ink-2); }
+.caps a { font-size: 14.5px; font-weight: 600; color: var(--copper-ink); text-underline-offset: 3px; }
+@media (max-width: 1000px) { .caps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .caps { grid-template-columns: 1fr; gap: 22px; } }
+.proof-case .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
+.hw li a { color: var(--copper); text-underline-offset: 3px; }
+.form-note { font-size: 13.5px; color: var(--silk-dim); margin: 0; }
+.proof-case > div:first-child { display: grid; justify-content: stretch; gap: 10px; }
+/* Dos proyectos chicos por fila: sin hueco tras quitar el tile duplicado de MetalSimple */
+.tile.sm { grid-column: span 6; } .tile.sm .ph { aspect-ratio: 16 / 8; }
+@media (max-width: 600px) { .tile.sm { grid-column: span 12; } }
