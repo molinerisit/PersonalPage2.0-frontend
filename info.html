@@ -43,7 +43,7 @@
       <span class="font-semibold">Julian Molineris</span>
     </a>
     <div class="flex items-center gap-2">
-      <a href="CV_Julian_Molineris.pdf" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs hover:bg-indigo-500" download>Descargar CV</a>
+      <a id="cv-link" href="CV_Julian_Molineris.pdf" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs hover:bg-indigo-500" download>Descargar CV</a>
       <button data-theme-btn onclick="setTheme(document.documentElement.classList.contains('dark')?'light':'dark')" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">Tema</button>
     </div>
   </div>
@@ -89,5 +89,13 @@
   </div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+  // El CV sigue el idioma elegido en el sitio principal
+  (function(){
+    var l = localStorage.lang || 'es';
+    var cv = document.getElementById('cv-link');
+    if (cv && l === 'en') { cv.href = 'CV_Julian_Molineris_EN.pdf'; cv.textContent = 'Download CV'; }
+  })();
+</script>
 </body>
 </html>

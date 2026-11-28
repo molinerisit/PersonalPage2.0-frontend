@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1" name="viewport" />
-  <title>Julian Molineris — Full Stack Developer (React · Next.js · Node.js · TypeScript)</title>
-  <meta content="Desarrollador Full Stack en Rosario, Argentina. Construyo SaaS y soluciones end-to-end con React, Next.js, Node.js y TypeScript. Proyecto destacado: Venta Simple, en producción." name="description" />
+  <title>Julian Molineris — AI Engineer &amp; Full Stack Developer (LLM · Node.js · TypeScript · Python)</title>
+  <meta content="AI Engineer y desarrollador Full Stack en Rosario, Argentina. Construyo productos con IA que llegan a producción: agentes conversacionales, RAG, automatización de procesos y SaaS end-to-end. Proyectos en producción con clientes reales." name="description" />
   <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
-  <meta content="Julian Molineris — Full Stack Developer" property="og:title" />
-  <meta content="Portafolio profesional, proyectos, experiencia y contacto." property="og:description" />
+  <meta content="Julian Molineris — AI Engineer &amp; Full Stack Developer" property="og:title" />
+  <meta content="Agentes con IA, RAG y automatización sobre productos que ya están en producción. Portafolio, experiencia y contacto." property="og:description" />
   <meta content="website" property="og:type" />
   <meta content="https://julianmolineris.com" property="og:url" />
   <meta content="https://julianmolineris.com/assets/venta-simple/vs-pos.png" property="og:image" />
@@ -17,8 +17,9 @@
     "@context":"https://schema.org",
     "@type":"Person",
     "name":"Julian Molineris",
-    "jobTitle":"Full Stack Developer",
+    "jobTitle":"AI Engineer & Full Stack Developer",
     "url":"https://julianmolineris.com",
+    "knowsAbout":["Inteligencia artificial aplicada","LLM","Agentes conversacionales","RAG","Automatización de procesos","Node.js","TypeScript","Python","React","Next.js","PostgreSQL","IoT","ESP32"],
     "sameAs":["https://github.com/molinerisit","https://linkedin.com/in/julianmolineris"],
     "email":"mailto:julianmolinerisit@gmail.com",
     "telephone":"+54 341-2527455",
@@ -53,20 +54,37 @@
     })();
     const I18N = {
       es: {
-        nav_projects: 'Proyectos', nav_experience: 'Experiencia', nav_contact: 'Contacto', nav_info: '/info', btn_cv: 'Descargar CV',
-        hero_subtitle: 'Full Stack Developer · React · Next.js · Node.js · TypeScript',
-        hero_tagline: 'Construyo SaaS y soluciones end-to-end para negocios reales.<br>Rosario, Argentina · Disponible: Remoto / Full-time / Freelance',
+        nav_ai: 'IA aplicada', nav_projects: 'Proyectos', nav_experience: 'Experiencia', nav_contact: 'Contacto', nav_info: '/info', btn_cv: 'Descargar CV',
+        hero_subtitle: 'AI Engineer &amp; Full Stack Developer · LLM · Node.js · TypeScript · Python',
+        hero_tagline: 'Construyo productos con IA que llegan a producción, no que quedan en demo.<br>Rosario, Argentina · Disponible: Empleo full-time / Remoto (también freelance)',
         hero_cta_projects: 'Ver proyectos', hero_cta_contact: 'Contactar',
+        section_ai: 'IA aplicada',
+        ai_intro: 'La IA es la mitad de lo que construyo hoy. No como demo ni como experimento: como funcionalidad que atiende clientes, decide riegos y genera contenido todos los días. Esto es lo que sé hacer con ella.',
+        ai1_t: 'Agentes conversacionales en producción',
+        ai1_d: 'Asistentes que venden y responden por web y WhatsApp, conectados al catálogo, los precios y el stock reales del negocio, con derivación a una persona cuando la consulta lo amerita. El que te atiende en esta página es uno de ellos.',
+        ai2_t: 'Pipelines multiagente',
+        ai2_d: 'Cadenas de agentes especializados que investigan, redactan, generan imágenes y publican, orquestados con colas de trabajo, reintentos y estado persistente. No un prompt suelto: un sistema que sobrevive a que falle un paso.',
+        ai3_t: 'RAG y búsqueda semántica',
+        ai3_d: 'Documentación, manuales y procedimientos convertidos en respuestas confiables mediante embeddings y recuperación de contexto, controlando qué fuentes puede citar el modelo y cuáles no.',
+        ai4_t: 'IA embebida en el producto',
+        ai4_d: 'Funcionalidades con IA dentro de un SaaS que ya factura: búsqueda de imágenes de producto, sugerencias sobre datos del comercio y asistencia al usuario sin sacarlo de la aplicación.',
+        ai5_t: 'IA sobre datos de sensores',
+        ai5_d: 'Decisiones de riego, clima e iluminación tomadas a partir del histórico de cada ciclo de cultivo, en lugar de umbrales fijos. IA donde el software toca el mundo físico.',
+        ai6_t: 'La ingeniería alrededor del modelo',
+        ai6_d: 'Lo que decide si un producto con IA aguanta: costo controlado por request, degradación elegante cuando la API del modelo falla, evaluación de las respuestas y límites explícitos de qué no debe contestar el agente.',
+        ai_note: 'Stack: APIs de LLM, embeddings y RAG, function calling, colas de trabajo con reintentos, Node.js/TypeScript y Python.',
         section_projects: 'Proyectos destacados',
         vs_badge: 'EN PRODUCCIÓN · CLIENTES REALES',
         vs_title: 'Venta Simple — SaaS de gestión para comercios',
         vs_desc: 'Plataforma completa que diseñé y construí end-to-end: POS de escritorio offline-first, panel web en la nube, app móvil y facturación electrónica AFIP/ARCA.',
         vs_cta_case: 'Ver caso completo', vs_cta_demo: '🌐 Demo en vivo',
+        tag_ai: 'IA', orb_badge: 'EN PRODUCCIÓN · IA',
         orb_title: 'Axiia / Kairos — Asistentes con IA',
-        orb_desc: 'Axiia es mi SaaS de asistentes con IA; Kairos —el que te atiende en esta web— vende y responde por web y WhatsApp. Demo en vivo.',
+        orb_desc: 'Axiia es mi SaaS de asistentes con IA; Kairos —el que te atiende en esta web— vende y responde por web y WhatsApp conectado a los datos reales del negocio, y deriva a una persona cuando hace falta.',
         orb_cta: 'Ver más',
-        agri_title: 'AgriSense — App IoT para viveros',
-        agri_desc: 'Monitoreo de humedad/temperatura y riego automatizado para viveros con ESP32, con app móvil para visualización y control.',
+        agri_badge: 'PILOTO EN CAMPO · IA',
+        agri_title: 'AgriSense — Gestión de cultivo con IA',
+        agri_desc: 'Acompaña el cultivo en invernaderos desde la siembra hasta la cosecha: controla riego, ventilación, iluminación y temperatura con IA que aprende del histórico de cada ciclo, sobre nodos ESP32 propios y app móvil.',
         agri_cta: 'Ver más',
         lineup_badge: 'EN PRODUCCIÓN · +1 AÑO',
         lineup_title: 'LINEup — Trazabilidad de cadena de frío',
@@ -74,9 +92,9 @@
         lineup_cta: 'Ver más',
         section_experience: 'Experiencia profesional',
         exp_free_title: 'Desarrollador Full Stack — Freelance <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–Actualidad)</span>',
-        exp_free_b1: 'Diseñé y construí <strong>Venta Simple</strong>, un SaaS de gestión para comercios, hoy en producción con clientes reales.',
-        exp_free_b2: 'Axiia: plataforma SaaS de asistentes con IA (agente Kairos) para atención al cliente por web y WhatsApp.',
-        exp_free_b3: 'End-to-end: arquitectura, backend/frontend, app móvil y nube.',
+        exp_free_b1: 'Diseñé y construí <strong>Venta Simple</strong>, un SaaS de gestión para comercios, hoy en producción con clientes reales y facturación electrónica AFIP/ARCA.',
+        exp_free_b2: '<strong>IA aplicada</strong>: agentes conversacionales para web y WhatsApp (Axiia / Kairos), pipelines multiagente para generación de contenido y RAG sobre documentación interna.',
+        exp_free_b3: 'End-to-end: arquitectura, backend/frontend, app móvil, firmware IoT y nube.',
         exp_qa_title: 'QA Tester — uTest <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–2023)</span>',
         exp_qa_b1: 'Testing funcional y manual en e-commerce para clientes internacionales.',
         exp_qa_b2: 'Casos de prueba y reportes de bugs en Jira.',
@@ -94,34 +112,55 @@
         rm6_t: 'Certificación Google IT Support & QA', rm6_d: 'Formación internacional orientada a práctica que consolidó testing, troubleshooting y soporte. Inicio en uTest como QA freelance.',
         rm7_t: 'Primeros proyectos freelance', rm7_d: 'Desarrollo de aplicaciones y sistemas a medida para pequeños comercios, integrando software y automatización.',
         rm8_t: 'Consolidación freelance', rm8_d: 'Profundicé en backend, frontend y QA en proyectos reales para PYMEs.',
-        rm9_t: 'Proyectos clave y marca personal', rm9_d: 'Venta Simple (gestión para comercios), Axiia / Kairos (asistentes con IA), AgriSense (IoT para viveros) y lanzamiento de Cibergaucho.',
-        rm10_t: 'Licenciatura en Informática (Universidad Siglo 21)', rm10_d: 'Con estabilidad económica retomé los estudios, ahora en la Licenciatura en Informática de la Universidad Siglo 21. Hoy estudiante avanzado (3er año), combinando formación con proyectos en producción.',
+        rm9_t: 'Proyectos clave en producción', rm9_d: 'Venta Simple (gestión para comercios), Axiia / Kairos (asistentes con IA), AgriSense (IoT para viveros) y lanzamiento de Cibergaucho.',
+        rm10_t: 'Licenciatura en Informática (Universidad Siglo 21)', rm10_d: 'Con estabilidad económica retomé los estudios, ahora en la Licenciatura en Informática de la Universidad Siglo 21, combinando formación con proyectos en producción.',
+        rm11_t: 'Ecosistema de productos con IA en producción', rm11_d: 'Venta Simple con facturación electrónica AFIP/ARCA, agentes con IA (Axiia / Kairos) atendiendo clientes reales y soluciones IoT operando 24/7. Hoy el foco está en llevar IA a producción de verdad: que resuelva trabajo, no que impresione en una demo.',
         faq: 'Preguntas frecuentes',
-        faq_q1: '¿Estás disponible para nuevos proyectos?',
-        faq_a1: 'Sí, disponibilidad <strong>Full-time / Freelance / Remoto</strong>. Contame tu idea y coordinamos una call.',
+        faq_q1: '¿Estás disponible para nuevas oportunidades?',
+        faq_a1: 'Sí. Busco sumarme a un equipo de desarrollo <strong>full-time (remoto o híbrido)</strong>, preferentemente en roles de <strong>IA aplicada o producto</strong>, y también tomo proyectos freelance. Escribime y coordinamos una call.',
         faq_q2: '¿Cuál es tu stack principal?',
-        faq_a2: 'Node.js, TypeScript, React/Next.js, apps móviles, Python, SQL. IA aplicada a procesos de negocio: análisis de datos y toma de decisiones. QA: Selenium, Postman, Jira.',
+        faq_a2: '<strong>IA</strong>: APIs de LLM, RAG con embeddings, function calling, agentes y pipelines multiagente con colas y reintentos. <strong>Backend</strong>: Node.js, TypeScript, Python. <strong>Frontend / mobile</strong>: React, Next.js, apps móviles. <strong>Datos</strong>: PostgreSQL, Supabase. <strong>IoT</strong>: ESP32. <strong>QA</strong>: Selenium, Postman, Jira.',
         faq_q3: '¿Dónde puedo ver tus proyectos?',
         faq_a3: 'En el <a class="underline hover:text-indigo-500" href="#proyectos">portafolio</a> y en GitHub: <a class="underline hover:text-indigo-500" href="https://github.com/molinerisit" rel="noopener" target="_blank">molinerisit</a>.',
+        faq_q4: '¿Tomás proyectos de IA para empresas?',
+        faq_a4: 'Sí, a través de <strong>Quebracho</strong>, el estudio de software e IA que fundé: auditorías de preparación para IA, agentes de atención, automatización de procesos y desarrollo a medida. Escribime y lo charlamos.',
         section_contact: 'Contacto',
         ct_intro: '¿Hablamos? Escribime y te respondo a la brevedad.<br><span class="text-xs text-slate-500">⏱️ Tiempo de respuesta promedio: <b>~5 horas</b>.</span>',
-        ct_ph_name: 'Tu nombre', ct_ph_email: 'Tu email', ct_ph_msg: 'Tu mensaje', ct_send: 'Enviar'
+        ct_ph_name: 'Tu nombre', ct_ph_email: 'Tu email', ct_ph_msg: 'Tu mensaje', ct_send: 'Enviar',
+        ct_channels: 'Otros canales', ct_availability: '🟢 Abierto a oportunidades y colaboraciones', ct_location: '📍 Rosario, Argentina · Remoto', ct_qr_caption: 'Escaneá para ver mi /info'
       },
       en: {
-        nav_projects: 'Projects', nav_experience: 'Experience', nav_contact: 'Contact', nav_info: '/info', btn_cv: 'Download CV',
-        hero_subtitle: 'Full Stack Developer · React · Next.js · Node.js · TypeScript',
-        hero_tagline: 'I build SaaS and end-to-end solutions for real businesses.<br>Rosario, Argentina · Available: Remote / Full-time / Freelance',
+        nav_ai: 'Applied AI', nav_projects: 'Projects', nav_experience: 'Experience', nav_contact: 'Contact', nav_info: '/info', btn_cv: 'Download CV',
+        hero_subtitle: 'AI Engineer &amp; Full Stack Developer · LLM · Node.js · TypeScript · Python',
+        hero_tagline: 'I build AI products that make it to production, not to a demo folder.<br>Rosario, Argentina · Available: Full-time employment / Remote (freelance too)',
         hero_cta_projects: 'View projects', hero_cta_contact: 'Get in touch',
+        section_ai: 'Applied AI',
+        ai_intro: 'AI is half of what I build today. Not as a demo or an experiment: as functionality that serves customers, decides irrigation and generates content every single day. Here is what I can do with it.',
+        ai1_t: 'Conversational agents in production',
+        ai1_d: 'Assistants that sell and answer over web and WhatsApp, wired to the business’ real catalog, prices and stock, handing off to a human when the question calls for it. The one chatting with you here is one of them.',
+        ai2_t: 'Multi-agent pipelines',
+        ai2_d: 'Chains of specialized agents that research, write, generate images and publish, orchestrated with job queues, retries and persistent state. Not a loose prompt: a system that survives a failing step.',
+        ai3_t: 'RAG and semantic search',
+        ai3_d: 'Documentation, manuals and procedures turned into reliable answers through embeddings and context retrieval, controlling which sources the model may cite and which it may not.',
+        ai4_t: 'AI embedded in the product',
+        ai4_d: 'AI features inside a SaaS that already bills: product image search, suggestions over the shop’s own data and in-app user assistance without leaving the application.',
+        ai5_t: 'AI on sensor data',
+        ai5_d: 'Irrigation, climate and lighting decisions taken from the history of each growing cycle instead of fixed thresholds. AI where software touches the physical world.',
+        ai6_t: 'The engineering around the model',
+        ai6_d: 'What decides whether an AI product holds up: controlled cost per request, graceful degradation when the model API fails, response evaluation and explicit limits on what the agent must not answer.',
+        ai_note: 'Stack: LLM APIs, embeddings and RAG, function calling, job queues with retries, Node.js/TypeScript and Python.',
         section_projects: 'Featured projects',
         vs_badge: 'IN PRODUCTION · REAL CLIENTS',
         vs_title: 'Venta Simple — Management SaaS for retail',
         vs_desc: 'A complete platform I designed and built end-to-end: offline-first desktop POS, cloud web dashboard, mobile app and electronic invoicing (AFIP/ARCA).',
         vs_cta_case: 'View full case', vs_cta_demo: '🌐 Live demo',
+        tag_ai: 'AI', orb_badge: 'IN PRODUCTION · AI',
         orb_title: 'Axiia / Kairos — AI assistants',
-        orb_desc: 'Axiia is my AI-assistant SaaS; Kairos —the one chatting with you here— sells and replies over web and WhatsApp. Live demo.',
+        orb_desc: 'Axiia is my AI-assistant SaaS; Kairos —the one chatting with you here— sells and replies over web and WhatsApp wired to the business’ real data, handing off to a human when needed.',
         orb_cta: 'Learn more',
-        agri_title: 'AgriSense — IoT app for nurseries',
-        agri_desc: 'Humidity/temperature monitoring and automated irrigation for nurseries with ESP32, plus a mobile app for visualization and control.',
+        agri_badge: 'FIELD PILOT · AI',
+        agri_title: 'AgriSense — AI-driven crop management',
+        agri_desc: 'Follows greenhouse crops from sowing to harvest: controls irrigation, ventilation, lighting and temperature with AI that learns from each cycle’s history, on custom ESP32 nodes and a mobile app.',
         agri_cta: 'Learn more',
         lineup_badge: 'IN PRODUCTION · 1+ YEAR',
         lineup_title: 'LINEup — Cold-chain traceability',
@@ -129,9 +168,9 @@
         lineup_cta: 'Learn more',
         section_experience: 'Professional experience',
         exp_free_title: 'Full Stack Developer — Freelance <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–Present)</span>',
-        exp_free_b1: 'Designed and built <strong>Venta Simple</strong>, a management SaaS for retail, now in production with real clients.',
-        exp_free_b2: 'Axiia: an AI-assistant SaaS (agent: Kairos) for customer service over web and WhatsApp.',
-        exp_free_b3: 'End-to-end: architecture, backend/frontend, mobile app and cloud.',
+        exp_free_b1: 'Designed and built <strong>Venta Simple</strong>, a management SaaS for retail, now in production with real clients and AFIP/ARCA electronic invoicing.',
+        exp_free_b2: '<strong>Applied AI</strong>: conversational agents for web and WhatsApp (Axiia / Kairos), multi-agent content pipelines and RAG over internal documentation.',
+        exp_free_b3: 'End-to-end: architecture, backend/frontend, mobile app, IoT firmware and cloud.',
         exp_qa_title: 'QA Tester — uTest <span class="text-slate-500 dark:text-slate-400 text-base font-normal">(2022–2023)</span>',
         exp_qa_b1: 'Functional and manual testing on e-commerce for international clients.',
         exp_qa_b2: 'Test cases and bug reports in Jira.',
@@ -149,18 +188,22 @@
         rm6_t: 'Google IT Support & QA Certification', rm6_d: 'Practice-oriented international training that consolidated testing, troubleshooting and support. Started at uTest as a freelance QA.',
         rm7_t: 'First freelance projects', rm7_d: 'Built custom apps and systems for small businesses, combining software and automation.',
         rm8_t: 'Freelance consolidation', rm8_d: 'Went deeper into backend, frontend and QA on real projects for SMEs.',
-        rm9_t: 'Key projects & personal brand', rm9_d: 'Venta Simple (retail management), Axiia / Kairos (AI assistants), AgriSense (IoT for nurseries) and the launch of Cibergaucho.',
-        rm10_t: 'Computer Science degree (Universidad Siglo 21)', rm10_d: 'With financial stability I resumed my studies, now in the Computer Science degree at Universidad Siglo 21. Today an advanced student (3rd year), combining education with projects in production.',
+        rm9_t: 'Key projects in production', rm9_d: 'Venta Simple (retail management), Axiia / Kairos (AI assistants), AgriSense (IoT for nurseries) and the launch of Cibergaucho.',
+        rm10_t: 'Computer Science degree (Universidad Siglo 21)', rm10_d: 'With financial stability I resumed my studies, now in the Computer Science degree at Universidad Siglo 21, combining education with projects in production.',
+        rm11_t: 'An AI product ecosystem in production', rm11_d: 'Venta Simple with AFIP/ARCA electronic invoicing, AI agents (Axiia / Kairos) serving real customers and IoT solutions running 24/7. The focus today is taking AI to real production: solving work, not impressing in a demo.',
         faq: 'FAQ',
-        faq_q1: 'Are you available for new projects?',
-        faq_a1: 'Yes — available <strong>Full-time / Freelance / Remote</strong>. Tell me your idea and let’s set up a call.',
+        faq_q1: 'Are you open to new opportunities?',
+        faq_a1: 'Yes. I’m looking to join a development team <strong>full-time (remote or hybrid)</strong>, preferably in <strong>applied AI or product</strong> roles, and I also take on freelance projects. Drop me a line and let’s set up a call.',
         faq_q2: 'What is your main stack?',
-        faq_a2: 'Node.js, TypeScript, React/Next.js, apps móviles, Python, SQL. AI applied to business processes: data analysis and decision-making. QA: Selenium, Postman, Jira.',
+        faq_a2: '<strong>AI</strong>: LLM APIs, RAG with embeddings, function calling, agents and multi-agent pipelines with queues and retries. <strong>Backend</strong>: Node.js, TypeScript, Python. <strong>Frontend / mobile</strong>: React, Next.js, mobile apps. <strong>Data</strong>: PostgreSQL, Supabase. <strong>IoT</strong>: ESP32. <strong>QA</strong>: Selenium, Postman, Jira.',
         faq_q3: 'Where can I see your projects?',
         faq_a3: 'In the <a class="underline hover:text-indigo-500" href="#proyectos">portfolio</a> and on GitHub: <a class="underline hover:text-indigo-500" href="https://github.com/molinerisit" rel="noopener" target="_blank">molinerisit</a>.',
+        faq_q4: 'Do you take on AI projects for companies?',
+        faq_a4: 'Yes, through <strong>Quebracho</strong>, the software and AI studio I founded: AI readiness audits, customer-facing agents, process automation and custom development. Drop me a line and let’s talk.',
         section_contact: 'Contact',
         ct_intro: 'Let’s talk. Drop me a line and I’ll reply shortly.<br><span class="text-xs text-slate-500">⏱️ Average response time: <b>~5 hours</b>.</span>',
-        ct_ph_name: 'Your name', ct_ph_email: 'Your email', ct_ph_msg: 'Your message', ct_send: 'Send'
+        ct_ph_name: 'Your name', ct_ph_email: 'Your email', ct_ph_msg: 'Your message', ct_send: 'Send',
+        ct_channels: 'Other channels', ct_availability: '🟢 Open to opportunities and collaborations', ct_location: '📍 Rosario, Argentina · Remote', ct_qr_caption: 'Scan to open my /info'
       }
     };
     function setLang(l) {
@@ -174,6 +217,18 @@
       window.dispatchEvent(new CustomEvent('jm:lang', { detail: { lang: l } }));
     }
     window.addEventListener('DOMContentLoaded', () => setLang(localStorage.lang || 'es'));
+    function toggleMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      const open = document.getElementById('menu-icon-open');
+      const close = document.getElementById('menu-icon-close');
+      const btn = document.getElementById('menu-btn');
+      if (!menu) return;
+      const show = (typeof force === 'boolean') ? force : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !show);
+      if (open) open.classList.toggle('hidden', show);
+      if (close) close.classList.toggle('hidden', !show);
+      if (btn) btn.setAttribute('aria-expanded', String(show));
+    }
   </script>
 </head>
 
@@ -187,20 +242,41 @@
         <span class="font-semibold text-lg">Julian Molineris</span>
       </a>
       <nav class="hidden sm:flex items-center gap-6 text-sm">
+        <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_ai" href="#ia">IA aplicada</a>
         <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_projects" href="#proyectos">Proyectos</a>
         <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_experience" href="#experiencia">Experiencia</a>
         <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_contact" href="#contacto">Contacto</a>
         <a class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors" data-i18n="nav_info" href="info.html">/info</a>
       </nav>
       <div class="flex items-center gap-2">
-        <a class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs hover:bg-indigo-700" data-i18n="btn_cv" download href="CV_Julian_Molineris.pdf">Descargar CV</a>
-        <button class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs hover:bg-slate-100 dark:hover:bg-slate-800" data-theme-btn onclick="setTheme(document.documentElement.classList.contains('dark')?'light':'dark')">Tema</button>
+        <a class="hidden sm:inline-block px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs hover:bg-indigo-700" data-i18n="btn_cv" download href="CV_Julian_Molineris.pdf">Descargar CV</a>
+        <button class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-xs hover:bg-slate-100 dark:hover:bg-slate-800" data-theme-btn aria-label="Cambiar tema claro/oscuro" onclick="setTheme(document.documentElement.classList.contains('dark')?'light':'dark')">Tema</button>
         <div class="hidden sm:flex items-center gap-1 text-xs ml-2">
-          <button class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" data-lang="es" onclick="setLang('es')">ES</button>
-          <button class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 opacity-60 hover:bg-slate-100 dark:hover:bg-slate-800" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" data-lang="es" aria-label="Cambiar idioma a español" onclick="setLang('es')">ES</button>
+          <button class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 opacity-60 hover:bg-slate-100 dark:hover:bg-slate-800" data-lang="en" aria-label="Switch language to English" onclick="setLang('en')">EN</button>
         </div>
+        <!-- Botón menú mobile -->
+        <button id="menu-btn" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu()">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
+    <!-- Menú mobile desplegable -->
+    <nav id="mobile-menu" class="sm:hidden hidden border-t border-slate-200/70 dark:border-slate-700/60 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1 text-sm">
+        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_ai" href="#ia" onclick="toggleMenu(false)">IA aplicada</a>
+        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_projects" href="#proyectos" onclick="toggleMenu(false)">Proyectos</a>
+        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_experience" href="#experiencia" onclick="toggleMenu(false)">Experiencia</a>
+        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_contact" href="#contacto" onclick="toggleMenu(false)">Contacto</a>
+        <a class="px-2 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" data-i18n="nav_info" href="info.html">/info</a>
+        <a class="px-2 py-2 rounded-lg bg-indigo-600 text-white text-center mt-1" data-i18n="btn_cv" download href="CV_Julian_Molineris.pdf">Descargar CV</a>
+        <div class="flex items-center gap-1 text-xs mt-2">
+          <button class="px-3 py-1 rounded border border-slate-300 dark:border-slate-700" data-lang="es" aria-label="Cambiar idioma a español" onclick="setLang('es')">ES</button>
+          <button class="px-3 py-1 rounded border border-slate-300 dark:border-slate-700 opacity-60" data-lang="en" aria-label="Switch language to English" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <!-- Hero -->
@@ -209,7 +285,7 @@
       <div>
         <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Julian Molineris</h1>
         <p class="mt-2 text-indigo-100/90 text-xl font-medium" data-i18n="hero_subtitle">Full Stack Developer · React · Next.js · Node.js · TypeScript</p>
-        <p class="mt-3 text-indigo-100/80 text-base" data-i18n="hero_tagline">Construyo SaaS y soluciones end-to-end para negocios reales.<br>Rosario, Argentina · Disponible: Remoto / Full-time / Freelance</p>
+        <p class="mt-3 text-indigo-50 text-base" data-i18n="hero_tagline">Construyo SaaS y soluciones end-to-end para negocios reales.<br>Rosario, Argentina · Disponible: Empleo full-time / Remoto (también freelance)</p>
         <div class="mt-8 flex flex-wrap gap-4">
           <a class="px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm transition-all text-lg font-medium" data-i18n="hero_cta_projects" href="#proyectos">Ver proyectos</a>
           <a class="px-6 py-3 rounded-full bg-cyan-400 hover:bg-cyan-300 text-indigo-900 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-opacity-75 transition-all" data-i18n="hero_cta_contact" href="#contacto">Contactar</a>
@@ -222,6 +298,67 @@
   </section>
 
   <main class="max-w-6xl mx-auto px-4 py-16">
+    <!-- IA aplicada -->
+    <section class="mb-16" id="ia">
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <h2 class="text-3xl font-bold" data-i18n="section_ai">IA aplicada</h2>
+        <span class="px-3 py-1 rounded-full bg-violet-600 text-white text-xs font-bold tracking-wide">FOCO ACTUAL</span>
+      </div>
+      <p class="text-slate-600 dark:text-slate-400 max-w-3xl mb-8" data-i18n="ai_intro">La IA es la mitad de lo que construyo hoy. No como demo ni como experimento: como funcionalidad que atiende clientes, decide riegos y genera contenido todos los días. Esto es lo que sé hacer con ella.</p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
+          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12a8 8 0 0 1-8 8H7l-4 3v-5.2A8 8 0 0 1 13 4a8 8 0 0 1 8 8Z"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="ai1_t">Agentes conversacionales en producción</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai1_d">Asistentes que venden y responden por web y WhatsApp, conectados al catálogo, los precios y el stock reales del negocio, con derivación a una persona cuando la consulta lo amerita. El que te atiende en esta página es uno de ellos.</p>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
+          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path stroke-linecap="round" d="M8.5 6h7M7 8.2 10.8 15.9M17 8.2 13.2 15.9"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="ai2_t">Pipelines multiagente</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai2_d">Cadenas de agentes especializados que investigan, redactan, generan imágenes y publican, orquestados con colas de trabajo, reintentos y estado persistente. No un prompt suelto: un sistema que sobrevive a que falle un paso.</p>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
+          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h8l4 4v14H6z"/><path stroke-linecap="round" d="M9.5 12.5h5M9.5 16h3"/><circle cx="17" cy="17.5" r="3.2"/><path stroke-linecap="round" d="m19.4 19.9 2.1 2.1"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="ai3_t">RAG y búsqueda semántica</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai3_d">Documentación, manuales y procedimientos convertidos en respuestas confiables mediante embeddings y recuperación de contexto, controlando qué fuentes puede citar el modelo y cuáles no.</p>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
+          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path stroke-linecap="round" d="M8 21h8M12 18v3M7.5 12.5l2.5 2.5 6-6"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="ai4_t">IA embebida en el producto</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai4_d">Funcionalidades con IA dentro de un SaaS que ya factura: búsqueda de imágenes de producto, sugerencias sobre datos del comercio y asistencia al usuario sin sacarlo de la aplicación.</p>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
+          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4-3-6.5-6-6.5-9.5A6.5 6.5 0 0 1 12 5a6.5 6.5 0 0 1 6.5 6.5C18.5 15 16 18 12 21Z"/><path stroke-linecap="round" d="M12 21V9"/><path stroke-linecap="round" d="M12 13.5 9 11M12 16.5l3-2.5"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="ai5_t">IA sobre datos de sensores</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai5_d">Decisiones de riego, clima e iluminación tomadas a partir del histórico de cada ciclo de cultivo, en lugar de umbrales fijos. IA donde el software toca el mundo físico.</p>
+        </article>
+
+        <article class="p-6 rounded-2xl border border-violet-200 dark:border-violet-900/60 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
+          <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6.5v5c0 4.6 3.2 8.5 8 9.5 4.8-1 8-4.9 8-9.5v-5L12 3Z"/><path stroke-linecap="round" d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2" data-i18n="ai6_t">La ingeniería alrededor del modelo</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="ai6_d">Lo que decide si un producto con IA aguanta: costo controlado por request, degradación elegante cuando la API del modelo falla, evaluación de las respuestas y límites explícitos de qué no debe contestar el agente.</p>
+        </article>
+      </div>
+
+      <p class="mt-6 text-sm text-slate-500 dark:text-slate-400" data-i18n="ai_note">Stack: APIs de LLM, embeddings y RAG, function calling, colas de trabajo con reintentos, Node.js/TypeScript y Python.</p>
+    </section>
+
     <!-- Proyectos -->
     <section class="mb-16" id="proyectos">
       <h2 class="text-3xl font-bold mb-8 text-center sm:text-left" data-i18n="section_projects">Proyectos destacados</h2>
@@ -251,13 +388,23 @@
         </div>
       </article>
 
-      <div class="grid md:grid-cols-2 gap-8">
+      <div class="grid md:grid-cols-3 gap-8">
         <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
+          <div class="flex h-44 border-b border-slate-200 dark:border-slate-700">
+            <div class="w-1/2 flex items-center justify-center p-5 bg-gradient-to-br from-indigo-50 to-sky-100">
+              <img loading="lazy" src="assets/kairo.png" alt="Logo del asistente de IA Kairos" class="max-h-24 w-auto object-contain drop-shadow-md" />
+            </div>
+            <div class="w-1/2 overflow-hidden bg-slate-100 dark:bg-slate-900">
+              <img loading="lazy" src="assets/axiia/axiia-chat.jpg" alt="Conversación con el asistente de IA Kairos respondiendo por chat" class="w-full h-full object-cover object-top object-left" />
+            </div>
+          </div>
           <div class="p-6">
+            <span class="inline-block mb-2 px-3 py-1 rounded-full bg-violet-600 text-white text-xs font-bold tracking-wide" data-i18n="orb_badge">EN PRODUCCIÓN · IA</span>
             <h3 class="font-bold text-xl mb-2" data-i18n="orb_title">Axiia / Kairos — Asistentes con IA</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="orb_desc">Axiia es mi SaaS de asistentes con IA; Kairos —el que te atiende en esta web— vende y responde por web y WhatsApp. Demo en vivo.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="orb_desc">Axiia es mi SaaS de asistentes con IA; Kairos —el que te atiende en esta web— vende y responde por web y WhatsApp conectado a los datos reales del negocio, y deriva a una persona cuando hace falta.</p>
             <div class="mt-4 flex flex-wrap gap-2 text-xs">
-              <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 font-medium">IA / LLM</span>
+              <span class="px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-900 text-violet-800 dark:text-violet-200 font-medium">LLM</span>
+              <span class="px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-900 text-violet-800 dark:text-violet-200 font-medium">RAG</span>
               <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 font-medium">Node.js</span>
               <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 font-medium">WhatsApp</span>
             </div>
@@ -265,7 +412,14 @@
           </div>
         </article>
         <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <img loading="lazy" src="assets/iot/lineup-dashboard.png" alt="Dashboard de LINEup con temperaturas de heladeras en tiempo real y alertas" class="w-full h-44 object-cover object-top border-b border-slate-200 dark:border-slate-700" />
+          <div class="flex h-44 border-b border-slate-200 dark:border-slate-700">
+            <div class="w-1/2 flex items-center justify-center p-4 bg-gradient-to-br from-sky-50 to-cyan-100">
+              <img loading="lazy" src="assets/iot/lineup-wordmark.png" alt="Logo de LINEup" class="max-h-16 max-w-[88%] w-auto object-contain" />
+            </div>
+            <div class="w-1/2 overflow-hidden bg-slate-100 dark:bg-slate-900">
+              <img loading="lazy" src="assets/iot/lineup-mockup.jpg" alt="App LINEup mostrando monitoreo de cámaras frigoríficas en tiempo real" class="w-full h-full object-cover object-center" />
+            </div>
+          </div>
           <div class="p-6">
             <span class="inline-block mb-2 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold tracking-wide" data-i18n="lineup_badge">EN PRODUCCIÓN · +1 AÑO</span>
             <h3 class="font-bold text-xl mb-2" data-i18n="lineup_title">LINEup — Trazabilidad de cadena de frío</h3>
@@ -280,11 +434,20 @@
           </div>
         </article>
         <article class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all">
-          <img loading="lazy" src="assets/iot/agri-home.png" alt="App AgriSense con módulos de humedad, nivel de tanque y riego" class="w-full h-44 object-cover object-top border-b border-slate-200 dark:border-slate-700" />
+          <div class="flex h-44 border-b border-slate-200 dark:border-slate-700">
+            <div class="w-1/2 flex items-center justify-center p-4 bg-gradient-to-br from-emerald-50 to-green-100">
+              <img loading="lazy" src="assets/iot/agrisense-wordmark.png" alt="Logo de AgriSense" class="max-h-16 max-w-[88%] w-auto object-contain" />
+            </div>
+            <div class="w-1/2 overflow-hidden bg-slate-100 dark:bg-slate-900">
+              <img loading="lazy" src="assets/iot/agri-home.png" alt="App AgriSense con módulos de humedad, nivel de tanque y riego" class="w-full h-full object-cover object-top" />
+            </div>
+          </div>
           <div class="p-6">
-            <h3 class="font-bold text-xl mb-2" data-i18n="agri_title">AgriSense — App IoT para viveros</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="agri_desc">Monitoreo de humedad/temperatura y riego automatizado para viveros con ESP32, con app móvil para visualización y control.</p>
+            <span class="inline-block mb-2 px-3 py-1 rounded-full bg-violet-600 text-white text-xs font-bold tracking-wide" data-i18n="agri_badge">PILOTO EN CAMPO · IA</span>
+            <h3 class="font-bold text-xl mb-2" data-i18n="agri_title">AgriSense — Gestión de cultivo con IA</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="agri_desc">Acompaña el cultivo en invernaderos desde la siembra hasta la cosecha: controla riego, ventilación, iluminación y temperatura con IA que aprende del histórico de cada ciclo, sobre nodos ESP32 propios y app móvil.</p>
             <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-900 text-violet-800 dark:text-violet-200 font-medium" data-i18n="tag_ai">IA</span>
               <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">ESP32</span>
               <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">App móvil</span>
               <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200 font-medium">IoT</span>
@@ -381,14 +544,20 @@
         <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
           <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">📈</div>
           <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2024</time>
-          <h3 class="font-bold text-xl mt-1" data-i18n="rm9_t">Proyectos clave y marca personal</h3>
+          <h3 class="font-bold text-xl mt-1" data-i18n="rm9_t">Proyectos clave en producción</h3>
           <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm9_d">Venta Simple (gestión para comercios), Axiia / Kairos (asistentes con IA), AgriSense (IoT para viveros) y lanzamiento de Cibergaucho.</p>
         </li>
         <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
           <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🎯</div>
           <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2025</time>
           <h3 class="font-bold text-xl mt-1" data-i18n="rm10_t">Licenciatura en Informática (Universidad Siglo 21)</h3>
-          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm10_d">Con estabilidad económica retomé los estudios, ahora en la Licenciatura en Informática de la Universidad Siglo 21. Hoy estudiante avanzado (3er año), combinando formación con proyectos en producción.</p>
+          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm10_d">Con estabilidad económica retomé los estudios, ahora en la Licenciatura en Informática de la Universidad Siglo 21, combinando formación con proyectos en producción.</p>
+        </li>
+        <li class="ms-6 relative bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 shadow-sm hover:shadow-md transition">
+          <div class="absolute -start-4 mt-0.5 w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-semibold shadow-md border-2 border-white dark:border-slate-900">🚀</div>
+          <time class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2026</time>
+          <h3 class="font-bold text-xl mt-1" data-i18n="rm11_t">Ecosistema de productos en producción</h3>
+          <p class="text-slate-700 dark:text-slate-300 mt-2" data-i18n="rm11_d">Venta Simple con facturación electrónica AFIP/ARCA, asistentes con IA (Axiia / Kairos) y soluciones IoT operando con clientes reales. Busco aportar esta experiencia en un equipo de desarrollo y seguir creciendo profesionalmente.</p>
         </li>
       </ol>
     </section>
@@ -399,9 +568,9 @@
       <div class="space-y-3">
         <details class="group border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white dark:bg-slate-800">
           <summary class="flex cursor-pointer items-center justify-between font-medium">
-            <span data-i18n="faq_q1">¿Estás disponible para nuevos proyectos?</span><span class="transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+            <span data-i18n="faq_q1">¿Estás disponible para nuevas oportunidades?</span><span class="transition-transform group-open:rotate-45 text-xl leading-none">+</span>
           </summary>
-          <p class="mt-3 text-slate-700 dark:text-slate-300" data-i18n="faq_a1">Sí, disponibilidad <strong>Full-time / Freelance / Remoto</strong>. Contame tu idea y coordinamos una call.</p>
+          <p class="mt-3 text-slate-700 dark:text-slate-300" data-i18n="faq_a1">Sí. Busco sumarme a un equipo de desarrollo <strong>full-time (remoto o híbrido)</strong>, y también tomo proyectos freelance. Escribime y coordinamos una call.</p>
         </details>
         <details class="group border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white dark:bg-slate-800">
           <summary class="flex cursor-pointer items-center justify-between font-medium">
@@ -417,6 +586,12 @@
             En el <a class="underline hover:text-indigo-500" href="#proyectos">portafolio</a> y en GitHub:
             <a class="underline hover:text-indigo-500" href="https://github.com/molinerisit" rel="noopener" target="_blank">molinerisit</a>.
           </p>
+        </details>
+        <details class="group border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-white dark:bg-slate-800">
+          <summary class="flex cursor-pointer items-center justify-between font-medium">
+            <span data-i18n="faq_q4">¿Tomás proyectos de IA para empresas?</span><span class="transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+          </summary>
+          <p class="mt-3 text-slate-700 dark:text-slate-300" data-i18n="faq_a4">Sí, a través de <strong>Quebracho</strong>, el estudio de software e IA que fundé: auditorías de preparación para IA, agentes de atención, automatización de procesos y desarrollo a medida. Escribime y lo charlamos.</p>
         </details>
       </div>
     </section>
@@ -449,16 +624,19 @@
           </form>
         </div>
 
-        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm flex flex-col">
+          <span class="self-start px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-xs font-semibold" data-i18n="ct_availability">🟢 Abierto a oportunidades y colaboraciones</span>
+          <h3 class="font-semibold mt-5 mb-2 text-sm uppercase tracking-wide text-slate-500 dark:text-slate-400" data-i18n="ct_channels">Otros canales</h3>
           <div class="grid gap-2 text-sm">
             <a class="hover:underline" href="mailto:julianmolinerisit@gmail.com">✉ julianmolinerisit@gmail.com</a>
-            <a class="hover:underline" href="https://julianmolineris.com" rel="noopener" target="_blank">🌐 https://julianmolineris.com</a>
+            <a class="hover:underline" href="https://wa.me/543412527455" rel="noopener" target="_blank">💬 WhatsApp · +54 341-2527455</a>
             <a class="hover:underline" href="https://github.com/molinerisit" rel="noopener" target="_blank">💻 github.com/molinerisit</a>
-            <a class="hover:underline" href="https://linkedin.com/in/julianmolineris" rel="noopener" target="_blank">🔗 https://linkedin.com/in/julianmolineris</a>
-            <span>📞 +54 341-2527455</span>
+            <a class="hover:underline" href="https://linkedin.com/in/julianmolineris" rel="noopener" target="_blank">🔗 linkedin.com/in/julianmolineris</a>
           </div>
-          <div class="mt-6">
-            <img alt="QR /info" class="w-28 h-28 rounded-md shadow" src="assets/qr_info.png" />
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-4" data-i18n="ct_location">📍 Rosario, Argentina · Remoto</p>
+          <div class="mt-auto pt-6 flex items-center gap-4">
+            <img alt="Código QR a la landing /info de Julian Molineris" class="w-24 h-24 rounded-md shadow bg-white p-1" src="assets/qr_info.png" />
+            <span class="text-xs text-slate-500 dark:text-slate-400" data-i18n="ct_qr_caption">Escaneá para ver mi /info</span>
           </div>
         </div>
       </div>
@@ -476,13 +654,13 @@
 
   <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 
-  <!-- Config base del backend para chat y formularios -->
-  <script>window.JM_API_BASE = window.JM_API_BASE || "https://portfolio-backend-production-4e0d.up.railway.app";</script>
+  <!-- Config base del backend para chat y formularios (fuente única: jm-config.js) -->
+  <script src="jm-config.js"></script>
 
   <!-- Script envío del formulario al backend -->
   <script>
     (function () {
-      const API = window.JM_API_BASE || "https://portfolio-backend-production-4e0d.up.railway.app";
+      const API = window.JM_API_BASE;
       const form = document.getElementById('contacto-form');
       const statusEl = document.getElementById('contacto-status');
 

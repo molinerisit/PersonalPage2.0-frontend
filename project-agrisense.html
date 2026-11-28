@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1" name="viewport" />
-  <title>AgriSense — IoT para viveros | Julian Molineris</title>
-  <meta name="description" content="Monitoreo de humedad y riego automatizado para viveros con ESP32 y app móvil; backend propio en Python/Django REST." />
+  <title>AgriSense — Gestión de cultivo con IA en invernaderos | Julian Molineris</title>
+  <meta name="description" content="Gestión de cultivo en invernaderos de la siembra a la cosecha: riego, ventilación, iluminación y temperatura controlados con IA sobre nodos ESP32 propios, backend Python/Django REST y app móvil." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://julianmolineris.com/project-agrisense" />
-  <meta property="og:title" content="AgriSense — IoT para viveros | Julian Molineris" />
-  <meta property="og:description" content="Sensores ESP32 + backend Django REST + app móvil; riego y ventilación automatizados por umbrales." />
+  <meta property="og:title" content="AgriSense — Gestión de cultivo con IA en invernaderos | Julian Molineris" />
+  <meta property="og:description" content="Sensores ESP32 + backend Django REST + app móvil; riego, clima e iluminación decididos con IA a partir del histórico de cada ciclo." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://julianmolineris.com/project-agrisense" />
-  <meta property="og:image" content="https://julianmolineris.com/assets/profile.jpg" />
+  <meta property="og:image" content="https://julianmolineris.com/assets/iot/agrisense-hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config={ darkMode:'class' }</script>
@@ -24,40 +24,40 @@
   <script>
     const I18N = {
       es: {
-        bc: 'AgriSense — IoT para viveros', title: 'AgriSense — IoT para viveros',
-        subtitle: 'Monitoreo de humedad/temperatura y riego automatizado para viveros con ESP32 y app móvil de control.',
+        bc: 'AgriSense — Gestión de cultivo con IA', title: 'AgriSense — Gestión de cultivo con IA',
+        subtitle: 'Acompaña el cultivo en invernaderos desde la siembra hasta la cosecha: riego, ventilación, iluminación y temperatura controlados con IA, sobre nodos ESP32 propios y app móvil.',
         cta_pilot: 'Hablemos de un piloto', cta_github: '💻 GitHub',
-        m1l: '+ sensores', m2l: 'monitoreo', m3l: 'alertas + riego',
-        hero_card_sub: 'Riego automatizado por umbrales',
-        problem_h: 'Problema', problem_p: 'Riego manual ineficiente, sin histórico de variables y sin alertas tempranas.',
+        m1l: '+ sensores', m2l: 'monitoreo', m3l: 'clima + riego con IA',
+        hero_card_sub: 'Riego y clima decididos con IA',
+        problem_h: 'Problema', problem_p: 'Riego y clima manejados a mano o por umbrales fijos, sin histórico de variables y sin alertas tempranas: cuando el problema se ve, la tanda ya se perdió.',
         solution_h: 'Solución',
-        sol1: 'Nodos ESP32 con sensores de humedad y nivel; modo bajo consumo (deep sleep).',
-        sol2: 'Backend propio en Python (Django REST) con API e histórico.',
-        sol3: 'App móvil para ver lecturas y controlar actuadores.',
-        sol4: 'Automatización de riego y ventilación por umbrales (relés).',
-        results_h: 'Resultados', results_p: 'Ahorro de agua, mejor salud de plantas y decisiones con datos históricos.',
+        sol1: 'Nodos ESP32 con sensores de humedad, temperatura y nivel; modo bajo consumo (deep sleep) para autonomía a batería.',
+        sol2: 'Backend propio en Python (Django REST) con API, histórico completo y estado de cada ciclo de cultivo.',
+        sol3: 'App móvil para ver lecturas, recibir alertas y accionar a distancia.',
+        sol4: 'Riego, ventilación, iluminación y temperatura decididos por IA a partir del histórico de cada ciclo, no por umbrales fijos.',
+        results_h: 'Resultados', results_p: 'Ahorro de agua, mejor salud de las plantas, alertas antes de perder la tanda y decisiones respaldadas por el histórico de cada ciclo.',
         stack_h: 'Stack',
-        s1: 'ESP32 + sensores (humedad / ultrasónico)', s2: 'Relés: bomba de riego + ventilación', s3: 'Python + Django REST (API + JWT)', s4: 'App móvil', s5: 'Deep sleep (autonomía a batería)',
-        gallery_h: 'El producto', g1: 'App de monitoreo y control de riego', g2: 'Sensores y riego por goteo en el cultivo', g3: 'Monitoreo ambiental en el vivero',
-        final_h: '¿Lo querés en tu vivero?', final_p: 'Hago un piloto con tus umbrales y sensores.', final_cta: 'Hablar ahora'
+        s1: 'ESP32 + sensores (humedad / temperatura / ultrasónico)', s2: 'Relés: bomba de riego, ventilación e iluminación', s3: 'Python + Django REST (API + JWT)', s4: 'App móvil', s5: 'IA sobre el histórico de cada ciclo', s6: 'Deep sleep (autonomía a batería)',
+        gallery_h: 'El producto', g1: 'App de monitoreo y control de riego', g2: 'Sensores y riego por goteo en el cultivo', g3: 'Monitoreo ambiental en el invernadero',
+        final_h: '¿Lo querés en tu invernadero?', final_p: 'Hago un piloto con tus cultivos y tus sensores.', final_cta: 'Hablar ahora'
       },
       en: {
-        bc: 'AgriSense — IoT for nurseries', title: 'AgriSense — IoT for nurseries',
-        subtitle: 'Humidity/temperature monitoring and automated irrigation for nurseries with ESP32 and a mobile control app.',
+        bc: 'AgriSense — AI-driven crop management', title: 'AgriSense — AI-driven crop management',
+        subtitle: 'Follows greenhouse crops from sowing to harvest: irrigation, ventilation, lighting and temperature driven by AI, on custom ESP32 nodes and a mobile app.',
         cta_pilot: 'Let’s talk about a pilot', cta_github: '💻 GitHub',
-        m1l: '+ sensors', m2l: 'monitoring', m3l: 'alerts + irrigation',
-        hero_card_sub: 'Threshold-based automated irrigation',
-        problem_h: 'Problem', problem_p: 'Inefficient manual irrigation, no history of variables and no early alerts.',
+        m1l: '+ sensors', m2l: 'monitoring', m3l: 'AI climate + irrigation',
+        hero_card_sub: 'Irrigation and climate decided by AI',
+        problem_h: 'Problem', problem_p: 'Irrigation and climate handled by hand or by fixed thresholds, with no variable history and no early alerts: by the time the problem shows, the batch is already lost.',
         solution_h: 'Solution',
-        sol1: 'ESP32 nodes with humidity/level sensors; low-power deep sleep.',
-        sol2: 'Own Python (Django REST) backend with API and history.',
-        sol3: 'Mobile app to view readings and control actuators.',
-        sol4: 'Threshold-based irrigation and ventilation automation (relays).',
-        results_h: 'Results', results_p: 'Water savings, healthier plants and decisions backed by historical data.',
+        sol1: 'ESP32 nodes with humidity, temperature and level sensors; low-power deep sleep for battery autonomy.',
+        sol2: 'Own Python (Django REST) backend with API, full history and per-cycle crop state.',
+        sol3: 'Mobile app to view readings, receive alerts and act remotely.',
+        sol4: 'Irrigation, ventilation, lighting and temperature decided by AI from each cycle’s history, not from fixed thresholds.',
+        results_h: 'Results', results_p: 'Water savings, healthier plants, alerts before losing a batch and decisions backed by each cycle’s history.',
         stack_h: 'Stack',
-        s1: 'ESP32 + sensors (humidity / ultrasonic)', s2: 'Relays: irrigation pump + ventilation', s3: 'Python + Django REST (API + JWT)', s4: 'Mobile app', s5: 'Deep sleep (battery autonomy)',
-        gallery_h: 'The product', g1: 'Monitoring app with irrigation control', g2: 'Sensors and drip irrigation in the crop', g3: 'Environmental monitoring in the nursery',
-        final_h: 'Want it in your nursery?', final_p: 'I’ll set up a pilot with your thresholds and sensors.', final_cta: 'Talk now'
+        s1: 'ESP32 + sensors (humidity / temperature / ultrasonic)', s2: 'Relays: irrigation pump, ventilation and lighting', s3: 'Python + Django REST (API + JWT)', s4: 'Mobile app', s5: 'AI over each cycle’s history', s6: 'Deep sleep (battery autonomy)',
+        gallery_h: 'The product', g1: 'Monitoring app with irrigation control', g2: 'Sensors and drip irrigation in the crop', g3: 'Environmental monitoring in the greenhouse',
+        final_h: 'Want it in your greenhouse?', final_p: 'I’ll set up a pilot with your crops and your sensors.', final_cta: 'Talk now'
       }
     };
     function setLang(l){
@@ -92,17 +92,18 @@
 <section class="bg-gradient-to-br from-indigo-700 via-purple-600 to-cyan-500 text-white">
   <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-[1fr,380px] gap-10 items-center">
     <div>
-      <nav class="text-indigo-100/80 text-sm mb-3"><a href="index.html" class="hover:underline">Inicio</a> / <span data-i18n="bc">AgriSense — IoT para viveros</span></nav>
+      <nav class="text-indigo-100/80 text-sm mb-3"><a href="index.html" class="hover:underline">Inicio</a> / <span data-i18n="bc">AgriSense — Gestión de cultivo con IA</span></nav>
       <img src="assets/iot/agrisense-wordmark.png" alt="AgriSense" class="h-10 md:h-12 mb-3 drop-shadow" loading="lazy" />
-      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight" data-i18n="title">AgriSense — IoT para viveros</h1>
-      <p class="mt-3 text-indigo-100/90" data-i18n="subtitle">Monitoreo de humedad/temperatura y riego automatizado para viveros con ESP32 y app móvil de control.</p>
+      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight" data-i18n="title">AgriSense — Gestión de cultivo con IA</h1>
+      <p class="mt-3 text-indigo-100/90" data-i18n="subtitle">Acompaña el cultivo en invernaderos desde la siembra hasta la cosecha: riego, ventilación, iluminación y temperatura controlados con IA, sobre nodos ESP32 propios y app móvil.</p>
 
       <div class="mt-5 flex gap-2 flex-wrap">
+        <span class="px-3 py-1 rounded-full bg-violet-200 text-violet-900 text-xs font-bold">IA</span>
         <span class="px-3 py-1 rounded-full bg-indigo-100/90 text-indigo-900 text-xs font-medium">ESP32</span>
         <span class="px-3 py-1 rounded-full bg-indigo-100/90 text-indigo-900 text-xs font-medium">Sensores</span>
         <span class="px-3 py-1 rounded-full bg-indigo-100/90 text-indigo-900 text-xs font-medium">Python · Django REST</span>
         <span class="px-3 py-1 rounded-full bg-indigo-100/90 text-indigo-900 text-xs font-medium">App móvil</span>
-        <span class="px-3 py-1 rounded-full bg-indigo-100/90 text-indigo-900 text-xs font-medium">Riego automatizado</span>
+        <span class="px-3 py-1 rounded-full bg-indigo-100/90 text-indigo-900 text-xs font-medium">Riego y clima</span>
       </div>
 
       <div class="mt-6 flex flex-wrap gap-3">
@@ -113,7 +114,7 @@
       <dl class="mt-6 grid grid-cols-3 max-w-md gap-3 text-center text-indigo-50/90">
         <div><dt class="text-2xl font-extrabold">ESP32</dt><dd class="text-xs" data-i18n="m1l">+ sensores</dd></div>
         <div><dt class="text-2xl font-extrabold">24/7</dt><dd class="text-xs" data-i18n="m2l">monitoreo</dd></div>
-        <div><dt class="text-2xl font-extrabold">Realtime</dt><dd class="text-xs" data-i18n="m3l">alertas + riego</dd></div>
+        <div><dt class="text-2xl font-extrabold">Realtime</dt><dd class="text-xs" data-i18n="m3l">clima + riego con IA</dd></div>
       </dl>
     </div>
 
@@ -127,7 +128,7 @@
   <section class="grid md:grid-cols-3 gap-6">
     <article class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
       <h2 class="text-xl font-bold mb-2" data-i18n="problem_h">Problema</h2>
-      <p class="text-slate-700 dark:text-slate-300" data-i18n="problem_p">Riego manual ineficiente, sin histórico de variables y sin alertas tempranas.</p>
+      <p class="text-slate-700 dark:text-slate-300" data-i18n="problem_p">Riego y clima manejados a mano o por umbrales fijos, sin histórico de variables y sin alertas tempranas: cuando el problema se ve, la tanda ya se perdió.</p>
     </article>
     <article class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
       <h2 class="text-xl font-bold mb-2" data-i18n="solution_h">Solución</h2>
@@ -135,23 +136,24 @@
         <li data-i18n="sol1">Nodos ESP32 con sensores de humedad y nivel; modo bajo consumo (deep sleep).</li>
         <li data-i18n="sol2">Backend propio en Python (Django REST) con API e histórico.</li>
         <li data-i18n="sol3">App móvil para ver lecturas y controlar actuadores.</li>
-        <li data-i18n="sol4">Automatización de riego y ventilación por umbrales (relés).</li>
+        <li data-i18n="sol4">Riego, ventilación, iluminación y temperatura decididos por IA a partir del histórico de cada ciclo, no por umbrales fijos.</li>
       </ul>
     </article>
     <article class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
       <h2 class="text-xl font-bold mb-2" data-i18n="results_h">Resultados</h2>
-      <p class="text-slate-700 dark:text-slate-300" data-i18n="results_p">Ahorro de agua, mejor salud de plantas y decisiones con datos históricos.</p>
+      <p class="text-slate-700 dark:text-slate-300" data-i18n="results_p">Ahorro de agua, mejor salud de las plantas, alertas antes de perder la tanda y decisiones respaldadas por el histórico de cada ciclo.</p>
     </article>
   </section>
 
   <section>
     <h2 class="text-2xl font-bold mb-4" data-i18n="stack_h">Stack</h2>
     <ul class="list-disc ml-6 space-y-1 text-slate-700 dark:text-slate-300">
-      <li data-i18n="s1">ESP32 + sensores (humedad / ultrasónico)</li>
-      <li data-i18n="s2">Relés: bomba de riego + ventilación</li>
+      <li data-i18n="s1">ESP32 + sensores (humedad / temperatura / ultrasónico)</li>
+      <li data-i18n="s2">Relés: bomba de riego, ventilación e iluminación</li>
       <li data-i18n="s3">Python + Django REST (API + JWT)</li>
       <li data-i18n="s4">App móvil</li>
-      <li data-i18n="s5">Deep sleep (autonomía a batería)</li>
+      <li data-i18n="s5">IA sobre el histórico de cada ciclo</li>
+      <li data-i18n="s6">Deep sleep (autonomía a batería)</li>
     </ul>
   </section>
 
@@ -168,7 +170,7 @@
       </figure>
       <figure class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm">
         <img src="assets/iot/agrisense-greenhouse.jpg" alt="Monitoreo ambiental en el vivero" class="w-full aspect-[4/3] object-cover" loading="lazy" />
-        <figcaption class="p-3 text-sm text-slate-600 dark:text-slate-400" data-i18n="g3">Monitoreo ambiental en el vivero</figcaption>
+        <figcaption class="p-3 text-sm text-slate-600 dark:text-slate-400" data-i18n="g3">Monitoreo ambiental en el invernadero</figcaption>
       </figure>
     </div>
   </section>
@@ -176,8 +178,8 @@
   <section class="mt-8 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
     <div class="flex flex-wrap items-center gap-3 justify-between">
       <div>
-        <h3 class="font-bold text-lg" data-i18n="final_h">¿Lo querés en tu vivero?</h3>
-        <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="final_p">Hago un piloto con tus umbrales y sensores.</p>
+        <h3 class="font-bold text-lg" data-i18n="final_h">¿Lo querés en tu invernadero?</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="final_p">Hago un piloto con tus cultivos y tus sensores.</p>
       </div>
       <a href="#chat" onclick="document.querySelector('#jm-chat-toggle')?.click()" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500" data-i18n="final_cta">Hablar ahora</a>
     </div>
@@ -193,7 +195,7 @@
   </div>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<script>window.JM_API_BASE = window.JM_API_BASE || "https://portfolio-backend-production-4e0d.up.railway.app";</script>
+<script src="jm-config.js"></script>
 <script src="jm-chat.js?v=4"></script>
 </body>
 </html>

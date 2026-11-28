@@ -67,9 +67,9 @@
 
   const ANSWERS = {
     es: {
-      projects: "Julian tiene 3 proyectos destacados:\n🛒 Venta Simple — SaaS de gestión EN PRODUCCIÓN\n💬 Kairos — asistente con IA (¡soy yo!)\n🌱 AgriSense — IoT para viveros\n¿Cuál te muestro en detalle?",
+      projects: "Julian tiene 4 proyectos destacados:\n🛒 Venta Simple — SaaS de gestión EN PRODUCCIÓN\n💬 Axiia / Kairos — asistentes con IA (¡soy yo!)\n❄️ LINEup — cadena de frío, +1 año operando\n🌱 AgriSense — cultivo en invernaderos con IA\n¿Cuál te muestro en detalle?",
       ventasimple: "Venta Simple es el proyecto estrella: POS de escritorio offline-first + panel web + app móvil + facturación AFIP/ARCA. Está en producción con comercios reales.\n👉 Demo en vivo: https://ventasimple.cloud",
-      stack: "Stack principal de Julian:\n• Backend: Node.js, TypeScript, Python (FastAPI)\n• Frontend/Mobile: React, Next.js, apps móviles\n• Datos/Cloud: Supabase/Postgres, Vercel, Railway\n• IA aplicada a procesos de negocio (análisis de datos y decisiones)\n• QA: Selenium, Postman, Jira",
+      stack: "Stack principal de Julian:\n• IA: APIs de LLM, RAG con embeddings, function calling, agentes y pipelines multiagente\n• Backend: Node.js, TypeScript, Python (FastAPI)\n• Frontend/Mobile: React, Next.js, apps móviles\n• Datos/Cloud: Supabase/Postgres, Vercel, Railway\n• IoT: ESP32 con firmware propio\n• QA: Selenium, Postman, Jira",
       contact: "Podés contactar a Julian por:\n✉️ julianmolinerisit@gmail.com\n💼 linkedin.com/in/julianmolineris\n💻 github.com/molinerisit\nO completá el formulario de contacto en la página.",
       cv: "¡Listo! Te abro el CV para descargar 👇",
       meeting: "Para coordinar una reunión, usá la página de agenda y elegí fecha y hora. Te llega la invitación por email.\n👉 reuniones.html",
@@ -77,9 +77,9 @@
       fallbackHint: "Puedo contarte sobre proyectos, stack, contacto o ayudarte a agendar. ¿Qué necesitás?"
     },
     en: {
-      projects: "Julian has 3 featured projects:\n🛒 Venta Simple — management SaaS IN PRODUCTION\n💬 Kairos — AI assistant (that's me!)\n🌱 AgriSense — IoT for nurseries\nWhich one should I show you?",
+      projects: "Julian has 4 featured projects:\n🛒 Venta Simple — management SaaS IN PRODUCTION\n💬 Axiia / Kairos — AI assistants (that's me!)\n❄️ LINEup — cold chain, 1+ year running\n🌱 AgriSense — AI-driven greenhouse growing\nWhich one should I show you?",
       ventasimple: "Venta Simple is the flagship: offline-first desktop POS + web dashboard + mobile app + AFIP/ARCA invoicing. It's in production with real businesses.\n👉 Live demo: https://ventasimple.cloud",
-      stack: "Julian's main stack:\n• Backend: Node.js, TypeScript, Python (FastAPI)\n• Frontend/Mobile: React, Next.js, mobile apps\n• Data/Cloud: Supabase/Postgres, Vercel, Railway\n• AI applied to business processes (data analysis & decisions)\n• QA: Selenium, Postman, Jira",
+      stack: "Julian's main stack:\n• AI: LLM APIs, RAG with embeddings, function calling, agents and multi-agent pipelines\n• Backend: Node.js, TypeScript, Python (FastAPI)\n• Frontend/Mobile: React, Next.js, mobile apps\n• Data/Cloud: Supabase/Postgres, Vercel, Railway\n• IoT: ESP32 with custom firmware\n• QA: Selenium, Postman, Jira",
       contact: "You can reach Julian via:\n✉️ julianmolinerisit@gmail.com\n💼 linkedin.com/in/julianmolineris\n💻 github.com/molinerisit\nOr use the contact form on the page.",
       cv: "Done! Opening the CV for download 👇",
       meeting: "To book a call, use the scheduling page and pick a date and time. You'll get the invite by email.\n👉 reuniones.html",
@@ -288,8 +288,8 @@
     messages.appendChild(thinking); scrollBottom();
 
     const system = isEN()
-      ? `You are Kairos, an AI assistant on Julian Molineris' portfolio. Kairos was created to make customer service for SMEs faster and more personal. Answer in English, concise and friendly. Help the visitor learn about Julian's projects (Venta Simple, Kairos, AgriSense), stack and contact. TZ=${TZ}.`
-      : `Sos Kairos, un asistente con IA en el portafolio de Julian Molineris. Kairos nació para hacer la atención al cliente de las pymes más ágil y personal. Respondé en español, conciso y amable. Ayudá al visitante a conocer los proyectos de Julian (Venta Simple, Kairos, AgriSense), su stack y su contacto. TZ=${TZ}.`;
+      ? `You are Kairos, an AI assistant on Julian Molineris' portfolio. Kairos was created to make customer service for SMEs faster and more personal. Answer in English, concise and friendly. Julian is an AI Engineer and Full Stack Developer: he builds conversational agents, multi-agent pipelines and RAG, plus SaaS and IoT products that are already in production. Help the visitor learn about his projects (Venta Simple, Axiia/Kairos, LINEup, AgriSense), his applied-AI work, stack and contact. TZ=${TZ}.`
+      : `Sos Kairos, un asistente con IA en el portafolio de Julian Molineris. Kairos nació para hacer la atención al cliente de las pymes más ágil y personal. Respondé en español, conciso y amable. Julian es AI Engineer y desarrollador Full Stack: construye agentes conversacionales, pipelines multiagente y RAG, además de productos SaaS e IoT que ya están en producción. Ayudá al visitante a conocer sus proyectos (Venta Simple, Axiia/Kairos, LINEup, AgriSense), su trabajo con IA aplicada, su stack y su contacto. TZ=${TZ}.`;
 
     try {
       const res = await fetch(`${API_BASE}/api/chat`, {
