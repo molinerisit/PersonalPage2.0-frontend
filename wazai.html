@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico?v=jm2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/identidad/favicon-32x32.png?v=jm2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/identidad/favicon-16x16.png?v=jm2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/identidad/apple-touch-icon.png?v=jm2" />
+  <link rel="manifest" href="/assets/identidad/site.webmanifest" />
+  <title>Wazai | Julian Molineris</title>
+  <meta name="description" content="Wazai: intérprete de conversaciones para Windows, adaptación al español de Cicada (código abierto). Continuidad del texto, motores por dirección y medición del refresco." data-i18n-content="meta.wz" />
+  <link rel="canonical" href="https://julianmolineris.com/wazai.html" />
+  <meta property="og:title" content="Wazai | Julian Molineris" />
+  <meta property="og:image" content="https://julianmolineris.com/assets/img/og.jpg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=26" />
+</head>
+<body data-title="doc.title.wz">
+  <a class="skip" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+  <header class="head">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Julian Molineris, inicio" data-i18n-aria-label="ui.home"><img src="assets/marca/wordmark-36.webp" srcset="assets/marca/wordmark-36.webp 1x, assets/marca/wordmark-72.webp 2x, assets/marca/wordmark-108.webp 3x" width="312" height="36" alt="" /></a>
+      <nav class="nav" id="nav" aria-label="Principal" data-i18n-aria-label="ui.navMain">
+        <a href="proyectos.html" aria-current="page" data-i18n="nav.projects">Proyectos</a>
+        <a href="index.html#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="index.html#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <div class="head-tools">
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-aria-label="ui.lang"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn-cv" href="cv.html" data-href-en="cv-en.html" data-i18n="nav.cv">CV</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú" data-i18n-aria-label="ui.menu2"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- La conversación es la protagonista: la demo va en la portada del caso -->
+    <section class="p-hero" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html" data-i18n="ui.homeShort">Inicio</a> / <a href="proyectos.html" data-i18n="nav.projects">Proyectos</a> / <span>Wazai</span></p>
+        <div class="hero-grid wz-hero">
+          <div>
+            <img class="wz-logo" src="assets/p/wazai-horizontal.webp" width="480" height="142" alt="Wazai" style="width:150px;margin-bottom:18px" />
+            <h1 class="h1" id="h1" data-i18n="pp.wzH">Que la traducción no corte la conversación</h1>
+            <p class="lead" data-i18n="wz.lead3">Wazai es un intérprete de conversaciones para Windows: traduce en las dos direcciones durante una llamada, mientras las dos personas hablan.</p>
+            <dl class="facts">
+              <div><dt data-i18n="wz.fBase">Base</dt><dd data-i18n="wz.fBaseD">Cicada, un proyecto de código abierto con licencia Apache-2.0. Wazai es mi adaptación al español; lo que describe esta página es mi trabajo sobre esa base.</dd></div>
+              <div><dt data-i18n="ajo.f3t">Mi parte</dt><dd data-i18n="wz.fMine2">Un motor por dirección, texto provisional y confirmado, respuestas tardías en su turno, correcciones para Windows 10, la identidad visual y un copiloto para entrevistas que no existe en Cicada.</dd></div>
+              <div><dt data-i18n="hi.f3">Hoy</dt><dd><span class="st use" data-i18n="st.useEvo">En uso y evolución</span></dd></div>
+            </dl>
+          </div>
+          <div class="wz-demo wzx" id="demo">
+            <div class="wz-head"><strong class="wzx-title"><img src="assets/p/wazai-symbol.webp" width="24" height="24" alt="" /><span data-i18n="pp.wzConv">Conversación</span></strong><span class="wz-note" data-i18n="pp.wzNote">Demo ilustrativa, texto guionado</span></div>
+            <div class="wz-log" id="wz-log" aria-live="polite">
+              <div class="wz-turn them"><div class="wz-who">Interlocutor, inglés<span class="s">confirmado</span></div><div class="wz-src">Thanks for joining. Can you walk me through the stock sync issue?</div><div class="wz-tr">Gracias por sumarte. ¿Me contás el problema de sincronización del stock?</div><div class="wz-late">Corrección tardía aplicada en su turno, sin mover la conversación.</div></div>
+              <div class="wz-turn me"><div class="wz-who">Vos, español<span class="s">confirmado</span></div><div class="wz-src">Sí. Dos conteos se estaban sumando como si fueran entradas de mercadería.</div><div class="wz-tr">Yes. Two counts were being added as if they were stock deliveries.</div></div>
+              <div class="wz-turn them"><div class="wz-who">Interlocutor, inglés<span class="s">confirmado</span></div><div class="wz-src">Got it. And how did you test it: offline sales, duplicates, two registers?</div><div class="wz-tr">Entiendo. ¿Y cómo lo probaste: ventas sin conexión, duplicados, dos cajas?</div></div>
+            </div>
+            <p class="wz-legend" data-i18n="pp.wzLegend3">Gris en cursiva: provisional. Texto oscuro: confirmado.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="wz-btn primary" type="button" id="wz-play" data-i18n="pp.wzPlay">Reproducir demo</button><button class="wz-btn" type="button" id="wz-reset" data-i18n="ac.reset">Reiniciar</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="aporte" aria-labelledby="h-ap">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="head-ill"><img class="ill" src="assets/r2/07_wazai_traduccion-384.webp" srcset="assets/r2/07_wazai_traduccion-384.webp 384w, assets/r2/07_wazai_traduccion-768.webp 768w" sizes="112px" width="112" height="112" loading="lazy" decoding="async" alt="" /><h2 class="h2" id="h-ap" data-i18n="wz.apH3">Qué cambié</h2></div>
+          <p class="lead" data-i18n="wz.apL3">El problema de fondo era la continuidad: que el texto no salte, que cada dirección tenga su motor y que una corrección tardía no desordene la conversación.</p>
+        </div>
+        <div class="icons">
+          <div><img src="assets/p/wazai-ic-interprete.webp" width="96" height="96" alt="" loading="lazy" /><h3 data-i18n="wz.i1t">Un motor por dirección</h3><p data-i18n="wz.i1d">Antes, un mismo ajuste controlaba recepción y emisión: cambiar el proveedor de mi voz alteraba la traducción del otro.</p></div>
+          <div><img src="assets/p/wazai-ic-conversacion.webp" width="96" height="96" alt="" loading="lazy" /><h3 data-i18n="wz.i2t">Provisional y confirmado</h3><p data-i18n="wz.i2d">El texto parcial se distingue del confirmado, y el contenedor crece sin mover lo que estás leyendo.</p></div>
+          <div><img src="assets/p/wazai-ic-mi-voz.webp" width="96" height="96" alt="" loading="lazy" /><h3 data-i18n="wz.i3t">Sin canales de más</h3><p data-i18n="wz.i3d">No abrir un canal de voz innecesario en recepción y corregir la carga del modelo local de hablantes en Windows 10.</p></div>
+        </div>
+        <div class="wz-shots">
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" src="assets/p/wazai-panel.webp" width="372" height="608" alt="Panel de Wazai: botón Empezar a escuchar, idioma de destino, micrófono, interpretación con Ctrl derecho y elección entre notas o barra de subtítulos." data-i18n-alt="wz.altPanel" /></div><figcaption><span class="src" data-i18n="src.capture">Captura original</span> <span data-i18n="wz.capPanel">Panel principal: escuchar, idioma, micrófono e interpretación. Versión con la identidad de Wazai, 27/11/2026.</span></figcaption></figure>
+          <figure class="shot wzx-fig">
+            <div class="wzx tp" id="tp" aria-label="Recreación interactiva del teleprompter de Wazai" data-i18n-aria-label="tp.aria">
+              <div class="tp-top"><span class="tp-live" data-i18n="tp.ready">Respuesta disponible</span><span class="tp-ctx" data-i18n="tp.ctx">Contexto: Entrevista · 1 documentos</span></div>
+              <p class="tp-ql" data-i18n="tp.q">Pregunta</p>
+              <p class="tp-q">What is a closure in JavaScript?</p>
+              <p class="tp-warn" data-i18n="tp.warn">No está en tus documentos, confirmalo antes: dónde usaste closures</p>
+              <div class="tp-words" id="tp-words"><span class="w"><b>A</b><i>a</i></span><span class="w"><b>closure</b><i>clóusher</i></span><span class="w"><b>is</b><i>iz</i></span><span class="w"><b>a</b><i>a</i></span><span class="w"><b>function</b><i>fánshon</i></span><span class="w"><b>that</b><i>dat</i></span><span class="w"><b>keeps</b><i>kips</i></span><span class="w"><b>access</b><i>ákses</i></span><span class="w"><b>to</b><i>tu</i></span><span class="w"><b>the</b><i>de</i></span><span class="w"><b>variables</b><i>vériabols</i></span><span class="w"><b>of</b><i>ov</i></span><span class="w"><b>the</b><i>de</i></span><span class="w"><b>scope</b><i>scoup</i></span><span class="w"><b>where</b><i>uer</i></span><span class="w"><b>it</b><i>it</i></span><span class="w"><b>was</b><i>uoz</i></span><span class="w"><b>created</b><i>criéitid</i></span><span class="w"><b>Closures</b><i>clóushers</i></span><span class="w"><b>are</b><i>ar</i></span><span class="w"><b>useful</b><i>iúzful</i></span><span class="w"><b>to</b><i>tu</i></span><span class="w"><b>keep</b><i>kip</i></span><span class="w"><b>state</b><i>steit</i></span><span class="w"><b>in</b><i>in</i></span><span class="w"><b>event</b><i>ivént</i></span><span class="w"><b>handlers</b><i>jándolers</i></span></div>
+              <p class="tp-es" id="tp-es" hidden></p>
+              <div class="tp-bar">
+                <button type="button" class="tp-btn" id="tp-regen" data-i18n="tp.regen">Regenerar</button>
+                <div class="tp-seg" role="group" aria-label="Vista" data-i18n-aria-label="tp.view" id="tp-view"><button type="button" data-v="pron" aria-pressed="true" data-i18n="tp.pron">EN + pronunciación</button><button type="button" data-v="en" aria-pressed="false">EN</button><button type="button" data-v="enes" aria-pressed="false">EN + ES</button><button type="button" data-v="es" aria-pressed="false">ES</button></div>
+                <button type="button" class="tp-btn" id="tp-minus" aria-label="Achicar texto" data-i18n-aria-label="tp.smaller">A−</button><button type="button" class="tp-btn" id="tp-plus" aria-label="Agrandar texto" data-i18n-aria-label="tp.bigger">A+</button>
+              </div>
+              <div class="tp-bar">
+                <div class="tp-seg" role="group" aria-label="Cómo respondés" data-i18n-aria-label="tp.how" id="tp-speak"><button type="button" data-s="en" aria-pressed="true" data-i18n="tp.sEn">Hablar en inglés</button><button type="button" data-s="es" aria-pressed="false" data-i18n="tp.sEs">Hablar en español</button><button type="button" data-s="voice" aria-pressed="false" data-i18n="tp.sVoice">Leer con voz asistida</button></div>
+                <span class="tp-hint" id="tp-hint">Hablás en inglés · escuchan tu voz</span>
+                <span class="tp-ctrl" data-i18n="tp.ctrl">Mantené Ctrl derecho para emitir tu respuesta</span>
+              </div>
+              <div class="tp-foot"><span class="tp-count" id="tp-count">27/27</span><span class="tp-play"><button type="button" class="tp-btn tp-primary" id="tp-play" data-i18n="tp.play">Simular lectura</button><button type="button" class="tp-btn" id="tp-reset" data-i18n="ac.reset">Reiniciar</button></span></div>
+            </div>
+            <figcaption><span class="src gen" data-i18n="tp.src">Recreación interactiva</span> <span data-i18n="tp.cap">Copiloto con guía de pronunciación, una función que agregué en Wazai y que no está en Cicada. Reconstruido en HTML con los colores y los textos de la app; la app real es de escritorio. Respuesta de ejemplo.</span> <a class="zoom" href="assets/p/wazai-teleprompter.webp" data-i18n="ui.zoomReal">Ver captura original</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band" id="medicion" aria-labelledby="h-med">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2" id="h-med" data-i18n="wz.mH3">Qué medí y qué no</h2>
+          <p class="lead" data-i18n="wz.mL3">Medí el refresco del texto dentro de la app. No es la latencia total de una traducción, que depende del proveedor de voz y de la red.</p>
+        </div>
+        <div class="measure">
+          <div class="m-yes">
+            <h3 data-i18n="wz.m1H">Refresco de texto en la app</h3>
+            <p class="m-n tnum"><span data-i18n="wz.m1N">0,15 s → 0,04 s</span></p>
+            <p data-i18n="wz.m1D">Mediana de la demora atribuible al refresco, en el mismo audio de prueba (p90: de 0,25 s a 0,06 s). Se conservaron 1.223 de 1.223 unidades de texto. 284 de 284 tests, informe del 27/11/2026.</p>
+          </div>
+          <div class="m-no">
+            <h3 data-i18n="wz.m2H">Latencia total de traducción</h3>
+            <p class="m-n" data-i18n="wz.m2N">No medida</p>
+            <p data-i18n="wz.m2D">Incluye reconocer la voz, traducir y devolver el texto o el audio. Depende del proveedor elegido y de la conexión, y no forma parte de esta medición.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentación y validación -->
+    <section class="sec band" id="validacion" aria-labelledby="h-dv">
+      <div class="wrap">
+        <div class="sec-head stack">
+          <h2 class="h2" id="h-dv" data-i18n="dv.h">Documentación y validación</h2>
+          <p class="lead" data-i18n="dvwz.lead">Los cambios sobre Cicada se validan con la suite de tests y con pruebas aisladas, en una instancia separada que no toca la configuración en uso.</p>
+          <p class="dv-meta" data-i18n="dvwz.meta">Wazai 2.7.5 para Windows · informe del 27/11/2026.</p>
+        </div>
+        <div class="dv-grid"><div class="dv-col dv-auto"><h3 data-i18n="dvwz.h0">Pruebas automatizadas</h3><ul><li data-i18n="dvwz.c00">284 de 284 tests.</li><li data-i18n="dvwz.c01">Refresco de texto medido en el mismo audio de prueba, conservando 1.223 de 1.223 unidades de texto.</li></ul></div><div class="dv-col dv-man"><h3 data-i18n="dvwz.h1">Pruebas aisladas</h3><ul><li data-i18n="dvwz.c10">Copiloto y teleprompter de la 2.7.5 en una instancia separada, con una entrevista de ejemplo.</li></ul></div><div class="dv-col dv-pend"><h3 data-i18n="dvwz.h2">Pendiente</h3><ul><li data-i18n="dvwz.c20">Latencia total de traducción, que depende del proveedor y de la red.</li><li data-i18n="dvwz.c21">Escalado de pantalla real y lector de pantalla.</li></ul></div></div>
+        
+      </div>
+    </section>
+    <section class="sec dark" id="contacto" aria-labelledby="h-end">
+      <div class="wrap contact-mini">
+        <div>
+          <h2 class="h2" id="h-end" data-i18n="ct.h2">¿Tenés un problema que mezcla operación, software o hardware?</h2>
+          <div class="btns"><a class="btn btn-ink" href="index.html#contacto" data-i18n="hero.cta2">Escribirme</a><a class="btn btn-line" href="proyectos.html" data-i18n="pj.allT">Ver todos los proyectos</a></div>
+        </div>
+        <ul class="channels">
+          <li><a href="mailto:julianmolinerisit@gmail.com"><span>Email</span><span>julianmolinerisit@gmail.com</span></a></li>
+          <li><a href="https://wa.me/543412527455" rel="noopener" target="_blank"><span>WhatsApp</span><span>+54 341 252-7455</span></a></li>
+          <li><a href="https://linkedin.com/in/julianmolineris" rel="noopener" target="_blank"><span>LinkedIn</span><span>in/julianmolineris</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© <span id="yr">2026</span> Julian Matías Molineris, Rosario</span>
+      <nav aria-label="Pie" data-i18n-aria-label="ui.navFoot"><a href="proyectos.html" data-i18n="nav.projects">Proyectos</a><a href="index.html#sobre-mi" data-i18n="nav.about">Sobre mí</a><a href="index.html#contacto" data-i18n="nav.contact">Contacto</a><a href="cv.html" data-href-en="cv-en.html">CV</a><a href="https://github.com/molinerisit" rel="noopener">GitHub</a><a href="https://linkedin.com/in/julianmolineris" rel="noopener">LinkedIn</a></nav>
+      <p class="provenance" data-i18n="ui.footNote2">Las imágenes rotuladas «Escenario ilustrativo», «Visualización del producto» o «Concepto de dispositivo» fueron generadas con IA a partir de capturas y fotos del proyecto. No muestran instalaciones reales. Las capturas originales y las fotos del desarrollo están rotuladas como tales.</p>
+    </div>
+  </footer>
+  <script src="assets/i18n-en.js?v=21" defer></script>
+  <script src="assets/site.js?v=21" defer></script>
+</body>
+</html>

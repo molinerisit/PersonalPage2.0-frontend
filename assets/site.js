@@ -42,11 +42,24 @@
     if (save) { try { localStorage.setItem('jm-lang', lang); } catch (e) {} }
     document.dispatchEvent(new CustomEvent('jm:lang', { detail: lang }));
   }
-  $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { applyLang(b.dataset.lang, true); }); });
-  var initial = 'es';
-  var q = new URLSearchParams(location.search).get('lang');
-  if (q === 'en' || q === 'es') { initial = q; applyLang(initial, true); }
-  else { try { initial = localStorage.getItem('jm-lang') || 'es'; } catch (e) {} if (initial === 'en') applyLang('en', false); }
+  /* El CV tiene un archivo por idioma: ahí el idioma es fijo y el selector lleva al otro archivo. */
+  var fixedLang = document.body.getAttribute('data-page-lang');
+  if (fixedLang) {
+    applyLang(fixedLang, false);
+    $$('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.dataset.lang === fixedLang) return;
+        try { localStorage.setItem('jm-lang', b.dataset.lang); } catch (e) {}
+        location.href = document.body.getAttribute('data-alt-href');
+      });
+    });
+  } else {
+    $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { applyLang(b.dataset.lang, true); }); });
+    var initial = 'es';
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'es') { initial = q; applyLang(initial, true); }
+    else { try { initial = localStorage.getItem('jm-lang') || 'es'; } catch (e) {} if (initial === 'en') applyLang('en', false); }
+  }
 
   /* ---------- Cabecera y menú ---------- */
   var head = $('.head');
@@ -62,6 +75,33 @@
     $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   }
+
+  /* ---------- Barra de secciones: marca la sección visible ---------- */
+  (function spy() {
+    var bar = $('.subnav'); if (!bar || !('IntersectionObserver' in window)) return;
+    var links = $$('a[href^="#"]', bar), map = {};
+    links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) map[t.id] = { a: a, t: t }; });
+    var ids = Object.keys(map); if (!ids.length) return;
+    function mark(id) {
+      links.forEach(function (a) { var on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      var cur = map[id] && map[id].a, wrap = links[0].parentNode;
+      if (wrap.scrollWidth > wrap.clientWidth) wrap.scrollTo({ left: cur ? cur.offsetLeft - 16 : 0, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function pick() {
+      var line = 140, best = null;
+      ids.forEach(function (id) { var r = map[id].t.getBoundingClientRect(); if (r.top - line <= 0 && r.bottom - line > 0) best = id; });
+      if (!best && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) best = ids[ids.length - 1];
+      mark(best);
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; pick(); }); } }, { passive: true });
+    pick();
+  })();
+
+  /* ---------- Sin apariciones al hacer scroll (tercera pasada) ----------
+     Ocultar contenido hasta que entra en pantalla dejaba bloques invisibles en capturas de página
+     completa y títulos a medio aparecer. El movimiento queda en las demos, la transición entre
+     páginas y la respuesta de botones, pestañas y desplegables. */
 
   /* ---------- Portada: la lectura viaja balanza → módulo → caja ---------- */
   (function chain() {
@@ -111,6 +151,36 @@
     play();
   })();
 
+  /* ---------- Visor de capturas: los enlaces .zoom abren la imagen original ----------
+     Sin JS, el enlace abre el archivo. Con JS, un <dialog> modal; clic en la imagen alterna tamaño real. */
+  (function viewer() {
+    var links = $$('a.zoom'); if (!links.length || typeof HTMLDialogElement !== 'function') return;
+    var dlg = document.createElement('dialog'); dlg.className = 'viewer';
+    dlg.innerHTML = '<div class="viewer-in"><div class="viewer-top"><button type="button" class="viewer-close"></button></div><div class="viewer-img"><img alt="" /></div><p class="viewer-cap"></p></div>';
+    document.body.appendChild(dlg);
+    var img = $('img', dlg), box = $('.viewer-img', dlg), cap = $('.viewer-cap', dlg), close = $('.viewer-close', dlg), opener = null;
+    function label() { close.textContent = T('Cerrar', 'Close'); }
+    label(); document.addEventListener('jm:lang', label);
+    function captionFor(a) {
+      if (a.getAttribute('title')) return a.getAttribute('title');
+      var fc = a.closest('figcaption'); if (!fc) return '';
+      var c = fc.cloneNode(true); $$('.zoom, .src', c).forEach(function (n) { n.remove(); });
+      return c.textContent.trim();
+    }
+    function altFor(a) { var f = a.closest('figure'), i = f && $('img', f); return i ? i.alt : ''; }
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); opener = a;
+        box.classList.remove('full'); img.src = a.getAttribute('href'); img.alt = altFor(a); cap.textContent = captionFor(a);
+        dlg.showModal(); close.focus();
+      });
+    });
+    img.addEventListener('click', function () { box.classList.toggle('full'); });
+    close.addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target === box) dlg.close(); });
+    dlg.addEventListener('close', function () { img.removeAttribute('src'); if (opener) opener.focus(); });
+  })();
+
   /* ---------- Pestañas (patrón ARIA) ---------- */
   $$('[role="tablist"]').forEach(function (list) {
     var tabs = $$('[role="tab"]', list);
@@ -153,17 +223,100 @@
         requestAnimationFrame(f);
       });
     }
+    var token = 0, resetBtn = $('#flow-reset');
+    function emptyState() {
+      token++; running = false; btn.disabled = false;
+      lcd.textContent = dec(0); line.setAttribute('opacity', 0); pk.style.opacity = 0;
+      steps.forEach(function (li) { li.classList.remove('on', 'done'); }); nodes.forEach(function (n) { n.classList.remove('on'); });
+    }
     async function play() {
-      if (running) return; running = true; btn.disabled = true;
+      if (running) return; var my = ++token; running = true; btn.disabled = true;
       line.setAttribute('opacity', 0); lcd.textContent = dec(0);
-      step(0); await wait(250); lcd.textContent = dec(KG); await wait(700);
-      await travel(wa, 900); step(1); await wait(900);
-      step(2); await travel(wb, 900); step(3); fill(); await wait(1300);
+      step(0); await wait(250); if (my !== token) return; lcd.textContent = dec(KG); await wait(700); if (my !== token) return;
+      await travel(wa, 900); if (my !== token) return; step(1); await wait(900); if (my !== token) return;
+      step(2); await travel(wb, 900); if (my !== token) return; step(3); fill(); await wait(1300); if (my !== token) return;
       finalState(); btn.disabled = false; running = false;
     }
     btn.addEventListener('click', function () { if (reduce) finalState(); else play(); });
+    if (resetBtn) resetBtn.addEventListener('click', emptyState);
     document.addEventListener('jm:lang', function () { if (!running) fill(); });
     finalState();
+  })();
+
+  /* ---------- Demo: vender sin conexión y sincronizar al volver ----------
+     Datos de ejemplo. Cada venta lleva una identidad; al reconectar, la cola se envía en orden
+     y un reenvío de la misma venta se reconoce y no se cuenta dos veces. */
+  (function offline() {
+    var root = $('#offline'); if (!root) return;
+    var qList = $('#off-queue'), sList = $('#off-server'), net = $('#off-net'), pipe = $('#off-pipe'), pk = $('#off-pk'), wire = $('#off-wire');
+    var sumPos = $('#off-sum-pos'), sumSrv = $('#off-sum-srv'), status = $('#off-status');
+    var sell = $('#off-sell'), recon = $('#off-recon'), reset = $('#off-reset');
+    var SALES = [
+      { id: 'c1-1041', es: 'Yerba 1 kg', en: 'Yerba mate 1 kg', v: 4800 },
+      { id: 'c1-1042', es: 'Bife 1,254 kg', en: 'Steak 1.254 kg', v: 12289 },
+      { id: 'c1-1043', es: 'Pan 0,5 kg y leche', en: 'Bread 0.5 kg and milk', v: 3650 }
+    ];
+    var queue = [], server = [], online = false, busy = false, token = 0;
+    var ars = function (v) { return '$ ' + Math.round(v).toLocaleString(lang === 'en' ? 'en-US' : 'es-AR'); };
+    function li(s, state, isNew) {
+      var e = document.createElement('li'); e.className = state + (isNew ? ' new' : '');
+      var a = document.createElement('span'); a.textContent = T(s.es, s.en) + ' · ' + ars(s.v);
+      var b = document.createElement('span'); b.className = 's';
+      b.textContent = { q: T('en cola', 'queued'), sent: T('enviada', 'sent'), ok: T('confirmada', 'confirmed'), dup: T('reenvío ignorado', 'resend ignored') }[state];
+      e.appendChild(a); e.appendChild(b); return e;
+    }
+    function render(last) {
+      qList.innerHTML = ''; sList.innerHTML = '';
+      if (!queue.length) { var e = document.createElement('li'); e.className = 'off-empty'; e.style.border = '0'; e.style.background = 'none'; e.style.padding = '0'; e.textContent = online ? T('Sin pendientes.', 'Nothing pending.') : T('Sin ventas pendientes.', 'No pending sales.'); qList.appendChild(e); }
+      queue.forEach(function (x) { qList.appendChild(li(x.s, x.state, last === x)); });
+      if (!server.length) { var f = document.createElement('li'); f.className = 'off-empty'; f.style.border = '0'; f.style.background = 'none'; f.style.padding = '0'; f.textContent = T('Todavía no recibió ventas de esta caja.', 'No sales from this checkout yet.'); sList.appendChild(f); }
+      server.forEach(function (x) { sList.appendChild(li(x.s, x.state, last === x)); });
+      var pend = queue.filter(function (x) { return x.state === 'q'; });
+      sumPos.textContent = T('Vendido en la caja: ', 'Sold at the checkout: ') + ars(queue.reduce(function (t, x) { return t + x.s.v; }, 0)) + T(' · pendientes: ', ' · pending: ') + pend.length;
+      sumSrv.textContent = T('Total recibido: ', 'Total received: ') + ars(server.filter(function (x) { return x.state === 'ok'; }).reduce(function (t, x) { return t + x.s.v; }, 0));
+      net.textContent = online ? T('en línea', 'online') : T('sin conexión', 'offline'); net.classList.toggle('on', online);
+      pipe.classList.toggle('on', online);
+      sell.disabled = busy || online || queue.length >= SALES.length;
+      recon.disabled = busy || online || !queue.length;
+      recon.textContent = T('Recuperar conexión', 'Reconnect');
+    }
+    function say(es, en) { status.textContent = T(es, en); }
+    function initial() {
+      token++; queue = []; server = []; online = false; busy = false; pk.style.opacity = 0;
+      render(); say('La caja perdió internet. Registrá una venta: queda guardada en la caja.', 'The checkout lost internet. Record a sale: it is stored on the checkout.');
+    }
+    function travel(ms) {
+      return new Promise(function (resolve) {
+        if (reduce) { resolve(); return; }
+        var len = wire.getTotalLength(), t0 = null; pk.style.opacity = 1;
+        function f(ts) { if (t0 === null) t0 = ts; var p = Math.min(1, (ts - t0) / ms); var pt = wire.getPointAtLength(len * p); pk.setAttribute('cx', pt.x); pk.setAttribute('cy', pt.y); if (p < 1) requestAnimationFrame(f); else { pk.style.opacity = 0; resolve(); } }
+        requestAnimationFrame(f);
+      });
+    }
+    sell.addEventListener('click', function () {
+      if (queue.length >= SALES.length) return;
+      var x = { s: SALES[queue.length], state: 'q' }; queue.push(x); render(x);
+      say('Venta ' + x.s.id + ' registrada sin internet. Ticket impreso; la venta espera en la cola.', 'Sale ' + x.s.id + ' recorded offline. Receipt printed; the sale waits in the queue.');
+    });
+    recon.addEventListener('click', async function () {
+      var my = ++token; online = true; busy = true; render();
+      say('Volvió la conexión. La caja envía la cola en orden.', 'The connection is back. The checkout sends the queue in order.');
+      for (var i = 0; i < queue.length; i++) {
+        var x = queue[i]; if (x.state !== 'q') continue;
+        await travel(650); if (my !== token) return;
+        x.state = 'sent'; var y = { s: x.s, state: 'ok' }; server.push(y); render(y);
+        await wait(250); if (my !== token) return;
+      }
+      // Un corte justo antes de la confirmación provoca un reenvío: el servidor lo reconoce.
+      var again = queue[queue.length - 1];
+      await wait(400); if (my !== token) return;
+      await travel(650); if (my !== token) return;
+      var d = { s: again.s, state: 'dup' }; server.push(d); busy = false; render(d);
+      say('Todo sincronizado. La caja reintentó ' + again.s.id + ' por un corte breve: tiene la misma identidad, así que el servidor no la cuenta dos veces.', 'All synced. The checkout retried ' + again.s.id + ' after a brief drop: it has the same identity, so the server does not count it twice.');
+    });
+    reset.addEventListener('click', initial);
+    document.addEventListener('jm:lang', function () { if (!busy) initial(); });
+    initial();
   })();
 
   /* ---------- Demo de sincronización: conteo vs entrada ---------- */
@@ -256,7 +409,7 @@
       play.disabled = false;
     }
     async function run() {
-      var my = ++token; log.innerHTML = ''; play.disabled = true; log.setAttribute('aria-live', 'off'); var nodes = [];
+      var my = ++token; log.style.minHeight = log.offsetHeight + 'px'; log.innerHTML = ''; play.disabled = true; log.setAttribute('aria-live', 'off'); var nodes = [];
       var s = script();
       for (var i = 0; i < s.length; i++) {
         var t = s[i], n = node(t); nodes.push(n); log.appendChild(n.box);
@@ -278,6 +431,59 @@
     document.addEventListener('jm:lang', staticState);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { if (!en[0].isIntersecting && play.disabled) staticState(); }).observe(log);
     staticState();
+  })();
+
+  /* ---------- Wazai: teleprompter recreado. Sigue la lectura palabra por palabra ---------- */
+  (function teleprompter() {
+    var root = $('#tp'); if (!root) return;
+    var box = $('#tp-words'), es = $('#tp-es'), count = $('#tp-count'), hint = $('#tp-hint');
+    var play = $('#tp-play'), reset = $('#tp-reset'), regen = $('#tp-regen');
+    var EN = $$('.w', box).map(function (w) { return { en: $('b', w).textContent, pr: $('i', w).textContent }; });
+    var ES = 'Un closure es una función que mantiene acceso a las variables del ámbito donde se creó. Los closures sirven para mantener estado en los manejadores de eventos.';
+    var view = 'pron', speak = 'en', idx = -1, token = 0, size = 24;
+    function render() {
+      var list = view === 'es' ? ES.split(' ').map(function (w) { return { en: w, pr: '' }; }) : EN;
+      box.innerHTML = '';
+      list.forEach(function (x, i) {
+        var s = document.createElement('span'); s.className = 'w' + (idx < 0 || i < idx ? ' rd' : '') + (i === idx ? ' cur' : '');
+        var b = document.createElement('b'); b.textContent = x.en; s.appendChild(b);
+        if (view === 'pron') { var it = document.createElement('i'); it.textContent = x.pr; s.appendChild(it); }
+        box.appendChild(s);
+      });
+      box.classList.toggle('nopron', view !== 'pron');
+      box.style.setProperty('--tp', size + 'px');
+      es.hidden = view !== 'enes'; es.textContent = ES;
+      var n = list.length; count.textContent = (idx < 0 ? n : idx) + '/' + n;
+      hint.textContent = { en: T('Hablás en inglés · escuchan tu voz', 'You speak English · they hear your own voice'), es: T('Hablás en español · escuchan tu voz clonada en inglés', 'You speak Spanish · they hear your cloned voice in English'), voice: T('Leés la respuesta · escuchan tu voz clonada preparada (inglés)', 'You read the answer · they hear your prepared cloned voice (English)') }[speak];
+    }
+    function total() { return view === 'es' ? ES.split(' ').length : EN.length; }
+    function stop() { token++; play.disabled = false; }
+    async function run() {
+      var my = ++token; play.disabled = true; idx = 0; render();
+      while (idx < total()) { await wait(340); if (my !== token) return; idx++; render(); }
+      idx = -1; render(); play.disabled = false;
+    }
+    play.addEventListener('click', function () { if (reduce) { idx = -1; render(); return; } run(); });
+    reset.addEventListener('click', function () { stop(); idx = 0; render(); });
+    regen.addEventListener('click', function () { stop(); idx = 0; render(); });
+    $$('#tp-view button').forEach(function (b) { b.addEventListener('click', function () { $$('#tp-view button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); view = b.dataset.v; stop(); idx = idx < 0 ? -1 : 0; render(); }); });
+    $$('#tp-speak button').forEach(function (b) { b.addEventListener('click', function () { $$('#tp-speak button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); speak = b.dataset.s; render(); }); });
+    $('#tp-minus').addEventListener('click', function () { size = Math.max(16, size - 2); render(); });
+    $('#tp-plus').addEventListener('click', function () { size = Math.min(34, size + 2); render(); });
+    document.addEventListener('jm:lang', render);
+    render();
+  })();
+
+  /* ---------- Ajolote: venta en el celular, paso a paso (sin JS, las pantallas se deslizan) ---------- */
+  (function phoneFlow() {
+    var root = $('#pflow'); if (!root) return;
+    root.classList.add('js-pflow');
+    var imgs = $$('.pf-img', root), btns = $$('.pf-steps button', root), cur = 0;
+    function go(i) { cur = (i + imgs.length) % imgs.length; imgs.forEach(function (im, k) { im.classList.toggle('on', k === cur); }); btns.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === cur)); }); }
+    btns.forEach(function (b, k) { b.addEventListener('click', function () { go(k); }); });
+    $('#pf-prev').addEventListener('click', function () { go(cur - 1); });
+    $('#pf-next').addEventListener('click', function () { go(cur + 1); });
+    go(0);
   })();
 
   /* ---------- Contacto (backend existente + reCAPTCHA v2) ---------- */

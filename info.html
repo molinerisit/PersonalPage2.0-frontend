@@ -3,71 +3,73 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico?v=jm2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/identidad/favicon-32x32.png?v=jm2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/identidad/favicon-16x16.png?v=jm2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/identidad/apple-touch-icon.png?v=jm2" />
+  <link rel="manifest" href="/assets/identidad/site.webmanifest" />
   <title>Julian Molineris | Contacto</title>
   <meta name="description" content="Datos de contacto de Julian Matías Molineris, desarrollador full stack en Rosario, Argentina." />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#0D2B22" />
+  <link rel="canonical" href="https://julianmolineris.com/info.html" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=6" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=26" />
   <style>
-    .info { min-height: calc(100vh - 140px); display: grid; align-items: center; padding: clamp(36px, 6vw, 80px) 0; }
-    .info-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: start; position: relative; }
-    .info h1 { font-size: clamp(32px, 4vw, 50px); font-weight: 800; letter-spacing: -.03em; margin-bottom: 18px; max-width: 16ch; }
-    .info .lead { font-size: clamp(17px, 1.4vw, 19px); color: #D3E2D9; max-width: 46ch; margin: 0 0 26px; }
-    .info .build { margin-top: 34px; border-top: 1px solid var(--mask-line); padding-top: 22px; }
-    .info .build h2 { font-size: 20px; margin-bottom: 12px; }
-    .info .build ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: #D3E2D9; }
-    .info .build b { color: var(--silk); }
-    .info .save { font-size: 14px; margin-top: 18px; }
-    @media (max-width: 820px) { .info-grid { grid-template-columns: 1fr; } }
+    .info { padding: clamp(32px, 5vw, 72px) 0 clamp(48px, 6vw, 88px); }
+    .info .who { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .info .who img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+    .info .who strong { display: block; font-weight: 600; }
+    .info .who span { display: block; font-size: 15px; color: var(--muted); }
+    .info .build { margin-top: 32px; border-top: 1px solid var(--line-2); padding-top: 20px; }
+    .info .build ul { display: grid; gap: 8px; padding-left: 18px; margin-top: 10px; }
+    .info .build li { color: var(--ink-2); }
+    .info .channels { border-top-color: var(--line-2); margin-top: 0; }
+    .info .channels a { border-bottom-color: var(--line); }
+    .info .channels a span:first-child { color: var(--muted); }
   </style>
 </head>
 <body data-title="in.title">
   <a class="skip" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
-
   <header class="head">
     <div class="wrap">
-      <a class="logo" href="index.html" aria-label="Julian Molineris, inicio" data-i18n-aria-label="ui.home">
-        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="6" fill="#123A2E" stroke="#2E5446"/><path d="M9 8v10a4 4 0 0 1-4 4M15 22V8l4 7 4-7v14" fill="none" stroke="#D08A45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="8" r="1.8" fill="#D08A45"/></svg>
-        <span><span class="full">Julian </span>Molineris</span>
-      </a>
+      <a class="brand" href="index.html" aria-label="Julian Molineris, inicio" data-i18n-aria-label="ui.home"><img src="assets/marca/wordmark-36.webp" srcset="assets/marca/wordmark-36.webp 1x, assets/marca/wordmark-72.webp 2x, assets/marca/wordmark-108.webp 3x" width="312" height="36" alt="" /></a>
       <nav class="nav" id="nav" aria-label="Principal" data-i18n-aria-label="ui.navMain">
-        <a href="ajolote.html" data-i18n="nav.ajolote">Ajolote</a>
-        <a href="index.html#pruebas" data-i18n="nav.proofs">Pruebas</a>
         <a href="proyectos.html" data-i18n="nav.projects">Proyectos</a>
-        <a href="index.html#experiencia" data-i18n="nav.xp">Experiencia</a>
+        <a href="index.html#sobre-mi" data-i18n="nav.about">Sobre mí</a>
         <a href="index.html#contacto" data-i18n="nav.contact">Contacto</a>
       </nav>
       <div class="head-tools">
         <div class="lang" role="group" aria-label="Idioma" data-i18n-aria-label="ui.lang"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-        <a class="btn-cv" href="CV_Julian_Molineris.pdf" data-href-en="CV_Julian_Molineris_EN.pdf" download><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>CV</span> <span class="lbl-long" data-i18n="ui.pdf">en PDF</span></a>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú" data-i18n-aria-label="ui.menu"><span></span><span></span><span></span></button>
+        <a class="btn-cv" href="cv.html" data-href-en="cv-en.html" data-i18n="nav.cv">CV</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú" data-i18n-aria-label="ui.menu2"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main id="main" class="dark info hero">
-    <div class="wrap info-grid">
+  <main id="main" class="info">
+    <div class="wrap contact">
       <div>
         <div class="who">
           <img src="assets/p/julian.webp" width="60" height="60" alt="" />
           <div><strong>Julian Matías Molineris</strong><span data-i18n="in.role">Desarrollador full stack en Rosario, Argentina. Productos digitales e integraciones de software con hardware.</span></div>
         </div>
-        <h1 data-i18n="ct.h2">¿Tenés un problema que mezcla operación, software o hardware?</h1>
-        <p class="lead" data-i18n="in.lead">Si llegaste por el QR de mi CV, estás en el lugar correcto. Acá están mis datos y lo que construyo.</p>
+        <h1 class="h1" style="font-size:clamp(30px,2vw + 18px,48px);max-width:18ch" data-i18n="ct.h2">¿Tenés un problema que mezcla operación, software o hardware?</h1>
+        <p class="lead" style="margin:18px 0 24px" data-i18n="in.lead">Si llegaste por el QR de mi CV, estás en el lugar correcto. Acá están mis datos y lo que construyo.</p>
         <div class="btns">
-          <a class="btn btn-copper" href="index.html" data-i18n="in.cta1">Ver el portfolio</a>
+          <a class="btn btn-ink" href="index.html" data-i18n="in.cta1">Ver el portfolio</a>
           <a class="btn btn-line" href="CV_Julian_Molineris.pdf" data-href-en="CV_Julian_Molineris_EN.pdf" download data-i18n="in.cta2">Descargar CV (PDF)</a>
           <a class="btn btn-line" href="cv.html" data-href-en="cv-en.html" data-i18n="in.web">CV en la web</a>
         </div>
         <div class="build">
-          <h2 data-i18n="in.h2">Qué construyo</h2>
+          <h2 class="h3" data-i18n="in.h2">Qué construyo</h2>
           <ul>
             <li data-i18n="in.l1"><b>Ajolote</b>: sistema de caja y gestión, en uso diario desde marzo de 2025.</li>
-            <li data-i18n="in.l2"><b>Módulo para balanzas</b>: firmware y placa con ESP32 para conectar balanzas serie por Wi-Fi. En piloto.</li>
-            <li data-i18n="in.l3"><b>MetalSimple</b>: sistema a medida para un cliente del rubro metales. En desarrollo.</li>
+            <li data-i18n="in.l2c"><b>Módulo para balanzas</b>: firmware y placa con ESP32 para conectar balanzas serie por Wi-Fi. Probado en la caja de pruebas; en el comercio, la balanza se conecta por cable serie.</li>
+            <li data-i18n="in.l3b"><b>MetalSimple</b>: sistema a medida para un cliente del rubro metales. En uso y evolución.</li>
+            <li data-i18n="in.l4"><b>Wazai</b>: intérprete de conversaciones para Windows. En uso y evolución.</li>
+            <li data-i18n="in.l5b"><b>La Hora Inquieta</b>: juego interactivo online y comunidad de más de 200.000 seguidores en redes sociales, principalmente en Instagram.</li>
           </ul>
         </div>
       </div>
@@ -78,7 +80,7 @@
           <li><a href="https://linkedin.com/in/julianmolineris" rel="noopener" target="_blank"><span>LinkedIn</span><span>in/julianmolineris</span></a></li>
           <li><a href="https://github.com/molinerisit" rel="noopener" target="_blank"><span>GitHub</span><span>molinerisit</span></a></li>
         </ul>
-        <p class="save muted" data-i18n="in.save">Consejo: guardá esta página para tener mis datos a mano.</p>
+        <p class="small muted" style="margin-top:16px" data-i18n="in.save">Consejo: guardá esta página para tener mis datos a mano.</p>
       </div>
     </div>
   </main>
@@ -86,12 +88,12 @@
   <footer class="foot">
     <div class="wrap">
       <span>© <span id="yr">2026</span> Julian Matías Molineris, Rosario</span>
-      <span><a href="index.html" data-i18n="in.cta1">Ver el portfolio</a> &nbsp; <a href="ajolote.html">Ajolote</a> &nbsp; <a href="proyectos.html" data-i18n="nav.projects">Proyectos</a></span>
+      <nav aria-label="Pie" data-i18n-aria-label="ui.navFoot"><a href="proyectos.html" data-i18n="nav.projects">Proyectos</a><a href="index.html#sobre-mi" data-i18n="nav.about">Sobre mí</a><a href="index.html#contacto" data-i18n="nav.contact">Contacto</a><a href="cv.html" data-href-en="cv-en.html">CV</a><a href="https://github.com/molinerisit" rel="noopener">GitHub</a><a href="https://linkedin.com/in/julianmolineris" rel="noopener">LinkedIn</a></nav>
+      <p class="provenance" data-i18n="ui.footNote2">Las imágenes rotuladas «Escenario ilustrativo», «Visualización del producto» o «Concepto de dispositivo» fueron generadas con IA a partir de capturas y fotos del proyecto. No muestran instalaciones reales. Las capturas originales y las fotos del desarrollo están rotuladas como tales.</p>
     </div>
   </footer>
-
   <script src="jm-config.js"></script>
-  <script src="assets/i18n-en.js?v=6" defer></script>
-  <script src="assets/site.js?v=6" defer></script>
+  <script src="assets/i18n-en.js?v=21" defer></script>
+  <script src="assets/site.js?v=21" defer></script>
 </body>
 </html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico?v=jm2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/identidad/favicon-32x32.png?v=jm2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/identidad/favicon-16x16.png?v=jm2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/identidad/apple-touch-icon.png?v=jm2" />
+  <link rel="manifest" href="/assets/identidad/site.webmanifest" />
+  <title>Enfrío y temperatura | Julian Molineris</title>
+  <meta name="description" content="Monitoreo de temperatura: LINEup como desarrollo previo, Enfrío como concepto de dispositivo y un sensor DS18B20 integrado al módulo de Ajolote, cada uno con su estado." data-i18n-content="meta.en" />
+  <link rel="canonical" href="https://julianmolineris.com/enfrio.html" />
+  <meta property="og:title" content="Enfrío y temperatura | Julian Molineris" />
+  <meta property="og:image" content="https://julianmolineris.com/assets/img/og.jpg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css?v=26" />
+</head>
+<body data-title="doc.title.en">
+  <a class="skip" href="#main" data-i18n="ui.skip">Saltar al contenido</a>
+  <header class="head">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Julian Molineris, inicio" data-i18n-aria-label="ui.home"><img src="assets/marca/wordmark-36.webp" srcset="assets/marca/wordmark-36.webp 1x, assets/marca/wordmark-72.webp 2x, assets/marca/wordmark-108.webp 3x" width="312" height="36" alt="" /></a>
+      <nav class="nav" id="nav" aria-label="Principal" data-i18n-aria-label="ui.navMain">
+        <a href="proyectos.html" aria-current="page" data-i18n="nav.projects">Proyectos</a>
+        <a href="index.html#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="index.html#contacto" data-i18n="nav.contact">Contacto</a>
+      </nav>
+      <div class="head-tools">
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-aria-label="ui.lang"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn-cv" href="cv.html" data-href-en="cv-en.html" data-i18n="nav.cv">CV</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú" data-i18n-aria-label="ui.menu2"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="p-hero" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="crumbs"><a href="index.html" data-i18n="ui.homeShort">Inicio</a> / <a href="proyectos.html" data-i18n="nav.projects">Proyectos</a> / <span data-i18n="home.tpH">Enfrío y temperatura</span></p>
+        <div class="hero-grid">
+          <div>
+            <img class="ill" src="assets/r2/08_enfrio_temperatura-384.webp" srcset="assets/r2/08_enfrio_temperatura-384.webp 384w, assets/r2/08_enfrio_temperatura-768.webp 768w" sizes="112px" width="112" height="112" alt="" />
+            <h1 class="h1" id="h1" data-i18n="home.tpH">Enfrío y temperatura</h1>
+            <p class="lead" data-i18n="en.lead">Una cámara de frío que sale de rango durante la noche puede arruinar mercadería. Trabajo con sensores para registrar la temperatura y avisar a tiempo.</p>
+            <dl class="facts">
+              <div><dt data-i18n="ajo.f3t">Mi parte</dt><dd data-i18n="en.mine">Exploré el monitoreo en LINEup, diseñé el concepto de dispositivo Enfrío e integro un sensor DS18B20 al módulo de Ajolote.</dd></div>
+              <div><dt data-i18n="hi.f3">Hoy</dt><dd data-i18n="en.today2">El sensor mide en banco y el servidor que recibe las lecturas está publicado. Los avisos todavía están apagados.</dd></div>
+            </dl>
+          </div>
+          <figure class="shot big-shot">
+            <div class="frame win"><img src="assets/p/temp-lineup-1600.webp" srcset="assets/p/temp-lineup-800.webp 800w, assets/p/temp-lineup-1600.webp 1200w" sizes="(max-width: 900px) 92vw, 58vw" width="1200" height="800" fetchpriority="high" alt="LINEup: monitoreo en tiempo real de cámaras de frío con rango y estado." data-i18n-alt="pj.altTemp" /></div>
+            <figcaption><span class="src" data-i18n="src.capture">Captura original</span> <span data-i18n="pp.tpCap1">LINEup: panel de monitoreo de cámaras con rangos, puerta y batería. Desarrollo previo.</span> <a class="zoom" href="assets/p/temp-lineup-1600.webp" data-i18n="ui.zoom">Ampliar</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="piezas" aria-labelledby="h-pz">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2" id="h-pz" data-i18n="en.pH2">Cada pieza con su estado</h2>
+          <p class="lead" data-i18n="en.pL2">No es un solo producto terminado: es un desarrollo previo, un concepto sin fabricar y un sensor que ya mide en banco pero todavía no avisa.</p>
+        </div>
+        <div class="table-wrap" style="margin-bottom:clamp(28px,4vw,44px)">
+          <table class="status-table">
+            <caption class="sr-only" data-i18n="pp.tpTbl">Las tres piezas del trabajo con temperatura</caption>
+            <thead><tr><th scope="col" data-i18n="pp.tpTh1">Pieza</th><th scope="col" data-i18n="ac.th2">Estado</th><th scope="col" data-i18n="ac.th3">Detalle</th></tr></thead>
+            <tbody>
+              <tr><td>LINEup</td><td><span class="st plan" data-i18n="pp.tpS1">Desarrollo previo</span></td><td data-i18n="pp.tpD1">Panel de monitoreo de cámaras de frío con rangos, puerta y batería.</td></tr>
+              <tr><td>Enfrío</td><td><span class="st concept" data-i18n="st.concept">Concepto</span></td><td data-i18n="pp.tpD2">Diseño de dispositivo y carcasa. No se fabricó ni se instaló.</td></tr>
+              <tr><td data-i18n="en.r1">Sensor en el módulo: medir</td><td><span class="st next" data-i18n="st.tested">Probado</span></td><td data-i18n="en.r1d">Lectura del DS18B20 en banco. En la unidad armada, falla de hardware en diagnóstico.</td></tr>
+              <tr><td data-i18n="en.r2">Sensor en el módulo: enviar al servidor</td><td><span class="st next" data-i18n="st.next">Mejora en curso</span></td><td data-i18n="en.r2d">El servidor que recibe las lecturas está publicado.</td></tr>
+              <tr><td data-i18n="en.r3">Avisos fuera de rango</td><td><span class="st plan" data-i18n="st.off">Apagado</span></td><td data-i18n="en.r3d">Apagados. Correo preparado; WhatsApp espera la aprobación de la plantilla.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="two" style="align-items:center">
+          <figure class="shot"><div class="frame flat" style="aspect-ratio:3/2"><picture><source type="image/avif" srcset="assets/img/enfrio-640.avif 640w, assets/img/enfrio-960.avif 960w" sizes="(max-width: 860px) 92vw, 46vw" /><img loading="lazy" decoding="async" src="assets/img/enfrio-960.webp" srcset="assets/img/enfrio-640.webp 640w, assets/img/enfrio-960.webp 960w" sizes="(max-width: 860px) 92vw, 46vw" width="960" height="540" alt="Concepto de dispositivo Enfrío junto a un equipo de frío, con una sonda de temperatura." data-i18n-alt="pj.altEn" style="height:100%;object-fit:cover;object-position:30% 50%" /></picture></div><figcaption><span class="src gen" data-i18n="src.concept">Concepto de dispositivo</span> <span data-i18n="pp.tpCap3">Enfrío: no acredita fabricación, instalación, grado IP ni aptitud sanitaria.</span></figcaption></figure>
+          <div class="prose">
+            <h3 class="h3" style="margin-bottom:12px" data-i18n="en.cH">Lo que ya funciona y lo que no</h3>
+            <p data-i18n="en.c1">LINEup fue la primera exploración: un panel con el rango de cada cámara, el estado de la puerta y la batería del sensor.</p>
+            <p data-i18n="en.c2b">Hoy el camino más corto es el módulo de Ajolote: se le suma un sensor DS18B20 que reporta al servidor. La medición funciona en banco; falta resolver la unidad armada y encender los avisos.</p>
+            <p data-i18n="en.c3">Enfrío queda como concepto de un dispositivo propio. No se fabricó.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec dark" id="contacto" aria-labelledby="h-end">
+      <div class="wrap contact-mini">
+        <div>
+          <h2 class="h2" id="h-end" data-i18n="ct.h2">¿Tenés un problema que mezcla operación, software o hardware?</h2>
+          <div class="btns"><a class="btn btn-ink" href="index.html#contacto" data-i18n="hero.cta2">Escribirme</a><a class="btn btn-line" href="proyectos.html" data-i18n="pj.allT">Ver todos los proyectos</a></div>
+        </div>
+        <ul class="channels">
+          <li><a href="mailto:julianmolinerisit@gmail.com"><span>Email</span><span>julianmolinerisit@gmail.com</span></a></li>
+          <li><a href="https://wa.me/543412527455" rel="noopener" target="_blank"><span>WhatsApp</span><span>+54 341 252-7455</span></a></li>
+          <li><a href="https://linkedin.com/in/julianmolineris" rel="noopener" target="_blank"><span>LinkedIn</span><span>in/julianmolineris</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© <span id="yr">2026</span> Julian Matías Molineris, Rosario</span>
+      <nav aria-label="Pie" data-i18n-aria-label="ui.navFoot"><a href="proyectos.html" data-i18n="nav.projects">Proyectos</a><a href="index.html#sobre-mi" data-i18n="nav.about">Sobre mí</a><a href="index.html#contacto" data-i18n="nav.contact">Contacto</a><a href="cv.html" data-href-en="cv-en.html">CV</a><a href="https://github.com/molinerisit" rel="noopener">GitHub</a><a href="https://linkedin.com/in/julianmolineris" rel="noopener">LinkedIn</a></nav>
+      <p class="provenance" data-i18n="ui.footNote2">Las imágenes rotuladas «Escenario ilustrativo», «Visualización del producto» o «Concepto de dispositivo» fueron generadas con IA a partir de capturas y fotos del proyecto. No muestran instalaciones reales. Las capturas originales y las fotos del desarrollo están rotuladas como tales.</p>
+    </div>
+  </footer>
+  <script src="assets/i18n-en.js?v=21" defer></script>
+  <script src="assets/site.js?v=21" defer></script>
+</body>
+</html>
