@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=26" />
+  <link rel="stylesheet" href="assets/site.css?v=27" />
   <link rel="stylesheet" href="assets/cv.css?v=3" />
 </head>
 <body data-page-lang="en" data-alt-href="cv.html">
@@ -25,6 +25,8 @@
       <a class="brand" href="index.html" aria-label="Julian Molineris, home"><img src="assets/marca/wordmark-36.webp" srcset="assets/marca/wordmark-36.webp 1x, assets/marca/wordmark-72.webp 2x, assets/marca/wordmark-108.webp 3x" width="312" height="36" alt="" /></a>
       <nav class="nav" id="nav" aria-label="Main">
         <a href="proyectos.html">Projects</a>
+        <a href="capacidades.html">Capabilities</a>
+        <a href="notas.html">Notes</a>
         <a href="index.html#sobre-mi">About</a>
         <a href="index.html#contacto">Contact</a>
       </nav>
@@ -38,7 +40,7 @@
 
   <div class="cv-bar">
     <div class="wrap">
-      <p>Web version of the CV. The PDF has the same content on one A4 page.</p>
+      <p>Web version of the CV. The PDF has the same content, on two A4 pages.</p>
       <div class="btns"><a class="btn btn-ink" href="CV_Julian_Molineris_EN.pdf" download>Download PDF</a><button class="btn btn-line" type="button" onclick="window.print()">Print</button></div>
     </div>
   </div>
@@ -47,16 +49,15 @@
     <header class="cv-head">
       <div>
         <h1>Julian Matías Molineris</h1>
-        <p class="cv-role">Full stack developer. Software products and hardware integrations.</p>
+        <p class="cv-role">Software Engineer | Full Stack Developer. Python · FastAPI · PostgreSQL · TypeScript · React · Next.js · Electron · Flutter</p>
       </div>
       <img src="assets/p/julian.webp" width="72" height="72" alt="" />
       <ul class="cv-contact">
-        <li>Rosario, Argentina</li>
+        <li>Rosario, Santa Fe, Argentina</li>
         <li><a href="tel:+543412527455">+54 341 252-7455</a></li>
         <li><a href="mailto:julianmolinerisit@gmail.com">julianmolinerisit@gmail.com</a></li>
-        <li><a href="https://julianmolineris.com/?lang=en">julianmolineris.com</a></li>
-        <li><a href="https://github.com/molinerisit">github.com/molinerisit</a></li>
-        <li><a href="https://linkedin.com/in/julianmolineris">linkedin.com/in/julianmolineris</a></li>
+        <li><a href="https://julianmolineris.com">julianmolineris.com</a></li>
+        <li><a href="https://www.linkedin.com/in/julianmolineris">linkedin.com/in/julianmolineris</a></li>
       </ul>
     </header>
 
@@ -64,47 +65,54 @@
       <div class="cv-main">
         <section>
           <h2>Profile</h2>
-          <p>I build complete products, from the interface to the database, and connect them to a store’s equipment: scales, receipt printers, scanners and payment terminals. I work from real operations: I survey, build, install and support.</p>
+          <p>Full stack developer with experience building and implementing software products, integrating systems and automating business processes. I have built web, desktop and mobile applications, including a retail management system in daily operation since March 2025 and custom software for the industrial sector (in pilot). I combine architecture, APIs, databases and quality assurance with first-hand experience in retail operations and requirements analysis. I am studying for a bachelor&#x27;s degree in Computer Science.</p>
         </section>
 
         <section>
           <h2>Experience</h2>
           <article class="cv-job">
-            <div class="cv-job-h"><h3>Quebracho Software</h3><span class="cv-when">2024 – present</span></div>
-            <p class="cv-org">Full stack developer, independent. Rosario.</p>
+            <div class="cv-job-h"><h3>Quebracho Software</h3><span class="cv-when">Feb 2024 – present</span></div>
+            <p class="cv-org">Software Engineer | Full Stack Developer. Independent software development (self-employed) · Rosario · remote.</p>
             <ul>
-              <li>Design, development, testing, installation and support of my own and custom products, from discovery to daily operation.</li>
-              <li>Hardware integration: scales over RS-232, thermal receipt printers, barcode scanners, Mercado Pago QR and Point, and ARCA e-invoicing.</li>
-              <li>ESP32-C3 firmware and a KiCad board to connect serial scales over Wi‑Fi.</li>
-              <li>Offline sales that sync between checkouts, server and dashboard without duplicating operations.</li>
+              <li>Built Ajolote, an offline-first retail management system (Electron + SQLite checkout, FastAPI + PostgreSQL API, Next.js dashboard and Flutter app). In daily operation since March 2025 at a store with two checkout terminals; current architecture in production since April 2026.</li>
+              <li>Redesigned inventory sync around idempotent operations and conflict handling, validated with 24 end-to-end tests against the API and PostgreSQL.</li>
+              <li>Integrated ARCA e-invoicing (Argentina&#x27;s tax authority) through an idempotent retry queue that never blocks checkout (in production since November 2026).</li>
+              <li>Built MetalSimple for a scrap-metal trader: purchases by weight with tare, cash register, stock in kilograms, audit log and scales (Electron + React + TypeScript, encrypted SQLite). In pilot with the client: scale reading and printing validated on their equipment; 32 architecture decisions documented.</li>
+              <li>More than 1,500 automated backend tests against PostgreSQL and CI on GitHub Actions; 159 POS versions published as releases between April and November 2026, with automatic updates.</li>
+              <li>Diagnosed and resolved a production API outage: restored service in about 6 minutes by redeploying the previous version, wrote the postmortem and added preventive deployment checks (health check and pre-deploy backup).</li>
+              <li>Integrated Mercado Pago QR payments, RS-232 scales, thermal receipt printers, cash drawers and barcode scanners (in production).</li>
             </ul>
           </article>
           <article class="cv-job">
-            <div class="cv-job-h"><h3>Autoservicio La Macelleria — family business, Rosario</h3><span class="cv-when">March 2018 – present</span></div>
-            <p class="cv-org">Operations management and technology at a self-service grocery store.</p>
+            <div class="cv-job-h"><h3>La Macelleria self-service store (family business)</h3><span class="cv-when">Jan 2025 – present</span></div>
+            <p class="cv-org">Operations Management and Digital Transformation. Full-time, on-site · Rosario.</p>
             <ul>
-              <li><b>Operations:</b> checkout and customer service, staff organization, stock, product setup, pricing and suppliers.</li>
-              <li><b>Technology:</b> rolled out Ajolote at the checkout, in daily use since March 2025; I install and configure scales and printers; set up user roles and PLU codes; train the team.</li>
+              <li>Rolled out the management system at the store: sales, stock, e-invoicing and end-of-day cash closing digitized across two checkouts.</li>
+              <li>Faster service: from 3 cashiers to 2 at peak hours and 1 during quiet hours (operational observation).</li>
             </ul>
           </article>
           <article class="cv-job">
-            <div class="cv-job-h"><h3>uTest</h3><span class="cv-when">Remote</span></div>
-            <p class="cv-org">Crowdsourced testing.</p>
+            <div class="cv-job-h"><h3>La Macelleria self-service store (family business)</h3><span class="cv-when">Mar 2018 – Jan 2025</span></div>
+            <p class="cv-org">Retail Operations Management. On-site · Rosario.</p>
             <ul>
-              <li>Testing cycles on real applications and bug reports with steps to reproduce.</li>
+              <li>Day-to-day store operations: cash register, customer service, inventory, pricing and suppliers.</li>
+            </ul>
+          </article>
+          <article class="cv-job">
+            <div class="cv-job-h"><h3>uTest</h3><span class="cv-when">Jan 2022 – Dec 2023</span></div>
+            <p class="cv-org">QA Tester — International projects. Freelance tester, remote · Remote.</p>
+            <ul>
+              <li>Manual and functional testing in test cycles for applications and e-commerce stores.</li>
             </ul>
           </article>
         </section>
 
         <section>
-          <h2>Products</h2>
-                    <dl class="cv-prods">
-            <div><dt>Ajolote <a href="https://ajoloteapp.com">ajoloteapp.com</a></dt><dd>Point of sale and management for stores: offline desktop checkout, web dashboard, Android app and Wi-Fi scale module (in testing).</dd></div>
-            <div><dt>MetalSimple <a href="https://metalsimple.app">metalsimple.app</a></dt><dd>Management system for the scrap-metal trade: purchases by weight with tare, tickets, cash, stock by material and audit trail.</dd></div>
-            <div><dt>Wazai</dt><dd>Conversation interpreter for Windows; Spanish adaptation of Cicada, an open-source project.</dd></div>
-            <div><dt>La Hora Inquieta <a href="https://www.lahorainquieta.com">lahorainquieta.com</a></dt><dd>Development of a narrative platform featuring an online interactive game and digital content. Community of over 200,000 followers across social media, mostly on Instagram; 2,000 web visitors in the first two months. Memory and rendering optimization of the 3D game.</dd></div>
+          <h2>Projects</h2>
+          <dl class="cv-prods">
+            <div><dt>La Hora Inquieta <a href="https://lahorainquieta.com">lahorainquieta.com</a></dt><dd>Own project · in production. Narrative platform with a 3D web game, a scene-based e-book reader and sales of digital editions through Mercado Pago and PayPal. I built and maintain the entire site. Fixed memory leaks in the 3D experience (three.js, GSAP): after 50 navigation cycles, JavaScript memory dropped from 118.3 to 39.4 MB (−66.7%) and idle library CPU time from 35.6 to 17.9 s per minute (−49.7%). Measured with an automated Chrome benchmark on a PC emulating a Pixel 7 screen (4× CPU throttling). Distribution context: a social media community of more than 200,000 followers and about 2,000 web visitors in the first two months.</dd></div>
           </dl>
-          <p class="cv-more">All four are in use. Case studies and demos: <a href="https://julianmolineris.com/proyectos.html?lang=en">julianmolineris.com/proyectos</a></p>
+          <p class="cv-more">Case studies and demos (in Spanish): <a href="https://julianmolineris.com/proyectos.html?lang=en">julianmolineris.com/proyectos</a></p>
         </section>
       </div>
 
@@ -112,25 +120,35 @@
         <section>
           <h2>Technologies</h2>
           <dl class="cv-skills">
-            <div><dt>Backend</dt><dd>Python, FastAPI, PostgreSQL, Node.js</dd></div>
-            <div><dt>Frontend</dt><dd>TypeScript, React, Next.js</dd></div>
-            <div><dt>Desktop and mobile</dt><dd>Electron, SQLite, Flutter</dd></div>
-            <div><dt>Hardware</dt><dd>ESP32-C3, RS-232, KiCad</dd></div>
-            <div><dt>Tools</dt><dd>Git, AI-assisted development</dd></div>
+            <div><dt>Backend</dt><dd>Python, FastAPI, SQLAlchemy, Node.js, REST APIs</dd></div>
+            <div><dt>Frontend</dt><dd>TypeScript, JavaScript, React, Next.js, HTML and CSS, three.js</dd></div>
+            <div><dt>Databases</dt><dd>PostgreSQL, SQLite, MongoDB (prototype), MySQL (first version, 2024)</dd></div>
+            <div><dt>Desktop and mobile</dt><dd>Electron, Flutter / Dart, C# / .NET (prototype)</dd></div>
+            <div><dt>Infrastructure</dt><dd>Git, GitHub Actions, Railway, Vercel, Supabase</dd></div>
+            <div><dt>Quality</dt><dd>functional and manual testing, pytest, end-to-end testing, bug reporting</dd></div>
+            <div><dt>Coursework only (not used in projects)</dt><dd>Selenium, JUnit, Jira</dd></div>
           </dl>
         </section>
         <section>
           <h2>Education</h2>
-          <p><b>Bachelor’s in Computer Science</b> (Licenciatura en Informática)<br />Universidad Siglo 21, in progress.</p>
+          <p><b>Bachelor&#x27;s degree in Computer Science</b><br />Universidad Siglo 21<br />Aug 2025 – present · In progress · GPA 8.50/10, no failed exams · expected completion: 2030</p>
+          <p><b>Information Systems Engineering (partial studies, not completed)</b><br />Universidad Tecnológica Nacional (National Technological University), Rosario</p>
+        </section>
+        <section>
+          <h2>Courses and certifications</h2>
+          <p>Google IT Support — Google · Coursera (2021)</p>
+          <p>Manual and automated QA testing — Educación IT · Fundación Telefónica (2021–2022)</p>
+          <p>Argentina Programa (with MindHub web development bootcamp) — Argentina Programa (2022–2023)</p>
+          <p>Oracle Next Education — Oracle · Alura Latam</p>
         </section>
         <section>
           <h2>Languages</h2>
           <p><b>Spanish:</b> native.</p>
-          <p><b>English:</b> technical reading and professional writing; intermediate conversation.</p>
+          <p><b>English:</b> intermediate: reading technical documentation and written communication.</p>
         </section>
         <section>
           <h2>Availability</h2>
-          <p>Remote work, as an employee or per project.</p>
+          <p>On-site in Rosario, hybrid or remote. Open to full-time employment and project-based contracts.</p>
         </section>
       </aside>
     </div>
@@ -139,7 +157,7 @@
   <footer class="foot">
     <div class="wrap">
       <span>© <span id="yr">2026</span> Julian Matías Molineris, Rosario</span>
-      <nav aria-label="Footer"><a href="proyectos.html">Projects</a><a href="index.html#sobre-mi">About</a><a href="index.html#contacto">Contact</a><a href="https://github.com/molinerisit" rel="noopener">GitHub</a><a href="https://linkedin.com/in/julianmolineris" rel="noopener">LinkedIn</a></nav>
+      <nav aria-label="Footer"><a href="proyectos.html">Projects</a><a href="index.html#sobre-mi">About</a><a href="index.html#contacto">Contact</a><a href="https://linkedin.com/in/julianmolineris" rel="noopener">LinkedIn</a></nav>
     </div>
   </footer>
   <script src="assets/site.js?v=21" defer></script>

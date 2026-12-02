@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/favicon.ico?v=jm2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/identidad/favicon-32x32.png?v=jm2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/identidad/apple-touch-icon.png?v=jm2" />
+  <title>Cómo diseñé una caja que sigue vendiendo sin internet | Notas de ingeniería</title>
+  <meta name="description" content="Offline-first en un mostrador real: un dueño para cada dato, operaciones idempotentes, conflictos visibles y una factura que no frena el cobro." />
+  <link rel="canonical" href="https://julianmolineris.com/notas/caja-que-vende-sin-internet.html" />
+  <link rel="alternate" type="application/rss+xml" title="Notas de ingeniería · Julian Molineris" href="https://julianmolineris.com/notas/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://julianmolineris.com/notas/caja-que-vende-sin-internet.html" />
+  <meta property="og:title" content="Cómo diseñé una caja que sigue vendiendo sin internet | Notas de ingeniería" />
+  <meta property="og:description" content="Offline-first en un mostrador real: un dueño para cada dato, operaciones idempotentes, conflictos visibles y una factura que no frena el cobro." />
+  <meta property="og:image" content="https://julianmolineris.com/assets/notas/n01-portada.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css?v=27" />
+  <link rel="stylesheet" href="../assets/notas.css?v=1" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cómo diseñé una caja que sigue vendiendo sin internet", "description": "Offline-first en un mostrador real: un dueño para cada dato, operaciones idempotentes, conflictos visibles y una factura que no frena el cobro.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "image": "https://julianmolineris.com/assets/notas/n01-portada.webp", "url": "https://julianmolineris.com/notas/caja-que-vende-sin-internet.html", "inLanguage": "es", "author": {"@type": "Person", "name": "Julian Matías Molineris", "url": "https://julianmolineris.com"}, "mainEntityOfPage": "https://julianmolineris.com/notas/caja-que-vende-sin-internet.html"}</script>
+</head>
+<body data-page-lang="es" data-alt-href="../index.html?lang=en">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="head">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="Julian Molineris, inicio"><img src="../assets/marca/wordmark-36.webp" srcset="../assets/marca/wordmark-36.webp 1x, ../assets/marca/wordmark-72.webp 2x, ../assets/marca/wordmark-108.webp 3x" width="312" height="36" alt="" /></a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="../proyectos.html">Proyectos</a>
+        <a href="../capacidades.html">Capacidades</a>
+        <a href="../notas.html" aria-current="page">Notas</a>
+        <a href="../index.html#sobre-mi">Sobre mí</a>
+        <a href="../index.html#contacto">Contacto</a>
+      </nav>
+      <div class="head-tools">
+        <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a class="btn-cv" href="../cv.html">CV</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menú"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article class="nota">
+      <div class="wrap">
+        <p class="crumbs"><a href="../index.html">Inicio</a> / <a href="../notas.html">Notas de ingeniería</a></p>
+        <header class="nota-head">
+          <p class="nota-meta"><time datetime="2026-12-02">2 de diciembre de 2026</time> · 4 min de lectura · Arquitectura</p>
+          <h1 class="h1">Cómo diseñé una caja que sigue vendiendo sin internet</h1>
+          <p class="lead">Offline-first en un mostrador real: un dueño para cada dato, operaciones idempotentes, conflictos visibles y una factura que no frena el cobro.</p>
+        </header>
+        <figure class="nota-portada"><img src="../assets/notas/n01-portada.webp" width="1600" height="900" alt="Diagrama de una caja que vende sin conexión y sincroniza con la API" /></figure>
+        <div class="nota-cuerpo">
+<p>Un sábado a la mañana hay fila en la caja y se corta internet. Si el sistema necesita un servidor en la nube para registrar cada cobro, la respuesta es simple y mala: no se vende. Y en un comercio, una caja parada no es un detalle técnico: es gente que se va.</p>
+<p>Así funcionaba la primera versión de Ajolote, el sistema de gestión comercial que desarrollo y que se usa todos los días en un autoservicio desde marzo de 2025. Era una aplicación web: si se cortaba la conexión, se cortaba la caja. Esta nota cuenta cómo cambié eso.</p>
+<h2>La decisión central: la caja vende contra su propia base</h2>
+<p>La arquitectura actual invierte la dependencia. <strong>La caja guarda cada venta primero en su base local y sincroniza con la nube cuando puede.</strong> Eso se llama <em>offline-first</em>. Suena simple, pero trae preguntas difíciles:</p>
+<ul><li>Si dos cajas venden el mismo producto sin conexión, ¿cuál es el stock real?</li><li>Si la caja reintenta enviar una venta porque no recibió respuesta, ¿cómo evito que quede registrada dos veces?</li><li>Si el dueño cambia un precio mientras una caja está sin internet, ¿qué precio vale?</li></ul>
+<figure><img loading="lazy" src="../assets/notas/a2-arquitectura.webp" alt="Arquitectura de Ajolote: cajas con SQLite, API en FastAPI, PostgreSQL, panel web y servicios externos." /><figcaption>Arquitectura de Ajolote: cajas con SQLite, API en FastAPI, PostgreSQL, panel web y servicios externos.</figcaption></figure>
+<p>Las piezas: una caja de escritorio en Electron con SQLite, una API en Python con FastAPI y PostgreSQL, un panel web en Next.js para el dueño y una app Android en Flutter que también guarda datos localmente.</p>
+<h2>Cada dato tiene un dueño</h2>
+<p>La primera regla que escribí fue de negocio, no de código: <strong>el precio lo gobierna la nube y el stock lo gobierna la caja</strong>. El precio se decide en un solo lugar, el panel, y baja a las cajas. El stock cambia por lo que pasa en el mostrador, y la caja es la fuente de verdad sobre lo que vendió.</p>
+<p>Sin una regla así, cualquier sincronización termina en «la última escritura gana», que en la práctica significa «algo se pierde y nadie se entera».</p>
+<h2>No se sincroniza el stock: se sincronizan operaciones</h2>
+<p>Al principio la caja subía su stock total. Con una caja funciona; con dos, una pisa a la otra. El cambio fue dejar de enviar «el stock es 45» y enviar «vendí 2 unidades del producto X». Cada operación lleva un identificador único generado en la caja, el tipo, la caja, la terminal, el usuario y la fecha, y el servidor la aplica <strong>una sola vez</strong>. Cómo se garantiza eso lo cuento en la nota de la semana que viene.</p>
+<h2>Los conflictos se muestran, no se esconden</h2>
+<p>Hay un caso que las operaciones no resuelven solas: los conteos. Me pasó en producción: el panel contó 500 unidades, la caja contó 200 y el sistema mostró 700, porque el conteo del panel había viajado como si fuera una diferencia. La corrección fue tratar cada conteo como un valor absoluto con una «versión base». Si llega un conteo hecho sobre un estado viejo, no se aplica a ciegas: queda como conflicto visible para que alguien decida.</p>
+<h2>Lo que depende de terceros va a una cola</h2>
+<p>La factura electrónica depende del servicio fiscal. Si la factura fuera parte del cobro, una caída de ese servicio dejaría la caja parada otra vez. Por eso la venta se cierra en la caja, sube a la API cuando hay conexión y la factura entra en una cola con reintentos espaciados. Antes de pedir un comprobante nuevo, el sistema consulta si el anterior ya se autorizó.</p>
+<figure><img loading="lazy" src="../assets/notas/a2-secuencia.webp" alt="Una venta sin conexión, desde la caja hasta la factura." /><figcaption>Una venta sin conexión, desde la caja hasta la factura.</figcaption></figure>
+<h2>Cómo lo pruebo</h2>
+<p>Una arquitectura así se rompe en los bordes, así que la prueba apunta a los bordes:</p>
+<ul><li>4 suites de punta a punta con 115 verificaciones, que hacen correr el código real de sincronización de la caja contra la API y PostgreSQL (medición del 18/11/2026);</li><li>44 de 50 escenarios de resiliencia con evidencia aprobada al 18/11/2026: cortes de red, respuestas perdidas, dos cajas vendiendo a la vez;</li><li>un laboratorio de certificación con una PC de caja física, donde apareció un defecto que ninguna prueba automática había detectado.</li></ul>
+<h2>Ventajas, costos y pendientes</h2>
+<p><strong>Ventajas:</strong> la caja vende sin conexión, los reintentos son seguros y los conflictos quedan a la vista. <strong>Costos:</strong> más tablas y estados, el panel ve el stock con la demora de la sincronización y los conteos que chocan se resuelven a mano. <strong>Pendiente:</strong> seis escenarios de resiliencia todavía no tienen evidencia aprobada.</p>
+<p>Si tuviera que resumirlo: diseñá cada operación para que se pueda repetir sin hacer daño, y nunca resuelvas un conflicto en silencio.</p>
+
+        </div>
+        <aside class="nota-cierre">
+          <p><b>Sobre esta nota.</b> Escribo sobre problemas reales de los productos que desarrollo. Las cifras salen de pruebas, registros o mediciones; cuando algo es una estimación o está en desarrollo, lo digo.</p>
+          <div class="btns"><a class="btn btn-line" href="../ajolote.html">Caso Ajolote</a><a class="btn btn-ink" href="../index.html#contacto">Hablemos</a></div>
+        </aside>
+        <nav class="nota-nav" aria-label="Más notas"><span></span><span></span></nav>
+      </div>
+    </article>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <span>© <span id="yr">2026</span> Julian Matías Molineris, Rosario</span>
+      <nav aria-label="Pie"><a href="../proyectos.html">Proyectos</a><a href="../notas.html">Notas</a><a href="../index.html#contacto">Contacto</a><a href="https://linkedin.com/in/julianmolineris" rel="noopener">LinkedIn</a><a href="../notas/feed.xml">RSS</a></nav>
+    </div>
+  </footer>
+  <script src="../assets/site.js?v=21" defer></script>
+</body>
+</html>

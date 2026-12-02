@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>MetalSimple: guía de entrega e instalación del piloto</title><link rel="stylesheet" href="doc.css"></head>
+<body>
+<div class="cover">
+  <p class="k">Quebracho Software · Julian Molineris · 2026</p>
+  <h1>MetalSimple: guía de entrega e instalación</h1>
+  <p class="s">Cómo se instala, se verifica, se actualiza y se vuelve atrás en el comercio.</p>
+</div>
+<p class="note"><b>Versión pública</b> de la guía de instalación del repositorio. Se omitieron hashes, rutas de secretos, URLs y el nombre del cliente.</p>
+
+<h2>1. Antes de ir</h2>
+<p><b>Llevar:</b> el instalador, su archivo de hash, la licencia (un archivo para el modo solo local o un código de activación para el modo con sincronización) y la guía de soporte.</p>
+<p><b>Verificar en la PC del comercio:</b> Windows 10 u 11 de 64 bits, al menos 2 GB libres, y que la sesión de Windows sea la que el negocio va a usar todos los días, porque la instalación y los datos son de esa sesión.</p>
+
+<h2>2. Verificar el instalador (obligatorio)</h2>
+<p>Se calcula el SHA-256 del instalador y se compara con el publicado. Si no coincide, no se instala. Es la cadena de confianza mientras no exista firma de código.</p>
+
+<h2>3. Primer arranque</h2>
+<ol>
+  <li>Se crea la base local cifrada y se aplican las migraciones.</li>
+  <li>La app abre en modo solo local y sin licencia, sin hacer ningún pedido de red.</li>
+  <li>Se crea el primer administrador.</li>
+  <li>Se habilita la licencia: archivo sin Internet, o código de activación con Internet una sola vez.</li>
+  <li>Se configura el respaldo y se genera la clave de recuperación, que se muestra una sola vez y se guarda fuera de la PC.</li>
+  <li>Se configuran la ticketera y la balanza. Con una ticketera de 58 mm sin cortadora, el corte de papel va desmarcado: si no, se traba.</li>
+</ol>
+<p>El asistente se puede retomar si hay que cortar (entra un cliente, se corta la luz): sigue desde el último paso confirmado sin duplicar el administrador. Hasta completar los pasos obligatorios, la app no permite comprar, vender ni abrir caja, y eso es deliberado.</p>
+
+<h2>4. Verificación antes de irse</h2>
+<ul>
+  <li>El diagnóstico muestra la versión y el identificador de la instalación, que es lo que pide soporte.</li>
+  <li>Una compra de prueba con el comprobante impreso de verdad. Si la prueba dice «enviado» y no sale papel, revisar el puerto USB de la impresora en Windows.</li>
+  <li>Una venta de prueba y el arqueo de caja.</li>
+  <li>Un respaldo manual ejecutado y verificado.</li>
+  <li>Cerrar y volver a abrir: arranca limpio.</li>
+  <li>Desconectar Internet y comprar: funciona igual.</li>
+  <li>Anular las operaciones de prueba o dejarlas documentadas.</li>
+</ul>
+
+<h2>5. Actualizar y volver atrás</h2>
+<p>No hay actualización automática y nunca se actualiza con la app abierta: se verifica el hash, se cierra la app, se hace un respaldo si la versión trae una migración sensible, se instala y se comprueba la versión con una compra y una reimpresión. Por dentro, la app marca el arranque como pendiente, revisa el esquema y el espacio, migra, verifica la integridad y recién ahí lo da por sano. Los datos no se tocan en ningún momento.</p>
+<p><b>Volver atrás:</b> si la actualización no cambió el esquema, alcanza con instalar la versión anterior. Si lo cambió, la versión anterior no abre y no escribe nada; volver exige restaurar primero el respaldo previo a la migración, y esa decisión es del cliente porque cuesta los datos posteriores.</p>
+
+<h2>6. Cómo se verifica cada versión</h2>
+<p>Un smoke automatizado instala el binario real y recorre el ciclo completo. En la versión rc.10 dio <b>52 de 52</b>:</p>
+<ul>
+  <li>instalación, módulos nativos y base local cifrada;</li>
+  <li>dos balanzas simuladas a la vez, y desconectar una sin afectar a la otra;</li>
+  <li>cero tráfico de red en modo solo local;</li>
+  <li>asistente, compra, venta, anulaciones idempotentes, respaldo y cierre de caja;</li>
+  <li>desinstalar sin perder datos, reinstalar, y que los datos y la auditoría sigan.</li>
+</ul>
+
+<h2>7. Limitaciones reales del piloto</h2>
+<ul>
+  <li>Sin firma de código: Windows puede advertir en la primera ejecución.</li>
+  <li>Sin actualización automática.</li>
+  <li>Instalación por usuario de Windows: otra sesión no la ve.</li>
+  <li>En modo solo local la aplicación no se conecta con nada: las salidas de red están cerradas dentro del proceso.</li>
+</ul>
+<p class="foot">Fuentes: <code>docs/operations/installation.md</code> y <code>desktop/release/smoke-installer.json</code> del repositorio de MetalSimple.</p>
+</body></html>

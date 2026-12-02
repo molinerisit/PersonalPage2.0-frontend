@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Ajolote: arquitectura y decisiones</title><link rel="stylesheet" href="doc.css"></head>
+<body>
+<div class="cover">
+  <p class="k">Julian Molineris · Quebracho Software · 30/11/2026</p>
+  <h1>Ajolote: arquitectura y decisiones</h1>
+  <p class="s">Cómo está armado para seguir vendiendo sin conexión, no duplicar operaciones y detectar conflictos.</p>
+</div>
+<p class="note"><b>Resumen público</b> de la documentación interna: mapa de arquitectura, registro de decisiones y misiones de sincronización. Se omitieron rutas internas, identificadores de comercios y URLs de servicios.</p>
+
+<h2>Componentes</h2>
+<table>
+  <thead><tr><th>Componente</th><th>Tecnología</th><th>Datos</th></tr></thead>
+  <tbody>
+    <tr><td><b>Caja de escritorio</b></td><td>Electron, JavaScript</td><td>SQLite local: ventas, caja y stock operativo; colas de ventas, de operaciones de stock y de facturación</td></tr>
+    <tr><td><b>API</b></td><td>Python, FastAPI</td><td>PostgreSQL: ventas con id local único, movimientos de stock con op_id único</td></tr>
+    <tr><td><b>Panel web</b></td><td>Next.js, TypeScript</td><td>Trabaja contra la API</td></tr>
+    <tr><td><b>App Android</b></td><td>Flutter</td><td>SQLite local con id propio por registro</td></tr>
+    <tr><td><b>Periféricos</b></td><td>Balanza por cable serie o módulo Wi-Fi (ESP32), ticketera por el driver de Windows, lector de códigos</td><td>Conectados a la caja</td></tr>
+    <tr><td><b>Servicios externos</b></td><td>ARCA (factura electrónica), Mercado Pago (QR y Point)</td><td>Desde la API</td></tr>
+  </tbody>
+</table>
+
+<h2>Decisiones</h2>
+<h3>1. La caja confirma en local <span class="tag">En producción</span></h3>
+<p>Regla rectora, decidida el 21/08/2026: «El precio lo gobierna la nube. El stock lo gobierna la caja». Venta, caja y stock se confirman contra SQLite; la nube se pone al día después. Las escrituras a la única conexión SQLite pasan por una cola para no anidar transacciones.</p>
+<h3>2. Cada venta tiene identidad propia <span class="tag">En producción</span></h3>
+<p>La venta nace con un UUID local que viaja como <code>local_id</code>. En el servidor, un bloqueo transaccional por venta y un índice único por comercio e id local hacen que un reenvío devuelva la venta ya guardada. El mismo id con otro total se rechaza como conflicto. (19/10/2026)</p>
+<h3>3. El stock viaja como operaciones <span class="tag">En producción</span></h3>
+<p>Cada cambio de stock es una operación con <code>op_id</code>, tipo, origen, dispositivo, usuario, fecha y versión base, y se aplica una sola vez. Si dos conteos parten de la misma versión, no se suman: quedan como conflicto visible para conciliar. Todas las escrituras (web, móvil, compras, anulaciones) pasan por el mismo camino. (SYNC-001, publicado el 13/11/2026)</p>
+<h3>4. Lo que baja de la nube no pisa la caja <span class="tag">En producción</span></h3>
+<ul>
+  <li>D-08: el stock baja como diferencia, nunca como total.</li>
+  <li>D-09: el cursor del pull se guarda en la misma transacción que la página de datos.</li>
+  <li>D-10: un full sync no borra si la nube devuelve 0 productos o si borraría más de max(5, 10 %) del catálogo.</li>
+</ul>
+<p>(08/10/2026)</p>
+<h3>5. Cobrar no depende de facturar <span class="tag">En producción</span></h3>
+<p>La factura sale de una cola con clave por venta y reintentos de 30 s a 15 min. Antes de pedir otro CAE, el servidor consulta a ARCA si ya lo había autorizado, así que reintentar no duplica comprobantes. (27/10/2026)</p>
+<h3>6. El origen se fija al vender <span class="tag p">Probado, sin publicar</span></h3>
+<p>La caja, la sucursal y la terminal quedan selladas cuando se crea la venta, no cuando se sincroniza; cada terminal tiene un id propio y lo propio se reconoce por operación. Surgió de la certificación con dos terminales reales (R1 y R2, 26 al 28/11/2026).</p>
+
+<h2>Límites declarados</h2>
+<ul>
+  <li>La certificación de la versión 1.6.18 sigue en curso.</li>
+  <li>Las mejoras de rendimiento de facturación están publicadas pero apagadas hasta medirlas con ARCA de homologación.</li>
+  <li>Electron 28 está fuera de soporte: es deuda técnica conocida.</li>
+</ul>
+<p class="foot">Fuentes: mapa de arquitectura (21/08/2026), DECISIONS.md (08/10/2026), tablero de misión SYNC-001, tablero de certificación 1.6.18 y la auditoría de arquitectura del 28/11/2026.</p>
+</body></html>

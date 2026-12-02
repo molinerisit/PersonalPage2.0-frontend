@@ -1,3 +1,12 @@
 Edicionenlinea.html
 .vercel
 .env*
+
+# Notas: se regeneran con _notas/escribir_notas.py; registros locales
+_notas/notas.json
+_notas/cuerpos/
+_notas/*.log
+__pycache__/
+*.pyc
+# Alternativas de diseño locales
+alternativas/

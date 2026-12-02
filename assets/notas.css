@@ -1,0 +1,47 @@
+/* Notas de ingeniería: lectura larga sobre la base de site.css */
+.nota { padding: clamp(28px, 4vw, 56px) 0 clamp(56px, 7vw, 96px); }
+.nota .wrap { max-width: 860px; }
+.nota-head { margin: 18px 0 26px; }
+.nota-head .h1 { font-size: clamp(32px, 2.6vw + 18px, 52px); line-height: 1.08; margin: 10px 0 14px; }
+.nota-meta { font-size: 14.5px; color: var(--muted); margin: 0; }
+.nota-meta a { color: inherit; }
+.nota-portada { margin: 0 0 34px; }
+.nota-portada img { display: block; width: 100%; height: auto; border-radius: var(--r, 10px); border: 1px solid var(--line-2, #ddd); }
+.nota-cuerpo { font-size: clamp(17px, .3vw + 15.8px, 19px); line-height: 1.7; color: var(--ink-2); }
+.nota-cuerpo > * { max-width: 70ch; }
+.nota-cuerpo h2 { font-size: clamp(23px, .8vw + 18px, 30px); line-height: 1.2; color: var(--ink); margin: 44px 0 12px; letter-spacing: -.015em; }
+.nota-cuerpo h3 { font-size: 20px; color: var(--ink); margin: 30px 0 8px; }
+.nota-cuerpo p { margin: 0 0 18px; }
+.nota-cuerpo ul, .nota-cuerpo ol { margin: 0 0 20px; padding-left: 22px; }
+.nota-cuerpo li { margin-bottom: 8px; }
+.nota-cuerpo strong { color: var(--ink); }
+.nota-cuerpo code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .88em; background: #F1F3F0; padding: 1px 5px; border-radius: 4px; }
+.nota-cuerpo pre { max-width: 100%; overflow-x: auto; background: #0D2B22; color: #E6EFEA; padding: 16px 18px; border-radius: 8px; font-size: 14.5px; line-height: 1.55; margin: 0 0 22px; }
+.nota-cuerpo pre code { background: none; padding: 0; color: inherit; }
+.nota-cuerpo figure { margin: 28px 0; max-width: 100%; }
+.nota-cuerpo figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line-2, #ddd); }
+.nota-cuerpo figure.vertical img { max-width: 520px; margin: 0 auto; }
+.nota-cuerpo figcaption { font-size: 14.5px; color: var(--muted); margin-top: 8px; }
+.nota-cuerpo .tabla { max-width: 100%; overflow-x: auto; margin: 0 0 22px; }
+.nota-cuerpo table { border-collapse: collapse; font-size: 16px; min-width: 100%; }
+.nota-cuerpo th, .nota-cuerpo td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line-2, #ddd); vertical-align: top; }
+.nota-cuerpo th { color: var(--ink); font-weight: 600; }
+.nota-cuerpo .aviso { border-left: 3px solid #D08A45; background: #FBF5EE; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 0 0 22px; font-size: 16.5px; }
+.nota-cierre { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line-2, #ddd); }
+.nota-cierre p { font-size: 16px; color: var(--muted); max-width: 70ch; }
+.nota-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+.nota-nav a { display: block; padding: 16px 18px; border: 1px solid var(--line-2, #ddd); border-radius: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 16px; line-height: 1.35; }
+.nota-nav a span { display: block; font-weight: 400; font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+.nota-nav a.sig { text-align: right; }
+.notas-lista { display: grid; gap: 34px; }
+.nota-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px 30px; align-items: start; padding-bottom: 30px; border-bottom: 1px solid var(--line-2, #ddd); }
+.nota-item img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line-2, #ddd); }
+.nota-item h2 { font-size: clamp(22px, .8vw + 17px, 28px); line-height: 1.2; margin: 8px 0 8px; }
+.nota-item h2 a { text-decoration: none; color: var(--ink); }
+.nota-item h2 a:hover { text-decoration: underline; }
+.nota-item p { color: var(--ink-2); margin: 0; }
+@media (max-width: 760px) {
+  .nota-item { grid-template-columns: 1fr; }
+  .nota-nav { grid-template-columns: 1fr; }
+  .nota-nav a.sig { text-align: left; }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>MetalSimple: decisiones y validación</title><link rel="stylesheet" href="doc.css"></head>
+<body>
+<div class="cover">
+  <p class="k">Quebracho Software · Julian Molineris · 30/11/2026, actualizado el 02/12/2026</p>
+  <h1>MetalSimple: decisiones y validación</h1>
+  <p class="s">Resumen de las decisiones de arquitectura y de cómo se probó el sistema.</p>
+</div>
+<p class="note"><b>Resumen público.</b> Se basa en los registros de decisiones (ADR) y en el protocolo de QA del repositorio. No incluye datos del cliente, credenciales ni volcados de logs. Estado: <b>piloto con el cliente</b>. Última versión publicada del escritorio: <b>1.0.0-rc.14</b> (29/11/2026); rc.15 y rc.16 son candidatas sin publicar.</p>
+
+<h2>Decisiones que definen el producto</h2>
+<table>
+  <thead><tr><th>Decisión</th><th>Por qué</th></tr></thead>
+  <tbody>
+    <tr><td><b>Primero local</b> (ADR-001)</td><td>Cada operación se confirma contra la base local (SQLite); la nube se pone al día después. Un corte de Internet no detiene compras, pagos ni tickets.</td></tr>
+    <tr><td><b>Dinero en centavos y peso en gramos</b> (ADR-016)</td><td>Enteros, nunca números de coma flotante. Subtotal por ítem con redondeo a centavos y total como suma de subtotales: la vista previa y el cálculo final dan siempre lo mismo.</td></tr>
+    <tr><td><b>Sincronización con reenvío seguro</b> (ADR-017)</td><td>La caja reenvía hasta recibir confirmación y la nube descarta duplicados por identidad del evento. Si se corta a mitad, converge en el ciclo siguiente.</td></tr>
+    <tr><td><b>Dos modos de instalación</b> (ADR-019)</td><td>Solo local o local con sincronización, declarados explícitamente: de eso dependen la licencia, la renovación y si corre la sincronización.</td></tr>
+    <tr><td><b>Piloto con actualizaciones manuales</b> (ADR-026)</td><td>Hasta tener firma de código y un canal de actualizaciones confiable, el piloto se instala por usuario y se actualiza a mano, con el hash del instalador publicado.</td></tr>
+    <tr><td><b>Varias balanzas en una compra</b> (ADR-028)</td><td>La validación en el comercio mostró que se alterna entre una balanza grande y una chica dentro de la misma compra. La captura del peso es autoritativa en el proceso principal y queda como evidencia.</td></tr>
+  </tbody>
+</table>
+
+<h2>Casos de fallo</h2>
+<h3>1. Una sola balanza no alcanzaba <span class="tag m">Implementado y probado</span></h3>
+<p><b>Qué ocurrió:</b> el diseño admitía una balanza. <b>Cómo se vio:</b> la validación física del piloto confirmó la lectura serie contra el indicador real y mostró que el encargado alterna entre una balanza grande y una chica dentro de la misma compra. <b>Qué cambió:</b> hasta tres balanzas, con selector de balanza activa y captura del peso autoritativa en el proceso principal, guardada como evidencia (ADR-028, 15/09/2026). <b>Cómo se verificó:</b> el smoke del instalador conecta dos balanzas simuladas a la vez y comprueba que desconectar una no afecta a la otra.</p>
+<h3>2. Imprimir por USB directo era frágil <span class="tag m">Implementado</span></h3>
+<p><b>Qué ocurrió:</b> la decisión original era ESC/POS por USB directo. <b>Cómo se evaluó:</b> con el producto en la mano, exigía un módulo nativo recompilado en cada versión y un modo de falla nuevo. <b>Qué cambió:</b> ESC/POS crudo por la cola de impresión de Windows, generado en el proceso principal (ADR-024 y ADR-027). <b>Cómo se verificó:</b> con la ticketera de 58 mm del piloto; la guía de instalación documenta el ajuste de corte de papel que evita que se trabe.</p>
+
+<h2>Cómo se validó</h2>
+<h3><span class="tag">Automatizadas</span> 29/11 y 01/12/2026, repetibles</h3>
+<table>
+  <thead><tr><th>Prueba</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>Tests del keyring y de licencias del escritorio</td><td>319 aprobados</td></tr>
+    <tr><td>Smoke contra producción: activar, renovar, sincronizar una compra, reenvío marcado como duplicado, evento guardado una sola vez, tokens falsos rechazados y revocación</td><td>16 de 16</td></tr>
+    <tr><td>Smoke contra producción con la nube rc.15 (01/12/2026): alta de empresas e instalaciones, licencias, sincronización, pedidos web y aislamiento entre empresas, más el panel web en Chrome</td><td>29 de 29</td></tr>
+    <tr><td>Dominio, certificado, salud de la API y hash del instalador</td><td>OK</td></tr>
+    <tr><td>Secretos en los commits publicados</td><td>Ninguno</td></tr>
+  </tbody>
+</table>
+<h3><span class="tag">Instalador</span> smoke sobre el binario instalado</h3>
+<p>Versión rc.10 (09/2026) y candidata rc.15 (01/12/2026): <b>52 de 52</b> controles, entre ellos instalar, operar sin red, anular sin duplicar, respaldo, desinstalar sin perder datos y reinstalar. Actualización de rc.14 a rc.15: 20 de 21; el control del origen del instalador anterior sigue bloqueado.</p>
+<h3><span class="tag m">Manual en el comercio</span> piloto</h3>
+<p>Lectura serie de la balanza contra el indicador real e impresión con la ticketera del piloto (ADR-027 y ADR-028). El uso diario en el comercio lo informa Julian: el piloto no tiene telemetría remota.</p>
+<h3><span class="tag">Producción</span></h3>
+<p>Nube de licencias y sincronización publicada el 29/11/2026; nube rc.15 con el panel web de la empresa, el 01/12/2026. Todavía sin empresas reales: solo empresas de prueba, separadas de los datos del cliente.</p>
+<h3><span class="tag p">Pendiente</span></h3>
+<ul>
+  <li>Protocolo manual completo de punta a punta (B1 a B8): instalación limpia, activación, operación sin conexión, reconexión, corte a mitad de sincronización, revocación, actualización y desinstalación.</li>
+  <li>Firma de código del instalador.</li>
+  <li>Publicar rc.15 y que el cliente empiece a usar el panel web.</li>
+</ul>
+
+<p class="foot">Fuentes: <code>docs/adr</code> y <code>docs/checklists/protocolo-qa-comercial.md</code> del repositorio de MetalSimple, <code>docs/mision-web/06-entrega-1.md</code> y <code>docs/release/rc15/</code>.</p>
+</body></html>

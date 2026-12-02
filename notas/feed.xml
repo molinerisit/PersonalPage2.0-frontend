@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Notas de ingeniería · Julian Molineris</title><link>https://julianmolineris.com/notas.html</link>
+  <description>Problemas reales de software, hardware e integraciones, con decisiones y resultados.</description><language>es</language>
+    <item><title>Cómo diseñé una caja que sigue vendiendo sin internet</title><link>https://julianmolineris.com/notas/caja-que-vende-sin-internet.html</link><guid>https://julianmolineris.com/notas/caja-que-vende-sin-internet.html</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 -0300</pubDate><description>Offline-first en un mostrador real: un dueño para cada dato, operaciones idempotentes, conflictos visibles y una factura que no frena el cobro.</description></item>
+</channel></rss>

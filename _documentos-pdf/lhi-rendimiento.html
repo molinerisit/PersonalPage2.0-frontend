@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>La Hora Inquieta: informe de rendimiento y memoria</title><link rel="stylesheet" href="doc.css"></head>
+<body>
+<div class="cover">
+  <p class="k">Julian Molineris · lahorainquieta.com · 21/10/2026</p>
+  <h1>La Hora Inquieta: rendimiento y memoria del juego 3D</h1>
+  <p class="s">Problemas, investigación, cambios y resultados medidos.</p>
+</div>
+<p class="note"><b>Versión pública</b> del informe interno del proyecto. Todas las mediciones son emulación en una PC (GTX 1650); la prueba en teléfonos físicos está pendiente.</p>
+
+<h2>1. Memoria al abrir y cerrar libros</h2>
+<h3>Cómo se midió</h3>
+<p>Un script automatiza el recorrido biblioteca 3D → abrir un libro (alternando dos títulos) → volver, 50 veces, dentro de la app y sin recargar. Chrome con GPU real y pantalla de un Pixel 7. Después de cada ciclo se espera a que la biblioteca se asiente, se fuerza la recolección de basura (tres pasadas) y se registran memoria JavaScript, nodos del documento, listeners y contextos WebGL vivos. Se tomaron capturas del heap en los ciclos 0, 10, 30 y 50 y se compararon por constructor y por camino de retención.</p>
+<table>
+  <thead><tr><th>Ciclo 50</th><th>Antes</th><th>Después</th></tr></thead>
+  <tbody>
+    <tr><td>Memoria JavaScript</td><td>118,3 MB</td><td>39,4 MB</td></tr>
+    <tr><td>Nodos del documento</td><td>26.198</td><td>797</td></tr>
+    <tr><td>Listeners</td><td>1.564</td><td>413</td></tr>
+    <tr><td>Contextos WebGL vivos</td><td>51</td><td>1</td></tr>
+    <tr><td>Pendiente entre los ciclos 10 y 50</td><td>+1,57 MB por ciclo</td><td>−0,004 MB por ciclo</td></tr>
+  </tbody>
+</table>
+<p>No cuentan como memoria JavaScript la caché HTTP, las imágenes decodificadas por el navegador ni la memoria de GPU de un contexto perdido: las gestiona el navegador.</p>
+<h3>Causas</h3>
+<ol>
+  <li><b>Renderizadores retenidos por cachés.</b> three.js cuelga un listener de liberación, que apunta al renderizador, en cada textura, material y geometría la primera vez que la dibuja. Los objetos en caché nunca se liberan, así que retenían todos los renderizadores que los habían dibujado.</li>
+  <li><b>Tweens pausados de GSAP.</b> <code>gsap.quickTo</code> crea tweens que la línea de tiempo global conserva; retenían el árbol del documento de la biblioteca desmontada (unos 500 nodos por vuelta).</li>
+  <li><b><code>gsap.matchMedia</code>.</b> Dejaba un listener nuevo por cada montaje.</li>
+</ol>
+<h3>Cambios</h3>
+<ul>
+  <li>Al desmontar se quitan exactamente los listeners que colgó ese renderizador, sin vaciar las cachés: nada se vuelve a decodificar. También en los visores de libros y recuerdos.</li>
+  <li>Los tweens se matan en la limpieza.</li>
+  <li>Las escenas consultan la preferencia de movimiento al montar, con las mismas animaciones.</li>
+</ul>
+
+<h2>2. Trabajo en reposo y calidad adaptativa</h2>
+<p>Perfiles Alta, Equilibrado y Ahorro con resolución y frecuencia de dibujo distintas al tocar, al animar y en reposo; bajan solos si el equipo no sostiene el ritmo. Las zonas ocultas de la biblioteca dejan de actualizarse. En celulares, 30 cuadros en reposo y 60 al tocar.</p>
+<table>
+  <thead><tr><th>Biblioteca en reposo, 10 min, CPU ×4</th><th>Antes</th><th>Después</th></tr></thead>
+  <tbody>
+    <tr><td>Cuadros por minuto</td><td>1.086</td><td>594</td></tr>
+    <tr><td>CPU por minuto</td><td>35,6 s</td><td>17,9 s</td></tr>
+    <tr><td>Tareas largas</td><td>80</td><td>37</td></tr>
+  </tbody>
+</table>
+<p>Portada en reposo en el teléfono (CPU ×4): de 12 a 2,4 s de CPU por minuto, al animar el telón con CSS y dejar descansar la escena a los 20 s sin tocar. Este último cambio no está publicado.</p>
+
+<h2>3. Tirones al girar</h2>
+<p>Cada material se compilaba la primera vez que entraba en cuadro y producía saltos de alrededor de medio segundo. Ahora se compilan en paralelo al arrancar y las zonas ocultas en segundo plano. <span class="tag m">Implementado, sin medición de banco</span></p>
+
+<h2>4. Temblor del giroscopio</h2>
+<p>En Android la escena vibraba porque el temblor de la mano peleaba con la animación automática. Se agregó una zona muerta de alrededor de 1° y solo una inclinación real despierta la frecuencia alta.</p>
+<table>
+  <thead><tr><th>Biblioteca, CPU ×4, lecturas sintéticas a 60 Hz</th><th>Cuadros por minuto</th></tr></thead>
+  <tbody>
+    <tr><td>Reposo</td><td>600</td></tr>
+    <tr><td>Temblor ±0,15°</td><td>600</td></tr>
+    <tr><td>Inclinación real ±10°</td><td>1.698</td></tr>
+    <tr><td>Temblor, ventana siguiente</td><td>600</td></tr>
+  </tbody>
+</table>
+
+<h2>Estado</h2>
+<ul>
+  <li><span class="tag">Medido</span> memoria, CPU en reposo y giroscopio en banco.</li>
+  <li><span class="tag m">Implementado</span> compilación anticipada y perfiles de calidad.</li>
+  <li><span class="tag p">Pendiente</span> prueba física en un Samsung y una tablet: calentamiento tras 10 minutos de biblioteca y lector, y giroscopio real.</li>
+</ul>
+<p class="foot">Investigación, decisiones y validación de Julian Molineris; implementación con desarrollo asistido por IA (Claude Code), según los commits del 21/10/2026.</p>
+</body></html>

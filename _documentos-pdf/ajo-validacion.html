@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Ajolote: validación y casos de fallo</title><link rel="stylesheet" href="doc.css"></head>
+<body>
+<div class="cover">
+  <p class="k">Julian Molineris · Quebracho Software · 30/11/2026</p>
+  <h1>Ajolote: validación y casos de fallo</h1>
+  <p class="s">Qué se probó, dónde, con qué resultado y qué sigue pendiente.</p>
+</div>
+<p class="note"><b>Resumen público.</b> Cada cifra indica fuente, fecha y alcance. Se omitieron direcciones del laboratorio, identificadores de ventas y datos de comercios.</p>
+
+<h2>Tres niveles de prueba</h2>
+<table>
+  <thead><tr><th>Nivel</th><th>Qué es</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td><span class="tag">Automatizadas</span></td><td>Suite del backend sobre la versión en producción (<code>e42afdf</code>), contra PostgreSQL 16 descartable</td><td>1.538 aprobadas y 3 omitidas (18/11/2026)</td></tr>
+    <tr><td><span class="tag">Base real</span></td><td>Código real de sincronización de la caja contra FastAPI y PostgreSQL: cuatro suites de punta a punta</td><td>22/22, 47/47, 24/24 y 22/22 (18/11/2026)</td></tr>
+    <tr><td><span class="tag m">PC de caja</span></td><td>Laboratorio aislado con una PC física; un paso manual por vez y evidencia con hashes</td><td>25 pasos aprobados al 27/11/2026 (12 pruebas de operación y 13 de preparación); la 1.6.18 todavía no está certificada</td></tr>
+  </tbody>
+</table>
+
+<h2>Matriz de resiliencia</h2>
+<p>50 escenarios de falla (doble clic, reinicio, corte de red, respuesta perdida, concurrencia, caídas durante la facturación, devoluciones, respaldo e instalación) sobre la pareja backend <code>e42afdf</code> + caja 1.6.18 <code>fa63d85</code>, al 18/11/2026: <b>44 con prueba automatizada en verde</b> y <b>6 sin evidencia</b>. El más importante de los pendientes es la restauración interrumpida de un respaldo (P0).</p>
+<table>
+  <thead><tr><th>Escenario</th><th>Automatizada</th><th>Base real</th><th>PC de caja</th></tr></thead>
+  <tbody>
+    <tr><td>Venta sin internet y reconexión</td><td>RES-004</td><td>22/22</td><td>OFF-01, 24/11: inventario a los 3 s, venta a los 2 min 3 s; base y caja coinciden</td></tr>
+    <tr><td>Respuesta perdida después de confirmar</td><td>RES-006</td><td>Sí</td><td>OFF-02, 26/11: el reintento con el mismo id no duplica</td></tr>
+    <tr><td>Dos cajas venden a la vez</td><td>RES-033</td><td>Sí</td><td>CON-01, 26/11: 12/12 controles, 0 conflictos</td></tr>
+    <tr><td>Dos conteos sobre la misma versión</td><td>RES-027</td><td>20/20 y 24/24</td><td>Pendiente</td></tr>
+    <tr><td>Caída entre autorizar y guardar la factura</td><td>RES-018</td><td>81/81 con cada driver</td><td>Pendiente (sin homologación ARCA)</td></tr>
+  </tbody>
+</table>
+
+<h2>Casos de fallo</h2>
+<h3>1. Dos conteos que se sumaban <span class="tag">En producción</span></h3>
+<p><b>Qué ocurrió:</b> 500 en la web y 200 en la caja terminaban en 700. <b>Investigación:</b> reproducción de punta a punta con dos cajas, decimales y eventos duplicados o desordenados. <b>Cambio:</b> stock como operaciones con versión base y conflictos visibles. <b>Verificación:</b> 20/20, 22/22 y 24/24; repetido el 16 y el 18/11. Publicado el 13/11/2026.</p>
+<h3>2. La primera venta con sucursal dejaba el stock en −2 <span class="tag p">Corregido, sin desplegar</span></h3>
+<p><b>Qué ocurrió:</b> en la certificación manual, vender 2 unidades dejó −2 en lugar de 48, con la suite automática en verde. <b>Investigación:</b> 6 tests que fallaban con el código en producción y una auditoría de producción en solo lectura: 0 productos y 0 movimientos afectados. <b>Cambio:</b> el stock existente se registra como fila general antes de mover. <b>Verificación:</b> 28/28 y la venta repetida en la PC de caja: 50 → 49. 20 y 21/11/2026.</p>
+<h3>3. Dos terminales en la misma caja <span class="tag p">Probado, sin publicar</span></h3>
+<p><b>Qué ocurrió:</b> una venta pendiente subía con la caja nueva, y una terminal no recibía lo vendido por la otra. <b>Investigación:</b> reproducción con una caja real y un test con control. <b>Cambio:</b> origen sellado al vender e id por terminal. <b>Verificación:</b> 17/17, 33/33, 121/121 y tres pruebas en cajas reales. 26 al 28/11/2026.</p>
+<h3>4. Un rechazo de Mercado Pago aparecía como «sin conexión» <span class="tag">En producción</span></h3>
+<p><b>Qué ocurrió:</b> los cobros QR fallaban con un mensaje de red. <b>Investigación:</b> registros de producción del 10/11: el identificador del punto de venta no era alfanumérico y el error se convertía en un 502. <b>Cambio:</b> identificador alfanumérico y errores del proveedor con etapa y código. <b>Verificación:</b> tests en verde y cobros QR y Point probados en producción. 10 y 11/11/2026.</p>
+<h3>5. Facturas lentas con varias cajas <span class="tag p">Publicado con las mejoras apagadas</span></h3>
+<p><b>Qué ocurrió:</b> unos 7 s por factura y hasta 20 s con tres cajas. <b>Investigación:</b> 117,5 ms por consulta medidos en producción, unas 27 consultas por factura, conexiones nuevas a ARCA y un bloqueo exclusivo. <b>Cambio:</b> bloqueo compartido y conexiones reutilizadas detrás de variables, y una cola sin espera en la caja. <b>Verificación:</b> 81/81 con cada driver y un CAE por pedido; en un banco simulado, de 7,39 a 6,09 s. Falta medir en producción. 18/11/2026.</p>
+
+<h2>Pendientes</h2>
+<ul>
+  <li>Completar la Etapa A de la certificación 1.6.18 (0/12) y los 6 escenarios sin evidencia.</li>
+  <li>Publicar las correcciones de los casos 2 y 3.</li>
+  <li>Homologación real de ARCA e impresión fiscal.</li>
+</ul>
+<p class="foot">Fuentes: certificación local del 18/11/2026, matriz RES del 18/11, tablero de certificación 1.6.18 (27/11), informe DEF-10, informe ejecutivo de rendimiento ARCA (18/11) y la auditoría de pruebas del 28/11/2026.</p>
+</body></html>

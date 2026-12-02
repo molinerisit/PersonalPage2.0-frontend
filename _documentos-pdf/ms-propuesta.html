@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>MetalSimple: propuesta de implementación (copia pública)</title><link rel="stylesheet" href="doc.css"></head>
+<body>
+<div class="cover">
+  <p class="k">Quebracho Software · Julian Molineris · 2026</p>
+  <h1>MetalSimple: propuesta de implementación</h1>
+  <p class="s">Comprar metales con menos pasos y más control.</p>
+</div>
+<p class="note"><b>Copia pública.</b> Es la propuesta que preparé para un comercio de compraventa de metales en Rosario, con los datos privados reemplazados por ejemplos: el comercio figura como «Chatarrería Ejemplo», los nombres de personas, dominios e importes se omitieron y se quitó la sección del sitio web institucional del cliente. El original se conserva sin cambios.</p>
+
+<h2>Qué se propone</h2>
+<p>Un sistema que permite ingresar el peso, calcular la compra, imprimir el comprobante y actualizar caja y stock desde una sola oficina. Módulos: pesaje, compras, tickets, stock, caja y operación sin conexión.</p>
+
+<h2>Relevamiento: cómo trabaja hoy el comercio</h2>
+<p>Los operarios pesan el material en las balanzas existentes y el encargado controla y paga desde la oficina. De ahí salen tres decisiones de diseño:</p>
+<ul>
+  <li><b>Se conservan las balanzas actuales.</b> No hace falta reemplazar equipos para empezar.</li>
+  <li><b>Peso por teclado numérico.</b> El encargado mira el visor y carga solo el número. No depende de cámaras, cables especiales ni Internet.</li>
+  <li><b>Todo centralizado.</b> Desde un solo puesto se controlan peso, material, precio, pago, ticket, caja, stock e historial. Los operarios no necesitan usar pantallas.</li>
+</ul>
+
+<h2>Operación diaria en cuatro pasos</h2>
+<div class="steps">
+  <div><b>1. Pesar</b>El operario coloca el material.</div>
+  <div><b>2. Ingresar</b>El encargado carga el peso con el teclado numérico.</div>
+  <div><b>3. Clasificar</b>El encargado elige metal y precio.</div>
+  <div><b>4. Pagar</b>Se confirma, se actualiza la caja y se imprime el ticket.</div>
+</div>
+<p>El mismo movimiento alimenta el comprobante, la caja, el stock y el historial.</p>
+<h3>Comprobante</h3>
+<table>
+  <thead><tr><th>Kg</th><th>Detalle</th><th>Precio</th><th>Importe</th></tr></thead>
+  <tbody><tr><td>3,00</td><td>Radiador</td><td>$ 2.450</td><td>$ 7.350</td></tr><tr><td>2,00</td><td>Baterías</td><td>$ 1.800</td><td>$ 3.600</td></tr>
+  <tr><td colspan="3">Ticket 000184 · 10:42 · Operario 1</td><td><b>$ 10.950</b></td></tr></tbody>
+</table>
+<p>Valores de ejemplo. Cada comprobante es <b>numerado</b>, se puede <b>reimprimir</b> sin crear una compra nueva y, si tiene un error, se <b>anula con autorización</b> y queda en el historial. La confirmación actualiza pago, caja y stock como una sola operación.</p>
+
+<h2>Control del negocio</h2>
+<ul>
+  <li><b>Caja y arqueos:</b> apertura, ingresos, egresos, pagos, gastos, retiros, diferencias y cierre.</li>
+  <li><b>Stock:</b> kilos disponibles por material y ubicación, con entradas, salidas y ajustes.</li>
+  <li><b>Usuarios y auditoría:</b> dueño, encargado, operarios y despacho con permisos y registro de acciones.</li>
+  <li><b>Sin depender de Internet:</b> la operación principal funciona localmente; un corte no impide comprar, pagar ni emitir tickets.</li>
+  <li><b>Segundo galpón (opcional):</b> en la modalidad administrada, las salidas se registran desde el navegador del celular y se sincronizan con el puesto principal.</li>
+</ul>
+
+<h2>Implementación progresiva</h2>
+<p>La automatización del peso no es el primer paso. Primero se valida el circuito con carga manual; recién después se decide qué hardware conviene.</p>
+<table>
+  <thead><tr><th>Etapa</th><th>Qué se hace</th></tr></thead>
+  <tbody>
+    <tr><td><b>1. Puesta en marcha</b></td><td>Se configuran materiales, precios, usuarios, compras, ventas, tickets, caja y stock. El encargado ingresa a mano el peso que ve en la balanza actual.</td></tr>
+    <tr><td><b>2. Validación</b></td><td>Con operaciones reales se ajustan materiales, precios, permisos, descuentos, tickets, arqueos y reglas del depósito.</td></tr>
+    <tr><td><b>3. Automatización</b></td><td>Solo si aporta valor: una balanza con salida RS-232 y, después de una prueba técnica, una cámara sobre la báscula grande.</td></tr>
+  </tbody>
+</table>
+<p>Antes de cada compra de equipamiento se validan compatibilidad, conectores, protocolo y condiciones de instalación. Los importes del equipamiento se omiten en esta copia.</p>
+
+<h2>Lo que se deja para después del relevamiento</h2>
+<p><b>Transformaciones de materiales.</b> Parte del stock cambia entre la compra y la venta: un motor puede desarmarse en cobre, hierro, aluminio y descarte. Antes de diseñar esa función hay que conocer cómo el comercio separa materiales, cuándo los pesa, qué considera merma y cómo valoriza lo recuperado. Diseñarla sin ese relevamiento podría imponer reglas que no coinciden con el trabajo real, así que no es un requisito para empezar a operar.</p>
+
+<h2>Cómo se mide el resultado</h2>
+<p>No se prometen porcentajes sin medirlos. Se toma una línea de base antes de instalar, se mide durante el piloto y se compara mes a mes:</p>
+<ul>
+  <li>tiempo por operación, desde que llega el material hasta el ticket;</li>
+  <li>errores de carga de peso, material, precio o importe;</li>
+  <li>diferencias de caja, con cada pago ligado a una compra y a un responsable;</li>
+  <li>kilos comprados, vendidos y disponibles por metal.</li>
+</ul>
+
+<h2>Alcance y condiciones</h2>
+<ul>
+  <li><b>Una implementación, dos modalidades de mantenimiento:</b> local (funciona sin Internet, uso desde la PC del depósito) o en la nube (servidor, respaldos online y acceso desde el celular y el segundo galpón). Los importes se omiten en esta copia.</li>
+  <li><b>Hardware:</b> lo compra el cliente o se provee llave en mano; todo equipo se valida antes. La garantía física es del fabricante.</li>
+  <li><b>Mejoras futuras:</b> los módulos e integraciones nuevos se evalúan y cotizan por separado.</li>
+  <li><b>Datos:</b> el comercio conserva la titularidad de su información y controla quién accede.</li>
+</ul>
+<h3>Próximo paso propuesto</h3>
+<p>Relevamiento final, configuración del sistema y un piloto con carga manual usando el equipamiento disponible. Con el circuito validado, se confirma qué hardware conviene comprar y se hacen las pruebas de automatización.</p>
+
+<p class="foot">Copia pública preparada el 30/11/2026 a partir de la propuesta original de septiembre de 2026. julianmolineris.com/metalsimple.html</p>
+</body></html>
